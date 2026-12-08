@@ -1,6 +1,6 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches } from './render.js';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults } from './render.js';
 import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js';
 
 const BRAND = 'เปิดบอล';
@@ -47,7 +47,7 @@ function route() {
   }
   const ids = data ? data.leagues.map((l) => l.id) : null;
   const s = p[1];
-  const scope = s === 'all' || s === 'mine' || s === 'today' ? s : (s && (!ids || ids.includes(s)) ? s : DEFAULT);
+  const scope = s === 'all' || s === 'mine' || s === 'today' || s === 'results' ? s : (s && (!ids || ids.includes(s)) ? s : DEFAULT);
   return { scope, team: null, key: scope, view: view(p[2]) };
 }
 
@@ -121,14 +121,15 @@ function render() {
     : scope === 'mine' ? every.filter((m) => favs.has(teamKey(m.home)) || favs.has(teamKey(m.away)))
     : scope === 'team' ? every.filter((m) => plays(m, team))
     : scope === 'today' ? todayMatches(every, now, tz)
+    : scope === 'results' ? recentResults(every, now, tz)
     : every;
   shown = new Map(matches.map((m) => [m.id, m]));
-  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : scope === 'today' ? S.todayTitle : S.all;
+  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : scope === 'today' ? S.todayTitle : scope === 'results' ? S.lastNightTitle : S.all;
 
   // Tabs link to each league's real page (for search engines); a click still switches in place.
-  $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
+  $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
   $('title').textContent = title;
-  document.title = scope === 'today' ? `${title} | ${BRAND}` : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
+  document.title = scope === 'today' || scope === 'results' ? `${title} | ${BRAND}` : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
   pageView(document.title);
   const upcoming = matches.some((m) => new Date(m.date).getTime() > now);
   $('tools').innerHTML = renderTools({
@@ -141,7 +142,7 @@ function render() {
 
   $('matches').innerHTML = (scope === 'mine' ? renderFavChips(favs, lang) : '')
     + (scope === 'mine' && !favs.size ? `<div class="empty"><p>${esc(S.noFavs)}</p></div>`
-      : renderMatches(matches, { lang, tz, now, showLeague: !lg, favs, emptyText: scope === 'today' ? S.noToday : '' }));
+      : renderMatches(matches, { lang, tz, now, showLeague: !lg, favs, emptyText: scope === 'today' ? S.noToday : scope === 'results' ? S.noLastNight : '', played: scope === 'results' }));
   $('watch').innerHTML = renderWatch(data.watch, side ? side.id : 'all', data.leagues, lang);
   $('table').innerHTML = side && !side.table.length && side.rounds?.length ? ''
     : renderTable(side ? side.table : [], lang, { favs, hl: team, zones: side?.zones, split: side?.split, mode: tableMode });

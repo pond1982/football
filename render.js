@@ -17,7 +17,7 @@ export const STR = {
     noTable: 'เลือกลีกด้านบนเพื่อดูตารางคะแนน', noNews: 'ยังไม่มีข่าวใหม่ของลีกนี้',
     updated: 'อัปเดตล่าสุด', thaiTime: 'เวลาไทย', localTime: 'เวลาตามเครื่องของคุณ',
     loadError: 'โหลดข้อมูลล่าสุดไม่ได้', retry: 'ลองใหม่', leagues: 'เลือกลีก', views: 'มุมมอง',
-    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', h2h: 'พบกันล่าสุด', preview: 'วิเคราะห์ก่อนเกม', previewNote: 'เขียนโดย AI จากตารางคะแนนและผลการแข่งขันล่าสุด ไม่ใช่การทำนายผล', hasPreview: 'มีบทวิเคราะห์', facts: 'ข้อมูลก่อนเกม', last5: '5 นัดล่าสุด', scorers: 'ทำประตูในรายการนี้', awayAt: 'เยือน', homeV: 'เหย้า', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
+    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', lastNight: 'ผลเมื่อคืน', lastNightTitle: 'ผลบอลเมื่อคืน', noLastNight: 'ยังไม่มีผลการแข่งขันตั้งแต่เมื่อวาน', h2h: 'พบกันล่าสุด', preview: 'วิเคราะห์ก่อนเกม', previewNote: 'เขียนโดย AI จากตารางคะแนนและผลการแข่งขันล่าสุด ไม่ใช่การทำนายผล', hasPreview: 'มีบทวิเคราะห์', facts: 'ข้อมูลก่อนเกม', last5: '5 นัดล่าสุด', scorers: 'ทำประตูในรายการนี้', awayAt: 'เยือน', homeV: 'เหย้า', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
     tAll: 'รวม', tHome: 'เหย้า', tAway: 'เยือน', agg: 'รวม', squad: 'ผู้เล่น', teamScorers: 'ดาวซัลโวของทีม', posG: 'ผู้รักษาประตู', posD: 'กองหลัง', posM: 'กองกลาง', posF: 'กองหน้า', posX: 'อื่น ๆ',
     player: 'ผู้เล่น', age: 'อายุ', apps: 'ลงเล่น', goals: 'ประตู', noSquad: 'ยังไม่มีรายชื่อผู้เล่นของทีมนี้', loadingSquad: 'กำลังโหลดรายชื่อผู้เล่น',
     alerts: 'แจ้งเตือนประตู', goal: 'ประตู', install: 'ติดตั้งเป็นแอป', offline: 'ออฟไลน์อยู่ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด',
@@ -40,7 +40,7 @@ export const STR = {
     noTable: 'Pick a league above to see its table.', noNews: 'No recent news for this league.',
     updated: 'Last updated', thaiTime: 'Thai time', localTime: 'your local time',
     loadError: 'Could not load the latest data', retry: 'Try again', leagues: 'Leagues', views: 'Views',
-    todayTitle: "Today's matches", noToday: 'No matches today.', h2h: 'Previous meetings', preview: 'Pre-match preview', previewNote: 'Written by AI from the table and recent results. Not a prediction.', hasPreview: 'Preview', facts: 'Pre-match facts', last5: 'Last five matches', scorers: 'Scorers in this competition', awayAt: 'away', homeV: 'home', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
+    todayTitle: "Today's matches", noToday: 'No matches today.', lastNight: 'Last night', lastNightTitle: "Last night's results", noLastNight: 'No results since yesterday.', h2h: 'Previous meetings', preview: 'Pre-match preview', previewNote: 'Written by AI from the table and recent results. Not a prediction.', hasPreview: 'Preview', facts: 'Pre-match facts', last5: 'Last five matches', scorers: 'Scorers in this competition', awayAt: 'away', homeV: 'home', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
     tAll: 'All', tHome: 'Home', tAway: 'Away', agg: 'agg', squad: 'Squad', teamScorers: 'Team top scorers', posG: 'Goalkeepers', posD: 'Defenders', posM: 'Midfielders', posF: 'Forwards', posX: 'Others',
     player: 'Player', age: 'Age', apps: 'Apps', goals: 'Goals', noSquad: 'No squad list for this team yet.', loadingSquad: 'Loading the squad',
     alerts: 'Goal alerts', goal: 'Goal', install: 'Install as an app', offline: 'You are offline. Showing the last saved data.',
@@ -73,7 +73,7 @@ export const viewHref = (league, view) => `#/${league}/${view}`;
 // Every tab also carries its in-page route, so the page can switch league without a reload.
 export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
   const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}" data-route="${esc(viewHref(id, 'matches'))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
-  return tab('today', STR[lang].today) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+  return tab('today', STR[lang].today) + tab('results', STR[lang].lastNight) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
 }
 
 // The football day runs from 06:00 to 06:00, so a 02:00 kick-off sits with the evening before it.
@@ -82,6 +82,19 @@ export function todayMatches(matches, now, tz) {
   const day = hour(now) >= 6 ? dayKey(now, tz) : dayKey(now - 86400e3, tz);
   const next = new Date(Date.parse(`${day}T12:00:00Z`) + 86400e3).toISOString().slice(0, 10);
   return matches.filter((m) => { const k = dayKey(m.date, tz), h = hour(m.date); return (k === day && h >= 6) || (k === next && h < 6); });
+}
+
+// Last night's results: everything that has kicked off since 06:00 on the football day before this
+// one, so a 02:00 match and yesterday evening's match both count. Matches still being played stay in.
+export function recentResults(matches, now, tz) {
+  const hour = (d) => Number(timeOf(d, tz).slice(0, 2));
+  const day = hour(now) >= 6 ? dayKey(now, tz) : dayKey(now - 86400e3, tz);
+  const prev = new Date(Date.parse(`${day}T12:00:00Z`) - 86400e3).toISOString().slice(0, 10);
+  return matches.filter((m) => {
+    if (m.status === 'postponed' || m.status === 'canceled' || new Date(m.date).getTime() > now) return false;
+    const k = dayKey(m.date, tz);
+    return k > prev || (k === prev && hour(m.date) >= 6);
+  });
 }
 
 const ROUNDS = {
@@ -181,7 +194,8 @@ export function renderDetail(m, { lang, favs, sum, state }) {
 
 // One sheet: what is coming up first (from today, soonest first), then what has been played
 // (newest first). A finished match shows its score, an upcoming one its kick-off time.
-export function renderMatches(matches, { lang, tz, now, showLeague = false, favs, emptyText }) {
+// played: a list of results only, newest day first, in one sheet.
+export function renderMatches(matches, { lang, tz, now, showLeague = false, favs, emptyText, played = false }) {
   const S = STR[lang];
   const today = dayKey(now, tz), tomorrow = dayKey(now + 86400e3, tz), yesterday = dayKey(now - 86400e3, tz);
   const days = new Map();
@@ -201,6 +215,7 @@ export function renderMatches(matches, { lang, tz, now, showLeague = false, favs
 <ul class="matches">${list.map((m) => matchRow(m, { lang, tz, now, showLeague, favs })).join('')}</ul>
 </section>`;
   };
+  if (played) return `<section class="sheet" aria-label="${esc(S.results)}">${keys.reverse().map(day).join('')}</section>`;
   const upcoming = keys.filter((k) => k >= today), past = keys.filter((k) => k < today).reverse();
   return `<section class="sheet" aria-label="${esc(S.fixtures)}">${upcoming.length ? upcoming.map(day).join('') : `<div class="empty"><p>${esc(S.noFixtures)}</p></div>`}</section>`
     + (past.length ? `<section class="sheet sheet-past"><h2 class="sheet-head">${esc(S.recent)}</h2>${past.map(day).join('')}</section>` : '');

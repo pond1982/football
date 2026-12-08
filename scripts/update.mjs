@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, teamKey, toICS, newsFor, esc, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, teamKey, toICS, newsFor, esc, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
 import { addPreviews } from './preview.mjs';
 
@@ -438,9 +438,9 @@ async function build(data) {
   for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js', 'analytics.js']) ver.update(await readFile(path.join(ROOT, f)));
   const v = ver.digest('hex').slice(0, 8);
   const label = (id) => data.watch?.leagues?.[id]?.label;
-  const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
+  const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
 
-  // scope: a league id or 'today'. sub: true for a page one folder down.
+  // scope: a league id, 'today' or 'results' (last night's scores). sub: true for a page one folder down.
   const page = (scope, sub) => {
     let html = template;
     const put = (name, content) => {
@@ -470,9 +470,11 @@ async function build(data) {
       const seen = new Set(data.leagues.filter((l) => !l.agg).flatMap((l) => l.matches.map((m) => m.id)));
       const every = data.leagues.flatMap((l) => l.matches.filter((m) => !l.agg || !seen.has(m.id)).map((m) => ({ ...m, league: l.th, watch: label(l.id) })))
         .sort((a, b) => a.date.localeCompare(b.date));
-      put('title', S.todayTitle);
-      listed = todayMatches(every, now, tz).map((m) => ({ ...m, league: data.leagues.find((l) => l.matches.some((x) => x.id === m.id))?.name }));
-      put('matches', renderMatches(todayMatches(every, now, tz), { lang, tz, now, showLeague: true, emptyText: S.noToday }));
+      const res = scope === 'results';
+      const list = res ? recentResults(every, now, tz) : todayMatches(every, now, tz);
+      put('title', res ? S.lastNightTitle : S.todayTitle);
+      listed = list.map((m) => ({ ...m, league: data.leagues.find((l) => l.matches.some((x) => x.id === m.id))?.name }));
+      put('matches', renderMatches(list, { lang, tz, now, showLeague: true, emptyText: res ? S.noLastNight : S.noToday, played: res }));
       put('tools', '');
       put('leaders', '');
       put('watch', renderWatch(data.watch, 'all', data.leagues, lang));
@@ -482,10 +484,16 @@ async function build(data) {
       title = 'โปรแกรมบอลวันนี้ เวลาไทย ทุกลีก พร้อมช่องถ่ายทอดสด | เปิดบอล';
       desc = 'โปรแกรมบอลวันนี้ถึงเช้าพรุ่งนี้ เวลาไทย รวมทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมช่องถ่ายทอดสด';
       url = SITE; // the home page shows the same thing, so it is the canonical address
+      if (res) {
+        title = 'ผลบอลเมื่อคืน ผลบอลล่าสุดทุกลีก เวลาไทย | เปิดบอล';
+        desc = 'ผลบอลเมื่อคืนและผลบอลล่าสุดทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย เวลาไทย อัปเดตทุกเช้า';
+        url = `${SITE}results/`;
+      }
     }
     // Structured data: what the site is, where this page sits, and the matches still to be played,
     // so a search engine can read fixtures as events.
     const ld = [{ '@type': 'WebSite', '@id': `${SITE}#site`, name: 'เปิดบอล', alternateName: 'Perd Ball', url: SITE, inLanguage: 'th', description: 'โปรแกรมบอล ผลบอล ตารางคะแนน และช่องถ่ายทอดสด เวลาไทย' }];
+    if (scope === 'results') ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: S.lastNightTitle, item: url }] });
     if (lg) ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: lg.th, item: url }] });
     for (const m of listed.filter((x) => x.status === 'sched' && new Date(x.date).getTime() > now).slice(0, 30)) {
       const team = (t) => ({ '@type': 'SportsTeam', name: teamKey(t) });
@@ -511,8 +519,8 @@ async function build(data) {
 
   await writeFile(INDEX_FILE, page('today', false));
   const dirs = [];
-  for (const scope of ['today', ...data.leagues.map((l) => l.id)]) {
-    const dir = scope === 'today' ? 'today' : data.leagues.find((l) => l.id === scope).slug;
+  for (const scope of ['today', 'results', ...data.leagues.map((l) => l.id)]) {
+    const dir = scope === 'today' || scope === 'results' ? scope : data.leagues.find((l) => l.id === scope).slug;
     await mkdir(path.join(ROOT, dir), { recursive: true });
     await writeFile(path.join(ROOT, dir, 'index.html'), page(scope, true));
     dirs.push(dir);
