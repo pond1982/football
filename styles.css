@@ -41,6 +41,8 @@ h1:lang(th), h2:lang(th), h3:lang(th) { line-height: 1.3; }
 .leagues-in { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-xs); scroll-padding-inline: var(--gutter); }
 .leagues-in::-webkit-scrollbar { display: none; }
 .league-tab { flex: none; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 var(--space-sm); border-radius: var(--radius-card); font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-lg); letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
+.league-tab { gap: var(--space-xs); }
+.league-logo { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; }
 .league-tab:lang(th) { font-size: var(--text-md); }
 .league-tab:hover { background: var(--color-paper-3); }
 .league-tab:active { background: var(--color-rule); }

@@ -67,6 +67,9 @@ async function pool(items, size, fn) {
 async function espnMatches(lg, days) {
   const lists = await pool(days, 8, async (d) => {
     const j = await get(`${ESPN}/${lg.id}/scoreboard?dates=${d}&limit=100`);
+    const logos = j.leagues?.[0]?.logos || [];
+    const logo = espnLogo((logos.find((x) => x.rel?.includes('default')) || logos[0])?.href);
+    if (logo) lg.logo = logo;
     return j.events || [];
   });
   const seen = new Map();
@@ -134,6 +137,7 @@ async function sportsdbLeague(lg) {
   const cacheFile = path.join(ROOT, 'data', `rounds-${lg.id}.json`);
   const info = await get(`${SDB}/lookupleague.php?id=${lg.sdbId}`);
   const season = info.leagues?.[0]?.strCurrentSeason;
+  if (httpUrl(info.leagues?.[0]?.strBadge)) lg.logo = sdbBadge(info.leagues[0].strBadge);
   if (!season) throw new Error('no current season');
   let cache = { season, rounds: {} };
   try { const c = JSON.parse(await readFile(cacheFile, 'utf8')); if (c.season === season) cache = c; } catch { /* no cache yet */ }
@@ -261,6 +265,7 @@ async function fetchAll(prev) {
     out.matches = out.matches
       .filter((m) => { const t = new Date(m.date).getTime(); return t >= from && t <= to; })
       .sort((a, b) => a.date.localeCompare(b.date) || a.home.name.localeCompare(b.home.name));
+    out.logo = lg.logo || old?.logo || '';
     log(`${lg.id}: ${out.matches.length} matches, ${out.table.reduce((n, g) => n + g.rows.length, 0)} table rows`);
     leagues.push(out);
   }

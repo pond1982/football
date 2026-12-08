@@ -289,7 +289,8 @@ setInterval(liveTick, 60e3);
 // A crest that fails to load becomes a plain placeholder block.
 document.addEventListener('error', (e) => {
   const img = e.target;
-  if (img instanceof HTMLImageElement && img.classList.contains('crest')) {
+  if (img instanceof HTMLImageElement && (img.classList.contains('crest') || img.classList.contains('league-logo'))) {
+    if (img.classList.contains('league-logo')) { img.remove(); return; }
     const s = document.createElement('span');
     s.className = 'crest crest-none';
     s.setAttribute('aria-hidden', 'true');

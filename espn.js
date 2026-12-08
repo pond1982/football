@@ -5,7 +5,7 @@ export const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
 export const iso = (d) => { const t = new Date(d); return isNaN(t) ? null : t.toISOString(); };
 export const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '');
 export const espnLogo = (u) => {
-  const m = /espncdn\.com(\/i\/teamlogos\/.+\.png)/.exec(u || '');
+  const m = /espncdn\.com(\/i\/(?:teamlogos|leaguelogos)\/.+\.png)/.exec(u || '');
   return m ? `https://a.espncdn.com/combiner/i?img=${m[1]}&h=64&w=64` : httpUrl(u);
 };
 

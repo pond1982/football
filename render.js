@@ -60,8 +60,8 @@ const timeOf = (date, tz) => fmt('en', tz, { hour: '2-digit', minute: '2-digit',
 export const viewHref = (league, view) => `#/${league}/${view}`;
 
 export function renderLeagueTabs(leagues, current, lang) {
-  const tab = (id, label) => `<a class="league-tab" href="${viewHref(id, 'matches')}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  return tab('all', STR[lang].all) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name)).join('');
+  const tab = (id, label, logo) => `<a class="league-tab" href="${viewHref(id, 'matches')}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
+  return tab('all', STR[lang].all) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
 }
 
 export function crest(side) {
