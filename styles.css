@@ -1,0 +1,143 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Sport (deal 1/3, seed football-fixtures-thai-fans-2781·8fde5697·2026-12-08·r0)
+ * nav: top bar with a league strip under it · signature: the fixtures sheet, days under a bar rule with today on volt · states: full, empty, error, loading
+ * axes: light/display-condensed/chromatic-volt · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the sheet carries the look alone, so the day rule, the volt tag and mono times do the work */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body { min-height: 100dvh; display: flex; flex-direction: column; }
+:lang(th) { line-height: 1.6; }
+h1, h2, h3, .wordmark, .league-tab, .btn { font-stretch: 75%; }
+h1:lang(th), h2:lang(th), h3:lang(th) { line-height: 1.3; }
+
+.skip { position: absolute; left: var(--space-md); top: var(--space-xs); z-index: var(--z-tooltip); padding: var(--space-xs) var(--space-sm); background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-card); transform: translateY(-200%); }
+.skip:focus-visible { transform: none; }
+
+/* Top bar: the one ink band */
+.top { background: var(--color-ink); color: var(--color-paper); }
+.top-in { display: flex; align-items: center; gap: var(--space-md); min-height: 3.25rem; }
+.wordmark { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-xl); letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; line-height: 1; padding-block: var(--space-xs); }
+.updated { margin-left: auto; font-size: var(--text-sm); color: var(--color-on-ink-muted); text-align: right; min-width: 0; }
+.lang { display: flex; border: var(--rule-hair) solid var(--color-on-ink-muted); border-radius: var(--radius-card); flex: none; }
+.lang button { min-width: 2.75rem; height: 2rem; padding: 0 var(--space-xs); border: 0; background: none; color: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; border-radius: calc(var(--radius-card) - 1px); }
+.lang button:hover { background: var(--color-ink-2); }
+.lang button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-accent-ink); }
+.top :focus-visible { outline-color: var(--color-accent); }
+
+/* League strip */
+.leagues { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper-2); border-bottom: var(--rule-bar) solid var(--color-rule-2); }
+.leagues-in { display: flex; gap: var(--space-2xs); overflow-x: auto; scrollbar-width: none; padding-block: var(--space-xs); scroll-padding-inline: var(--gutter); }
+.leagues-in::-webkit-scrollbar { display: none; }
+.league-tab { flex: none; display: inline-flex; align-items: center; height: 2.5rem; padding: 0 var(--space-sm); border-radius: var(--radius-card); font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-lg); letter-spacing: var(--tracking-display); text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--color-ink-2); transition: background-color var(--dur-micro) var(--ease-out); }
+.league-tab:lang(th) { font-size: var(--text-md); }
+.league-tab:hover { background: var(--color-paper-3); }
+.league-tab:active { background: var(--color-rule); }
+.league-tab[aria-current="page"] { background: var(--color-accent); color: var(--color-accent-ink); }
+
+/* Page head */
+.page { flex: 1; padding-block: var(--space-lg) var(--space-2xl); }
+.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-sm) var(--space-lg); margin-bottom: var(--space-lg); }
+.page-head h1 { font-size: var(--text-3xl); text-transform: uppercase; max-width: none; }
+.views { display: flex; gap: var(--space-md); }
+.views a { display: inline-flex; align-items: center; height: 2.5rem; font-weight: 500; text-decoration: none; color: var(--color-muted); border-bottom: var(--rule-bar) solid transparent; white-space: nowrap; transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.views a:hover { color: var(--color-ink); border-bottom-color: var(--color-rule); }
+.views a[aria-current="page"] { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) var(--space-2xl); align-items: start; }
+.col-main { container: sheet / inline-size; min-width: 0; }
+.col-main:focus { outline: none; }
+.col-side { display: grid; gap: var(--space-xl); min-width: 0; }
+
+/* The fixtures sheet */
+.day + .day { margin-top: var(--space-lg); }
+.day-head { display: flex; align-items: center; gap: var(--space-sm); padding-block: var(--space-xs); border-top: var(--rule-bar) solid var(--color-rule-2); font-size: var(--text-lg); text-transform: uppercase; max-width: none; }
+.day-tag { font-family: var(--font-body); font-stretch: normal; font-weight: 500; font-size: var(--text-sm); letter-spacing: 0; text-transform: none; line-height: 1.5; padding: 0 var(--space-xs); border-radius: var(--radius-card); background: var(--color-paper-3); }
+.is-today .day-tag { background: var(--color-accent); color: var(--color-accent-ink); }
+.matches, .news { list-style: none; margin: 0; padding: 0; }
+.match { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr) 4.5rem minmax(0, 1fr); align-items: center; column-gap: var(--space-sm); min-height: var(--row-h); padding-block: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); transition: background-color var(--dur-micro) var(--ease-out); }
+.match:has(.m-league) { grid-template-columns: 4.75rem minmax(0, 1fr) 4.5rem minmax(0, 1fr) 5.5rem; }
+.match:hover { background: var(--color-paper-2); }
+.m-when { display: flex; flex-direction: column; line-height: 1.25; }
+.m-when time { font-family: var(--font-outlier); font-weight: 500; font-variant-numeric: tabular-nums; }
+.m-status { font-size: var(--text-xs); color: var(--color-muted); }
+.is-ft .m-when time, .is-postponed .m-when time, .is-canceled .m-when time { color: var(--color-muted); }
+.m-team { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; font-weight: 500; }
+.m-home { justify-content: flex-end; text-align: right; }
+.m-team.is-lost { font-weight: 400; color: var(--color-ink-2); }
+.m-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.crest { flex: none; width: 1.5rem; height: 1.5rem; object-fit: contain; }
+.crest-none { border-radius: var(--radius-card); background: var(--color-paper-3); }
+.m-score { display: flex; justify-content: center; align-items: center; gap: var(--space-2xs); font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.m-score .num { min-width: 1.25ch; text-align: center; }
+.m-score-none { font-size: var(--text-sm); color: var(--color-muted); }
+.m-league { font-size: var(--text-sm); color: var(--color-muted); text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.is-postponed .m-team, .is-canceled .m-team { color: var(--color-muted); }
+
+/* Side panels */
+.panel-head { padding-block: var(--space-xs); border-top: var(--rule-bar) solid var(--color-rule-2); font-size: var(--text-lg); text-transform: uppercase; max-width: none; }
+.group-name { margin-block: var(--space-md) var(--space-xs); font-size: var(--text-md); text-transform: uppercase; }
+.standings { width: 100%; border-collapse: collapse; border-bottom: var(--rule-bar) solid var(--color-rule-2); font-size: var(--text-sm); }
+.standings th, .standings td { padding: var(--space-xs) var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); text-align: left; font-weight: 400; }
+.standings thead th { color: var(--color-muted); font-weight: 500; white-space: nowrap; }
+.standings .num { text-align: right; font-variant-numeric: tabular-nums; }
+.standings .rank { color: var(--color-muted); width: 2ch; }
+.standings tbody th { width: 100%; max-width: 0; font-weight: 500; }
+.standings .pts { font-weight: 500; }
+.standings tbody tr { transition: background-color var(--dur-micro) var(--ease-out); }
+.standings tbody tr:hover { background: var(--color-paper-2); }
+.t-team { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; }
+
+.news li { padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.news a { display: block; font-weight: 500; line-height: 1.4; text-decoration: underline transparent; text-decoration-thickness: 2px; transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.news a:hover { text-decoration-color: var(--color-accent-deep); }
+.news a:visited { color: var(--color-ink-2); }
+.news-meta { display: flex; gap: var(--space-sm); margin-top: var(--space-2xs); font-size: var(--text-xs); color: var(--color-muted); }
+
+/* States */
+.empty, .notice { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); padding: var(--space-md); background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-rule-2); }
+.notice { margin-bottom: var(--space-lg); border-top-color: var(--color-error); }
+.btn { display: inline-flex; align-items: center; height: 2.5rem; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: var(--radius-card); background: none; color: var(--color-ink); font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--text-md); text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn:active { background: var(--color-ink-2); color: var(--color-paper); }
+.btn:disabled { border-color: var(--color-rule); color: var(--color-muted); cursor: default; background: none; }
+.skeleton { height: var(--row-h); border-top: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); }
+
+.foot { background: var(--color-paper-2); border-top: var(--rule-hair) solid var(--color-rule); }
+.foot-in { display: grid; gap: var(--space-xs); padding-block: var(--space-lg); font-size: var(--text-sm); color: var(--color-muted); }
+.foot p { max-width: 75ch; }
+
+/* Wide: the sheet with the table and news beside it */
+@media (min-width: 64rem) {
+  .cols { grid-template-columns: minmax(0, 1fr) var(--side-col); }
+  .views-side { display: none !important; }
+}
+
+/* Narrow: one panel at a time, picked by the view tabs */
+@media (max-width: 63.99rem) {
+  body[data-view="table"] .col-main, body[data-view="news"] .col-main,
+  body[data-view="fixtures"] .col-side, body[data-view="results"] .col-side,
+  body[data-view="table"] #panel-news, body[data-view="news"] #panel-table { display: none; }
+  .panel-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .standings { border-top: var(--rule-bar) solid var(--color-rule-2); }
+  .news li:first-child { border-top: var(--rule-bar) solid var(--color-rule-2); }
+  .page-head { margin-bottom: var(--space-md); }
+  .views { width: 100%; gap: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .views a { height: 2.75rem; margin-bottom: -1px; }
+}
+@media (max-width: 40rem) {
+  .updated { font-size: var(--text-xs); }
+  .page-head h1 { font-size: var(--text-2xl); }
+  .league-tab { height: 2.75rem; }
+}
+/* The sheet stacks home over away whenever its own column is narrow, whatever the screen */
+@container sheet (max-width: 36rem) {
+  .match, .match:has(.m-league) { grid-template-columns: 3.75rem minmax(0, 1fr) auto; grid-template-areas: "when home score" "when away score" "when league league"; row-gap: 0; padding-block: var(--space-xs); }
+  .m-when { grid-area: when; }
+  .m-home { grid-area: home; flex-direction: row-reverse; justify-content: flex-end; text-align: left; }
+  .m-away { grid-area: away; }
+  .m-team { min-height: 1.75rem; }
+  .m-score { grid-area: score; flex-direction: column; gap: 0; line-height: 1.75rem; font-size: var(--text-md); }
+  .m-score .m-sep, .m-score-none { display: none; }
+  .m-league { grid-area: league; text-align: left; font-size: var(--text-xs); }
+}
+@media (max-width: 22.5rem) { .standings .wdl { display: none; } }

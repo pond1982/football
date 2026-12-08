@@ -1,0 +1,56 @@
+name: Update data and deploy
+
+on:
+  schedule:
+    # 23:30 UTC = 06:30 in Bangkok, after the European evening matches have finished.
+    # To update more often, add more cron lines (for example '30 5,11,17,23 * * *').
+    - cron: '30 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch fixtures, tables and news
+        if: github.event_name != 'push'
+        run: node scripts/update.mjs
+
+      - name: Commit the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/data.json index.html
+          git diff --cached --quiet || git commit -m "Daily data update"
+          git push
+
+      - name: Collect the site files
+        run: |
+          mkdir _site
+          cp -r index.html styles.css tokens.css base.css app.js render.js data _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
