@@ -70,7 +70,7 @@ export const viewHref = (league, view) => `#/${league}/${view}`;
 // href: where a tab leads. The page uses hash links; the build passes real page addresses for search engines.
 export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
   const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
-  return tab('all', STR[lang].all) + tab('today', STR[lang].today) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+  return tab('today', STR[lang].today) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
 }
 
 // The football day runs from 06:00 to 06:00, so a 02:00 kick-off sits with the evening before it.
