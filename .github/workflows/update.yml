@@ -55,7 +55,7 @@ jobs:
       - name: Collect the site files
         run: |
           mkdir -p _site/data
-          cp index.html styles.css tokens.css base.css app.js render.js espn.js _site/
+          cp index.html styles.css tokens.css base.css app.js render.js espn.js analytics.js _site/
           cp -r cal brand _site/
           cp manifest.webmanifest sw.js sitemap.xml robots.txt _site/
           # One folder per league page, plus the today page (the list is written by the build)

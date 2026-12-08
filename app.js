@@ -6,6 +6,7 @@ import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js';
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
+import { analyticsOn, track, pageView } from './analytics.js';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';
@@ -124,9 +125,11 @@ function render() {
   shown = new Map(matches.map((m) => [m.id, m]));
   const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : scope === 'today' ? S.todayTitle : S.all;
 
-  $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang);
+  // Tabs link to each league's real page (for search engines); a click still switches in place.
+  $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
   $('title').textContent = title;
   document.title = scope === 'today' ? `${title} | ${BRAND}` : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
+  pageView(document.title);
   const upcoming = matches.some((m) => new Date(m.date).getTime() > now);
   $('tools').innerHTML = renderTools({
     lang, favs, team,
@@ -215,6 +218,7 @@ function showDetail(li, fresh) {
 async function toggleDetail(li) {
   const id = li.dataset.id, m = shown.get(id);
   if (!m) return;
+  if (!open.has(id)) track('match_open', { match: `${m.home.name} v ${m.away.name}`, league: m.league || '', has_preview: m.pv ? 'yes' : 'no' });
   if (open.has(id)) {
     open.delete(id);
     li.querySelector('.m-detail')?.remove();
@@ -410,11 +414,18 @@ document.querySelector('.lang').addEventListener('click', (e) => {
   render();
 });
 document.addEventListener('click', (e) => {
+  const tabLink = e.target.closest('a[data-route]');
+  if (tabLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+    e.preventDefault();
+    if (location.hash !== tabLink.dataset.route) location.hash = tabLink.dataset.route;
+    return;
+  }
   const fav = e.target.closest('[data-fav]');
   if (fav) {
     const n = fav.dataset.fav;
     if (favs.has(n)) favs.delete(n); else favs.add(n);
     saveFavs();
+    if (favs.has(n)) track('follow_team', { team: n });
     render();
     if (favs.has(n)) document.querySelectorAll('.star[data-fav]').forEach((b) => { if (b.dataset.fav === n) b.classList.add('pop'); });
     return;
@@ -425,6 +436,7 @@ document.addEventListener('click', (e) => {
     alertsOn = !alertsOn;
     try { localStorage.setItem('alerts', alertsOn ? 'on' : 'off'); } catch { /* storage blocked */ }
     if (alertsOn) {
+      track('goal_alerts_on');
       beep(); // the click unlocks sound, and lets the user hear what an alert is
       if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
       liveTick();
@@ -437,6 +449,7 @@ document.addEventListener('click', (e) => {
     const m = shown.get(share.dataset.share);
     if (!m) return;
     const url = `${BASE.href}#/m/${encodeURIComponent(m.id)}`;
+    track('share', { content_type: 'match', item_id: m.id });
     const when = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH-u-ca-gregory' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(m.date));
     const text = `${m.home.name} v ${m.away.name}, ${when}${m.watch && m.status !== 'ft' ? `, ${m.watch}` : ''}`;
     if (navigator.share) navigator.share({ title: `${m.home.name} v ${m.away.name}`, text, url }).catch(() => {});
@@ -446,6 +459,7 @@ document.addEventListener('click', (e) => {
   const openBtn = e.target.closest('.m-open');
   if (openBtn) { toggleDetail(openBtn.closest('.match-item')); return; }
   if (e.target.closest('[data-cal]')) {
+    track('add_to_calendar');
     const from = Date.now() - 86400e3;
     const list = [...shown.values()].filter((m) => new Date(m.date).getTime() > from);
     const a = document.createElement('a');
@@ -485,6 +499,8 @@ document.addEventListener('error', (e) => {
 
 // Install as an app: the browser says when it is possible; the footer then offers it.
 let installEvt = null;
+window.addEventListener('appinstalled', () => track('app_installed'));
+if (analyticsOn) $('ga-note').hidden = false;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $('install').hidden = false; });
 $('install').addEventListener('click', async () => {
   if (!installEvt) return;

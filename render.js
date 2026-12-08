@@ -22,6 +22,7 @@ export const STR = {
     player: 'ผู้เล่น', age: 'อายุ', apps: 'ลงเล่น', goals: 'ประตู', noSquad: 'ยังไม่มีรายชื่อผู้เล่นของทีมนี้', loadingSquad: 'กำลังโหลดรายชื่อผู้เล่น',
     alerts: 'แจ้งเตือนประตู', goal: 'ประตู', install: 'ติดตั้งเป็นแอป', offline: 'ออฟไลน์อยู่ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด',
     crestNote: 'ตราสโมสรและชื่อลีกเป็นเครื่องหมายการค้าของเจ้าของ ใช้เพื่อระบุทีมเท่านั้น เว็บนี้ไม่ได้เป็นส่วนหนึ่งของลีกหรือสโมสรใด',
+    gaNote: 'เว็บนี้ใช้ Google Analytics นับจำนวนผู้เข้าชม ไม่ใช้เพื่อการโฆษณา',
     sources: 'ข้อมูลโปรแกรมจาก ESPN และ TheSportsDB หัวข้อข่าวลิงก์ไปยังต้นทาง',
   },
   en: {
@@ -44,6 +45,7 @@ export const STR = {
     player: 'Player', age: 'Age', apps: 'Apps', goals: 'Goals', noSquad: 'No squad list for this team yet.', loadingSquad: 'Loading the squad',
     alerts: 'Goal alerts', goal: 'Goal', install: 'Install as an app', offline: 'You are offline. Showing the last saved data.',
     crestNote: 'Club crests and league names are trademarks of their owners, shown only to identify teams. This site is not affiliated with any league or club.',
+    gaNote: 'This site uses Google Analytics to count visits. It is not used for advertising.',
     sources: 'Fixture data from ESPN and TheSportsDB. Headlines link to the original publisher.',
   },
 };
@@ -68,8 +70,9 @@ const timeOf = (date, tz) => fmt('en', tz, { hour: '2-digit', minute: '2-digit',
 export const viewHref = (league, view) => `#/${league}/${view}`;
 
 // href: where a tab leads. The page uses hash links; the build passes real page addresses for search engines.
+// Every tab also carries its in-page route, so the page can switch league without a reload.
 export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
-  const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
+  const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}" data-route="${esc(viewHref(id, 'matches'))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
   return tab('today', STR[lang].today) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
 }
 

@@ -73,3 +73,9 @@ For matches kicking off in the next 48 hours (top five leagues, Champions League
 - **Guardrails:** the instructions forbid anything not in the sheet (injuries, line-ups, tactics), score predictions and betting language. After writing, every score and every number above ten in the text is checked against the sheet, and a preview that fails is dropped. Each preview is labelled as written by AI.
 - **Cost:** each preview is written once and saved in `data/previews.json`. `PREVIEW_MAX` (default 40) caps how many are written per run. The model is set by `MODEL` in `scripts/preview.mjs` (or a `PREVIEW_MODEL` variable in the workflow).
 - **Trying it locally:** `npm install`, then `ANTHROPIC_API_KEY=... node scripts/update.mjs --previews`.
+
+## Analytics and search
+
+- **Google Analytics:** put the GA4 measurement ID (`G-XXXXXXXXXX`) in `<meta name="ga-id">` near the top of `index.html`, then push. Empty means no tracking. It counts page views (each league or team view) and a few actions: opening a match, sharing, following a team, adding to the calendar, turning on goal alerts and installing the app. Advertising signals are off, local previews are not counted, and a line in the footer tells visitors.
+- **Search Console:** to verify with the HTML tag method, put the code in `<meta name="google-site-verification">` in `index.html`. Then submit `sitemap.xml` there.
+- **Structured data:** every page carries schema.org data: the site, a breadcrumb, and each upcoming match as a `SportsEvent`.

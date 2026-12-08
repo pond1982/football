@@ -435,7 +435,7 @@ async function build(data) {
   const lang = 'th', tz = 'Asia/Bangkok', now = new Date(data.updated).getTime();
   const S = STR[lang];
   const ver = createHash('sha1');
-  for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js']) ver.update(await readFile(path.join(ROOT, f)));
+  for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js', 'analytics.js']) ver.update(await readFile(path.join(ROOT, f)));
   const v = ver.digest('hex').slice(0, 8);
   const label = (id) => data.watch?.leagues?.[id]?.label;
   const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
@@ -452,9 +452,11 @@ async function build(data) {
     put('leagues', renderLeagueTabs(data.leagues, scope, lang, tabHref));
     put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${S.thaiTime})`);
     let title, desc, url;
+    let listed = [];
     if (lg) {
       put('title', lg.th);
       put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label(lg.id) })), { lang, tz, now }));
+      listed = lg.matches.map((m) => ({ ...m, league: lg.name }));
       put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics` }));
       put('leaders', renderLeaders(lg.leaders, lang));
       put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
@@ -469,6 +471,7 @@ async function build(data) {
       const every = data.leagues.flatMap((l) => l.matches.filter((m) => !l.agg || !seen.has(m.id)).map((m) => ({ ...m, league: l.th, watch: label(l.id) })))
         .sort((a, b) => a.date.localeCompare(b.date));
       put('title', S.todayTitle);
+      listed = todayMatches(every, now, tz).map((m) => ({ ...m, league: data.leagues.find((l) => l.matches.some((x) => x.id === m.id))?.name }));
       put('matches', renderMatches(todayMatches(every, now, tz), { lang, tz, now, showLeague: true, emptyText: S.noToday }));
       put('tools', '');
       put('leaders', '');
@@ -480,6 +483,17 @@ async function build(data) {
       desc = 'โปรแกรมบอลวันนี้ถึงเช้าพรุ่งนี้ เวลาไทย รวมทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมช่องถ่ายทอดสด';
       url = SITE; // the home page shows the same thing, so it is the canonical address
     }
+    // Structured data: what the site is, where this page sits, and the matches still to be played,
+    // so a search engine can read fixtures as events.
+    const ld = [{ '@type': 'WebSite', '@id': `${SITE}#site`, name: 'เปิดบอล', alternateName: 'Perd Ball', url: SITE, inLanguage: 'th', description: 'โปรแกรมบอล ผลบอล ตารางคะแนน และช่องถ่ายทอดสด เวลาไทย' }];
+    if (lg) ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: lg.th, item: url }] });
+    for (const m of listed.filter((x) => x.status === 'sched' && new Date(x.date).getTime() > now).slice(0, 30)) {
+      const team = (t) => ({ '@type': 'SportsTeam', name: teamKey(t) });
+      ld.push({ '@type': 'SportsEvent', name: `${teamKey(m.home)} v ${teamKey(m.away)}`, sport: 'Soccer', startDate: m.date, eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', homeTeam: team(m.home), awayTeam: team(m.away), competitor: [team(m.home), team(m.away)],
+        ...(m.venue ? { location: { '@type': 'Place', name: m.venue } } : {}), ...(m.league ? { superEvent: { '@type': 'SportsEvent', name: m.league } } : {}), url });
+    }
+    put('ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>`);
     html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
     html = html.replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replace(/#\/[^/"]+\//g, `#/${scope}/`));
     if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
@@ -488,6 +502,7 @@ async function build(data) {
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
+      .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, '$1="../$2"');
