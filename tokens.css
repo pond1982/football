@@ -13,7 +13,7 @@
   --color-ink: #1f3038; --color-ink-2: #2c3c44; --color-muted: #5d6b72;
   --color-rule: #cdd4d8; --color-rule-2: #1f3038;
   --color-accent: #0d7480; --color-accent-ink: #f7f9fa; --color-accent-deep: #0a5b65;
-  --color-canvas: #e2e9ec; --color-band: #0a5b65; --color-band-2: #0c6470; --color-pitch-line: rgb(255 255 255 / 0.16);
+  --color-canvas: #e2e9ec; --color-band: #0a5b65; --color-band-2: #0c6470; --color-pitch-line: rgb(255 255 255 / 0.16); --color-pitch-shade: rgb(6 30 20 / 0.78); --color-pitch-shade-2: rgb(6 30 20 / 0.35);
   --color-focus: #0d7480; --color-slot: #9ea7ab;
   --font-display: "Familjen Grotesk", "Noto Sans Thai", system-ui, sans-serif; --font-body: "Familjen Grotesk", "Noto Sans Thai", system-ui, sans-serif;
   --font-outlier: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -35,7 +35,7 @@
   --color-ink: #eef2f4; --color-ink-2: #d3dadd; --color-muted: #9ea7ab;
   --color-rule: #3d4f58; --color-rule-2: #9ea7ab;
   --color-accent: #5cc4ce; --color-accent-ink: #10222a; --color-accent-deep: #5cc4ce;
-  --color-canvas: #182730; --color-band: #15393f; --color-band-2: #183f46; --color-pitch-line: rgb(255 255 255 / 0.1);
+  --color-canvas: #182730; --color-band: #15393f; --color-band-2: #183f46; --color-pitch-line: rgb(255 255 255 / 0.1); --color-pitch-shade: rgb(4 18 14 / 0.85); --color-pitch-shade-2: rgb(4 18 14 / 0.55);
   --color-focus: #5cc4ce; --color-slot: #5d6b72;
   --color-error: #f08a7b; --color-success: #7fd1a0;
   --zone-1: #5cc4ce; --zone-2: #8fb4dc; --zone-3: #9fcf7a; --zone-4: #b3a6e0; --zone-warn: #e0a85c; --zone-out: #f08a7b;

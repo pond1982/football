@@ -1,6 +1,6 @@
 // Share picked matches as phone-sized images (for LINE, Facebook, stories) and as plain text.
 // Images are drawn on a canvas, 1080 px wide, at most PER matches each, in the site's own colours.
-import { STR, teamKey, roundName } from './render.js?v=e02bc311';
+import { STR, teamKey, roundName } from './render.js?v=891632cb';
 
 const W = 1080, PAD = 56, PER = 8;
 const SITE = 'pond1982.github.io/football';
@@ -76,6 +76,24 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, w, h, r);
 }
 
+// The header is the same photographed pitch as the site; drawn stripes stand in if it fails to load.
+// fx: where the centre circle should sit across the header (0 to 1).
+const pitchImg = () => loadCrest(new URL('brand/pitch-share.jpg', import.meta.url).href);
+async function drawPitch(ctx, h, c, fx, shadeLeft) {
+  const img = await pitchImg();
+  if (img) {
+    const scale = Math.max(W / img.width, h / img.height), sw = W / scale, sh = h / scale;
+    const sx = Math.min(Math.max(img.width / 2 - fx * sw, 0), img.width - sw), sy = (img.height - sh) / 2;
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, W, h);
+    const g = ctx.createLinearGradient(0, 0, shadeLeft ? W : 0, shadeLeft ? 0 : h);
+    g.addColorStop(0, shadeLeft ? 'rgb(6 30 20 / 0.8)' : 'rgb(6 30 20 / 0.55)');
+    g.addColorStop(1, shadeLeft ? 'rgb(6 30 20 / 0.25)' : 'rgb(6 30 20 / 0.7)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, h);
+    return;
+  }
+  for (let x = 0; x < W; x += 192) { ctx.fillStyle = c.band; ctx.fillRect(x, 0, 96, h); ctx.fillStyle = c.band2; ctx.fillRect(x + 96, 0, 96, h); }
+}
+
 const HEAD = 300, DAY = 96, ROW = 196, GAP = 16, FOOT = 230, QR = 176;
 // A QR code of the site address, made once (brand/qr.png), sits beside the address at the foot.
 const qrImg = () => loadCrest(new URL('brand/qr.png', import.meta.url).href);
@@ -95,10 +113,7 @@ async function drawPage(groups, { lang, tz, title, page, pages }) {
 
   // Ground, then the pitch band: mown stripes, halfway line, centre circle.
   ctx.fillStyle = c.canvas; ctx.fillRect(0, 0, W, H);
-  for (let x = 0; x < W; x += 192) { ctx.fillStyle = c.band; ctx.fillRect(x, 0, 96, HEAD); ctx.fillStyle = c.band2; ctx.fillRect(x + 96, 0, 96, HEAD); }
-  ctx.strokeStyle = c.line; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(880, 0); ctx.lineTo(880, HEAD); ctx.stroke();
-  ctx.beginPath(); ctx.arc(880, HEAD / 2, 110, 0, Math.PI * 2); ctx.stroke();
+  await drawPitch(ctx, HEAD, c, 0.8, true);
   const onBand = '#f7f9fa', onBandMuted = '#bcd5d9'; // the band keeps light type in both themes, as on the page
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = onBandMuted; ctx.font = `500 34px ${display}`;
@@ -284,10 +299,7 @@ export async function matchImage(m, sum, { lang, tz }) {
   cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
   ctx.fillStyle = c.canvas; ctx.fillRect(0, 0, W, H);
-  for (let x = 0; x < W; x += 192) { ctx.fillStyle = c.band; ctx.fillRect(x, 0, 96, TOP - 40); ctx.fillStyle = c.band2; ctx.fillRect(x + 96, 0, 96, TOP - 40); }
-  ctx.strokeStyle = c.line; ctx.lineWidth = 4;
-  ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, TOP - 40); ctx.stroke();
-  ctx.beginPath(); ctx.arc(mid, (TOP - 40) / 2 + 20, 150, 0, Math.PI * 2); ctx.stroke();
+  await drawPitch(ctx, TOP - 40, c, 0.5, false);
   const onBand = '#f7f9fa', onBandMuted = '#bcd5d9';
   ctx.fillStyle = onBandMuted; ctx.font = `500 32px ${display}`;
   ctx.fillText('เปิดบอล', PAD, 80);
