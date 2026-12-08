@@ -45,7 +45,7 @@ async function get(url, { as = 'json', tries = 4 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
       const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(25000) });
-      if (res.status === 429) { await sleep(25000 * (i + 1)); throw new Error('429 rate limited'); }
+      if (res.status === 429) { await sleep(20000 * (i + 1)); throw new Error('429 rate limited'); }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return as === 'json' ? await res.json() : await res.text();
     } catch (e) { lastErr = e; await sleep(800 * (i + 1)); }
@@ -135,38 +135,59 @@ async function espnNews(lg) {
 const SDB = 'https://www.thesportsdb.com/api/v1/json/123';
 const sdbBadge = (u) => (httpUrl(u) ? `${u}/tiny` : '');
 
+function sdbMatch(e, now) {
+  const date = iso(e.strTimestamp ? `${e.strTimestamp.replace(/Z$/, '')}Z` : `${e.dateEvent}T${e.strTime || '12:00:00'}Z`);
+  if (!date || !e.strHomeTeam || !e.strAwayTeam) return null;
+  const num = (v) => (v === null || v === '' || v === undefined ? null : Number(v));
+  const hs = num(e.intHomeScore), as = num(e.intAwayScore);
+  const s = (e.strStatus || '').toLowerCase();
+  let status = 'sched';
+  if (e.strPostponed === 'yes' || /postpon/.test(s)) status = 'postponed';
+  else if (/cancel|abandon/.test(s)) status = 'canceled';
+  else if (hs !== null && as !== null && (/finish|^ft$|aet|pen/.test(s) || new Date(date).getTime() < now - 3 * 3600e3)) status = 'ft';
+  const played = status === 'ft';
+  return { id: `s${e.idEvent}`, date, status, round: Number(e.intRound) || 0,
+    home: { name: e.strHomeTeam, full: e.strHomeTeam, logo: sdbBadge(e.strHomeTeamBadge), score: played ? hs : null },
+    away: { name: e.strAwayTeam, full: e.strAwayTeam, logo: sdbBadge(e.strAwayTeamBadge), score: played ? as : null },
+    venue: e.strVenue || '' };
+}
+
+// Finished rounds never change, so they are kept in data/rounds-<league>.json and only
+// rounds that are still open (or close to kick-off) are fetched again. A normal day needs
+// a handful of requests, which keeps the job well inside the free key's rate limit.
 async function sportsdbLeague(lg) {
+  const cacheFile = path.join(ROOT, 'data', `rounds-${lg.id}.json`);
   const info = await get(`${SDB}/lookupleague.php?id=${lg.sdbId}`);
   const season = info.leagues?.[0]?.strCurrentSeason;
   if (!season) throw new Error('no current season');
-  const all = [];
-  let empty = 0;
+  let cache = { season, rounds: {} };
+  try { const c = JSON.parse(await readFile(cacheFile, 'utf8')); if (c.season === season) cache = c; } catch { /* no cache yet */ }
+  const now = Date.now(), started = Date.now();
+  const weekly = new Date().getUTCDay() === 1; // on Mondays, re-check far-off rounds for date changes
+  let empty = 0, fetched = 0;
   for (let r = 1; r <= 46 && empty < 2; r++) {
+    const have = cache.rounds[r];
+    if (have?.length) {
+      const open = have.filter((m) => m.status !== 'ft' && m.status !== 'canceled');
+      const soon = open.some((m) => new Date(m.date).getTime() < now + 30 * 86400e3);
+      if (!open.length || (!soon && !weekly)) { empty = 0; continue; }
+    }
+    if (Date.now() - started > 6 * 60e3) { log(`  ${lg.id}: time budget used, keeping cached rounds from ${r}`); break; }
     await sleep(3000); // the free key allows about 30 requests a minute
-    const j = await get(`${SDB}/eventsround.php?id=${lg.sdbId}&r=${r}&s=${season}`);
-    const evs = Array.isArray(j.events) ? j.events : [];
-    if (!evs.length) { empty++; continue; }
+    let evs;
+    try { evs = (await get(`${SDB}/eventsround.php?id=${lg.sdbId}&r=${r}&s=${season}`)).events; }
+    catch (e) { if (have?.length) { log(`  round ${r}: ${e.message} (kept cached)`); continue; } throw e; }
+    fetched++;
+    const ms = (Array.isArray(evs) ? evs : []).map((e) => sdbMatch(e, now)).filter(Boolean);
+    if (!ms.length) { if (!have?.length) empty++; continue; }
     empty = 0;
-    all.push(...evs);
+    cache.rounds[r] = ms;
   }
-  if (!all.length) throw new Error('no events');
-  const now = Date.now();
-  const matches = all.map((e) => {
-    const date = iso(e.strTimestamp ? `${e.strTimestamp.replace(/Z$/, '')}Z` : `${e.dateEvent}T${e.strTime || '12:00:00'}Z`);
-    if (!date || !e.strHomeTeam || !e.strAwayTeam) return null;
-    const hs = e.intHomeScore === null || e.intHomeScore === '' || e.intHomeScore === undefined ? null : Number(e.intHomeScore);
-    const as = e.intAwayScore === null || e.intAwayScore === '' || e.intAwayScore === undefined ? null : Number(e.intAwayScore);
-    const s = (e.strStatus || '').toLowerCase();
-    let status = 'sched';
-    if (e.strPostponed === 'yes' || /postpon/.test(s)) status = 'postponed';
-    else if (/cancel|abandon/.test(s)) status = 'canceled';
-    else if (hs !== null && as !== null && (/finish|^ft$|aet|pen/.test(s) || new Date(date).getTime() < now - 3 * 3600e3)) status = 'ft';
-    const played = status === 'ft';
-    return { id: `s${e.idEvent}`, date, status, round: Number(e.intRound) || 0,
-      home: { name: e.strHomeTeam, full: e.strHomeTeam, logo: sdbBadge(e.strHomeTeamBadge), score: played ? hs : null },
-      away: { name: e.strAwayTeam, full: e.strAwayTeam, logo: sdbBadge(e.strAwayTeamBadge), score: played ? as : null },
-      venue: e.strVenue || '' };
-  }).filter(Boolean);
+  const matches = Object.values(cache.rounds).flat();
+  if (!matches.length) throw new Error('no events');
+  log(`  ${lg.id}: ${fetched} rounds fetched, ${Object.keys(cache.rounds).length} in cache`);
+  await mkdir(path.dirname(cacheFile), { recursive: true });
+  await writeFile(cacheFile, JSON.stringify(cache));
 
   // The free key only returns the top five of the table, so build it from the results.
   const t = new Map();

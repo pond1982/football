@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
   pages: write
   id-token: write
 
@@ -21,6 +22,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -39,17 +41,18 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/data.json index.html
+          git add data index.html
           git diff --cached --quiet || git commit -m "Daily data update"
           git push
 
       - name: Collect the site files
         run: |
-          mkdir _site
-          cp -r index.html styles.css tokens.css base.css app.js render.js data _site/
+          mkdir -p _site/data
+          cp index.html styles.css tokens.css base.css app.js render.js _site/
+          cp data/data.json _site/data/
 
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - id: deploy
