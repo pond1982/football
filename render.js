@@ -71,9 +71,33 @@ export const viewHref = (league, view) => `#/${league}/${view}`;
 
 // href: where a tab leads. The page uses hash links; the build passes real page addresses for search engines.
 // Every tab also carries its in-page route, so the page can switch league without a reload.
+// Leagues sit in menus by region, with sub-headings inside a menu. A league missing here lands in "Other".
+const NAV_GROUPS = [
+  { th: 'อังกฤษ', en: 'England', parts: [{ th: 'ลีก', en: 'League', ids: ['eng.1'] }, { th: 'ถ้วย', en: 'Cups', ids: ['eng.fa', 'eng.league_cup'] }] },
+  { th: 'ยุโรป', en: 'Europe', parts: [{ th: 'ลีก', en: 'Leagues', ids: ['esp.1', 'ger.1', 'ita.1', 'fra.1'] }, { th: 'ถ้วยยุโรป', en: 'European cups', ids: ['uefa.champions', 'uefa.europa'] }] },
+  { th: 'ไทย เอเชีย', en: 'Thailand, Asia', parts: [{ th: 'ไทย', en: 'Thailand', ids: ['tha.1', 'tha.nt'] }, { th: 'เอเชีย', en: 'Asia', ids: ['afc.champions', 'afc.asian.cup', 'jpn.1'] }] },
+];
+const CHEVRON = '<svg class="chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
-  const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}" data-route="${esc(viewHref(id, 'matches'))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
-  return tab('today', STR[lang].today) + tab('results', STR[lang].lastNight) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+  const logoImg = (logo) => (safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : '');
+  const link = (cls, id, label, logo) => `<a class="${cls}" href="${esc(href(id))}" data-route="${esc(viewHref(id, 'matches'))}"${id === current ? ' aria-current="page"' : ''}>${logoImg(logo)}${esc(label)}</a>`;
+  const name = (l) => (lang === 'th' ? l.th : l.name);
+  const byId = new Map(leagues.map((l) => [l.id, l]));
+  const placed = new Set(NAV_GROUPS.flatMap((g) => g.parts.flatMap((p) => p.ids)));
+  const rest = leagues.filter((l) => !placed.has(l.id)).map((l) => l.id);
+  const groups = rest.length ? [...NAV_GROUPS, { th: 'อื่นๆ', en: 'Other', parts: [{ ids: rest }] }] : NAV_GROUPS;
+  const menu = (g) => {
+    const parts = g.parts.map((p) => ({ ...p, items: p.ids.map((id) => byId.get(id)).filter(Boolean) })).filter((p) => p.items.length);
+    if (!parts.length) return '';
+    const here = parts.flatMap((p) => p.items).find((l) => l.id === current);
+    // The button names the league you are on, so the bar always says where you are (phones keep the region name).
+    const gName = esc(lang === 'th' ? g.th : g.en);
+    const label = here ? `${logoImg(here.logo)}<span class="g-here">${esc(name(here))}</span><span class="g-name">${gName}</span>` : gName;
+    const body = parts.map((p) => `<div class="league-part">${parts.length > 1 && p.th ? `<p class="league-part-head">${esc(lang === 'th' ? p.th : p.en)}</p>` : ''}${p.items.map((l) => link('league-item', l.id, name(l), l.logo)).join('')}</div>`).join('');
+    return `<details class="league-group" name="league-group"><summary class="league-tab"${here ? ' data-here' : ''}>${label}${CHEVRON}</summary><div class="league-menu">${body}</div></details>`;
+  };
+  return link('league-tab', 'today', STR[lang].today) + link('league-tab', 'results', STR[lang].lastNight) + groups.map(menu).join('');
 }
 
 // Other names people search a competition by.

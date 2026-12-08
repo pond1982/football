@@ -417,7 +417,14 @@ document.querySelector('.lang').addEventListener('click', (e) => {
   try { localStorage.setItem('lang', lang); } catch { /* storage blocked */ }
   render();
 });
+// League menus: one open at a time, closed by a pick, a click elsewhere or Escape.
+const closeMenus = (except) => document.querySelectorAll('.league-group[open]').forEach((d) => { if (d !== except) d.open = false; });
+document.addEventListener('keydown', (e) => {
+  const open = document.querySelector('.league-group[open]');
+  if (e.key === 'Escape' && open) { open.open = false; open.querySelector('summary').focus(); }
+});
 document.addEventListener('click', (e) => {
+  closeMenus(e.target.closest('summary') ? e.target.closest('.league-group') : null);
   const tabLink = e.target.closest('a[data-route]');
   if (tabLink && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
     e.preventDefault();

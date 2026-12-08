@@ -60,7 +60,37 @@ h1:lang(th), h2:lang(th), h3:lang(th) { line-height: 1.3; }
 .league-tab:lang(th) { font-size: var(--text-md); }
 .league-tab:hover { background: var(--color-paper-3); }
 .league-tab:active { background: var(--color-rule); }
-.league-tab[aria-current="page"] { background: var(--color-accent); color: var(--color-accent-ink); }
+.league-tab[aria-current="page"], .league-tab[data-here] { background: var(--color-accent); color: var(--color-accent-ink); }
+/* League menus: a details element per region. On wide screens the menu hangs under its button;
+   on phones the bar may scroll, so the menu spans the bar instead (its box is the sticky nav). */
+.league-group { flex: none; position: relative; }
+.league-group > summary { list-style: none; cursor: pointer; user-select: none; }
+.league-group > summary::-webkit-details-marker { display: none; }
+.league-group .chev { flex: none; margin-inline-start: calc(var(--space-2xs) * -1); transition: transform var(--m-out) var(--ease); }
+.league-group[open] > summary:not([data-here]) { background: var(--color-paper-3); }
+.league-group[open] .chev { transform: rotate(180deg); }
+.league-menu { position: absolute; top: calc(100% + var(--space-xs)); left: 0; z-index: var(--z-dropdown); display: flex; gap: var(--space-md); width: max-content; max-width: calc(100vw - 2 * var(--space-md)); padding: var(--space-sm); background: var(--color-paper); color: var(--color-ink); border: var(--rule-bar) solid var(--color-rule-2); border-radius: var(--radius-card); }
+.league-group:last-child .league-menu { left: auto; right: 0; }
+.league-group .g-name { display: none; }
+.league-part { display: flex; flex-direction: column; gap: var(--space-3xs); min-width: 11rem; }
+.league-part-head { margin: 0 0 var(--space-2xs); padding-inline: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.league-item { display: flex; align-items: center; gap: var(--space-xs); min-height: 2.5rem; padding: 0 var(--space-sm); border-radius: var(--radius-card); color: var(--color-ink-2); text-decoration: none; font-weight: 500; white-space: nowrap; transition: background-color var(--m-out) var(--ease); }
+.league-item:hover { background: var(--color-paper-2); }
+.league-item:focus-visible, .league-group > summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.league-item[aria-current="page"] { background: var(--color-accent); color: var(--color-accent-ink); }
+@media (min-width: 40.01rem) { .leagues-in { overflow: visible; } }
+@media (max-width: 40rem) {
+  .league-group { position: static; }
+  /* Five items must fit a 360px phone without scrolling */
+  .leagues-in { gap: 0; padding-inline: var(--space-2xs); }
+  .league-group > summary .league-logo, .league-group .g-here { display: none; }
+  .league-group .g-name { display: inline; }
+  .league-tab, .league-tab:lang(th) { padding: 0 var(--space-xs); font-size: 0.9375rem; }
+  .league-group .chev { margin-inline-start: calc(var(--space-xs) * -1 + var(--space-3xs)); }
+  .league-menu, .league-group:last-child .league-menu { left: var(--gutter); right: var(--gutter); top: 100%; width: auto; max-width: none; flex-direction: column; gap: var(--space-xs); }
+  .league-part { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .league-group .chev { transition: none; } }
 
 /* Page head */
 .page { flex: 1; padding-block: var(--space-lg) var(--space-2xl); }
@@ -334,3 +364,32 @@ a.watch-name:hover { text-decoration-color: var(--color-accent-deep); }
 @keyframes fade { from { opacity: 0.4; } }
 @keyframes pop { 50% { transform: scale(1.35); } }
 @keyframes roll { from { opacity: 0; transform: translateY(70%); } }
+
+/* Ground and surfaces: a tinted canvas with the fixtures and side panels as cards on it, and a
+   pitch (mown stripes, halfway line, centre circle) behind the page title, so no screen is one sheet of white. */
+body { background: var(--color-canvas); }
+.leagues { background: var(--color-paper); }
+.page { padding-top: 0; }
+.page-head {
+  --color-ink: #f7f9fa; --color-ink-2: #e3edef; --color-muted: #bcd5d9; --color-rule: #4d8a92; --color-accent-deep: #9fe3ea; --color-focus: #9fe3ea;
+  position: relative; isolation: isolate; color: var(--color-ink); padding-block: var(--space-xl) var(--space-lg); margin-bottom: var(--space-xl);
+}
+.page-head::before {
+  content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(50% - 50vw);
+  background:
+    radial-gradient(circle at 82% 50%, var(--color-pitch-line) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 50%, transparent 0 87px, var(--color-pitch-line) 88px 90px, transparent 91px),
+    linear-gradient(90deg, transparent calc(82% - 1px), var(--color-pitch-line) calc(82% - 1px) calc(82% + 1px), transparent calc(82% + 1px)),
+    repeating-linear-gradient(90deg, var(--color-band) 0 96px, var(--color-band-2) 96px 192px);
+}
+.page-head .views a[aria-current="page"] { border-bottom-color: var(--color-accent-deep); }
+.day, .panel { background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: 0 var(--space-md) var(--space-2xs); }
+.day.is-today { border-top: 4px solid var(--color-accent); }
+.day-head, .panel-head { border-top: 0; border-bottom: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--space-sm); }
+.day-head + .matches > :first-child .match { border-top: 0; }
+.day + .day { margin-top: var(--space-md); }
+@media (max-width: 40rem) {
+  .page-head { padding-block: var(--space-lg) 0; margin-bottom: var(--space-md); }
+  .page-head .views { border-bottom: 0; }
+  .day, .panel { padding-inline: var(--space-sm); }
+}
