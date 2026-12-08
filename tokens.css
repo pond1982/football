@@ -8,15 +8,19 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1240px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(98% 0.005 250); --color-paper-2: oklch(95% 0.006 250); --color-paper-3: oklch(91.5% 0.007 250);
-  --color-ink: oklch(16% 0.080 260); --color-ink-2: oklch(22% 0.060 258); --color-muted: oklch(50% 0.020 250);
-  --color-rule: oklch(78% 0.008 250); --color-rule-2: oklch(36% 0.060 255);
-  --color-accent: oklch(88% 0.200 120); --color-accent-ink: oklch(16% 0.080 260); --color-accent-deep: oklch(58% 0.145 125);
-  --color-focus: oklch(58% 0.145 125); --color-slot: oklch(76% 0.07 258);
-  --font-display: "Saira Condensed", "Noto Sans Thai", sans-serif; --font-body: "Albert Sans", "Noto Sans Thai", ui-sans-serif, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
-  --radius-card: 4px; --radius-pill: 4px; --rule-hair: 1px; --rule-bar: 2px;
+  /* Look dealt by taste-skill 2.5.1: palette "cool-white-slate" (Frost and slate), type "familjen", radius soft */
+  --color-paper: #f7f9fa; --color-paper-2: #ecf0f2; --color-paper-3: #dfe5e8;
+  --color-ink: #1f3038; --color-ink-2: #2c3c44; --color-muted: #5d6b72;
+  --color-rule: #cdd4d8; --color-rule-2: #1f3038;
+  --color-accent: #0d7480; --color-accent-ink: #f7f9fa; --color-accent-deep: #0a5b65;
+  --color-focus: #0d7480; --color-slot: #9ea7ab;
+  --font-display: "Familjen Grotesk", "Noto Sans Thai", system-ui, sans-serif; --font-body: "Familjen Grotesk", "Noto Sans Thai", system-ui, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-card: 8px; --radius-pill: 8px; --rule-hair: 1px; --rule-bar: 2px;
   --shadow-card: none;
-  --tracking-display: -0.015em; --display-weight: 800;
-  --color-on-ink-muted: oklch(80% 0.020 250); --side-col: 27rem; --row-h: 3rem;
+  --tracking-display: -0.03em; --display-weight: 500;
+  --color-on-ink-muted: #9ea7ab;
+  /* Motion, taste-skill's numbers: hover in 150ms and out 120ms, press 90ms, a panel 200ms, one ease-out, a softer one for entrances */
+  --m-in: 150ms; --m-out: 120ms; --m-press: 90ms; --m-panel: 200ms; --m-roll: 700ms; --m-enter: 700ms;
+  --ease: cubic-bezier(.2, .8, .2, 1); --m-ease-enter: cubic-bezier(.22, 1, .36, 1); --side-col: 27rem; --row-h: 3rem;
 }

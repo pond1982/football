@@ -127,13 +127,14 @@ function render() {
 }
 
 /* ---------- Match details ---------- */
-function showDetail(li) {
+function showDetail(li, fresh) {
   const m = shown.get(li.dataset.id);
   if (!m) return;
   li.querySelector('.m-detail')?.remove();
   li.querySelector('.m-open')?.setAttribute('aria-expanded', 'true');
   const got = sums.get(m.id);
   li.insertAdjacentHTML('beforeend', renderDetail(m, { lang, favs, sum: got?.sum, state: got?.state }));
+  if (fresh) li.querySelector('.m-detail')?.classList.add('is-new');
 }
 
 async function toggleDetail(li) {
@@ -150,7 +151,7 @@ async function toggleDetail(li) {
   const near = new Date(m.date).getTime() - Date.now() < 2 * 3600e3;
   if (id.startsWith('e') && near && !sums.has(id) && m.status !== 'postponed' && m.status !== 'canceled') {
     sums.set(id, { state: 'loading' });
-    showDetail(li);
+    showDetail(li, true);
     try {
       const res = await fetch(`${ESPN}/${encodeURIComponent(m.lid)}/summary?event=${encodeURIComponent(id.slice(1))}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -160,11 +161,12 @@ async function toggleDetail(li) {
     if (again && open.has(id)) showDetail(again);
     return;
   }
-  showDetail(li);
+  showDetail(li, true);
 }
 
 /* ---------- Live scores: ask ESPN for matches that have kicked off since the daily update ---------- */
 const gaveUp = new Set();
+const bumped = new Set();
 let ticking = false;
 async function liveTick() {
   if (!data || document.hidden || ticking) return;
@@ -191,13 +193,23 @@ async function liveTick() {
         if (f.status === 'live') stillOpen = true;
         if (f.status === 'sched' && Date.now() - new Date(f.date).getTime() < 3 * 3600e3) stillOpen = true;
         changed = true;
+        if (f.home.score !== m.home.score) bumped.add(`${m.id}|0`);
+        if (f.away.score !== m.away.score) bumped.add(`${m.id}|1`);
         return { ...f, fresh: true };
       });
       if (!stillOpen) gaveUp.add(k); // everything that day is settled, or will not be
     } catch { /* try again on the next tick */ }
   }));
   ticking = false;
-  if (changed) render();
+  if (changed) {
+    render();
+    // A score that changed rolls into place once.
+    for (const key of bumped) {
+      const [id, i] = key.split('|');
+      $('matches').querySelector(`[data-id="${CSS.escape(id)}"]`)?.querySelectorAll('.m-score .num')[+i]?.classList.add('rolled');
+    }
+    bumped.clear();
+  }
 }
 
 /* ---------- Team search ---------- */
@@ -261,6 +273,7 @@ document.addEventListener('click', (e) => {
     if (favs.has(n)) favs.delete(n); else favs.add(n);
     saveFavs();
     render();
+    if (favs.has(n)) document.querySelectorAll('.star[data-fav]').forEach((b) => { if (b.dataset.fav === n) b.classList.add('pop'); });
     return;
   }
   const openBtn = e.target.closest('.m-open');
@@ -282,7 +295,12 @@ $('q').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') { const first = $('q-list').querySelector('a'); if (first) location.hash = first.getAttribute('href'); }
 });
 $('search').addEventListener('focusout', () => setTimeout(() => { if (!$('search').contains(document.activeElement)) closeSearch(false); }, 150));
-window.addEventListener('hashchange', () => { closeSearch(true); open.clear(); render(); window.scrollTo({ top: 0 }); });
+window.addEventListener('hashchange', () => {
+  closeSearch(true); open.clear(); render(); window.scrollTo({ top: 0 });
+  const main = $('matches'); main.classList.remove('swap'); void main.offsetWidth; main.classList.add('swap');
+});
+// The load entrance plays once; after it, re-renders stay still.
+setTimeout(() => document.documentElement.classList.remove('enter'), 1200);
 wide.addEventListener('change', render);
 document.addEventListener('visibilitychange', liveTick);
 setInterval(liveTick, 60e3);
