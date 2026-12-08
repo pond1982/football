@@ -3,12 +3,12 @@
 
 export const STR = {
   th: {
-    all: 'ทุกลีก', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
+    all: 'ทุกลีก', matches: 'โปรแกรมและผล', recent: 'ผลที่ผ่านมา', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
     today: 'วันนี้', tomorrow: 'พรุ่งนี้', yesterday: 'เมื่อวาน',
     ft: 'จบ', aet: 'ต่อเวลา', pens: 'จุดโทษ', postponed: 'เลื่อน', canceled: 'ยกเลิก', live: 'กำลังแข่ง', awaiting: 'รอผล',
     team: 'ทีม', p: 'แข่ง', w: 'ชนะ', d: 'เสมอ', l: 'แพ้', gd: 'ได้เสีย', pts: 'แต้ม',
-    noFixtures: 'ยังไม่มีโปรแกรมในช่วง 3 สัปดาห์ข้างหน้า', seeResults: 'ดูผลบอลล่าสุด',
-    noResults: 'ยังไม่มีผลการแข่งขันในช่วง 7 วันที่ผ่านมา', seeFixtures: 'ดูโปรแกรม',
+    noFixtures: 'ยังไม่มีโปรแกรมในช่วง 3 สัปดาห์ข้างหน้า',
+    noMatches: 'ยังไม่มีโปรแกรมหรือผลการแข่งขันในช่วงนี้',
     noTable: 'เลือกลีกด้านบนเพื่อดูตารางคะแนน', noNews: 'ยังไม่มีข่าวใหม่ของลีกนี้',
     updated: 'อัปเดตล่าสุด', thaiTime: 'เวลาไทย', localTime: 'เวลาตามเครื่องของคุณ',
     loadError: 'โหลดข้อมูลล่าสุดไม่ได้', retry: 'ลองใหม่', leagues: 'เลือกลีก', views: 'มุมมอง',
@@ -16,12 +16,12 @@ export const STR = {
     sources: 'ข้อมูลโปรแกรมจาก ESPN และ TheSportsDB หัวข้อข่าวลิงก์ไปยังต้นทาง',
   },
   en: {
-    all: 'All leagues', fixtures: 'Fixtures', results: 'Results', table: 'Table', news: 'News',
+    all: 'All leagues', matches: 'Matches', recent: 'Recent results', fixtures: 'Fixtures', results: 'Results', table: 'Table', news: 'News',
     today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday',
     ft: 'FT', aet: 'AET', pens: 'Pens', postponed: 'Postponed', canceled: 'Cancelled', live: 'Live', awaiting: 'Awaiting result',
     team: 'Team', p: 'P', w: 'W', d: 'D', l: 'L', gd: 'GD', pts: 'Pts',
-    noFixtures: 'No fixtures in the next 3 weeks.', seeResults: 'See latest results',
-    noResults: 'No results in the last 7 days.', seeFixtures: 'See fixtures',
+    noFixtures: 'No fixtures in the next 3 weeks.',
+    noMatches: 'No fixtures or results in this period.',
     noTable: 'Pick a league above to see its table.', noNews: 'No recent news for this league.',
     updated: 'Last updated', thaiTime: 'Thai time', localTime: 'your local time',
     loadError: 'Could not load the latest data', retry: 'Try again', leagues: 'Leagues', views: 'Views',
@@ -49,9 +49,8 @@ const timeOf = (date, tz) => fmt('en', tz, { hour: '2-digit', minute: '2-digit',
 
 export const viewHref = (league, view) => `#/${league}/${view}`;
 
-export function renderLeagueTabs(leagues, current, view, lang) {
-  const keep = view === 'results' ? 'results' : 'fixtures';
-  const tab = (id, label) => `<a class="league-tab" href="${viewHref(id, keep)}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+export function renderLeagueTabs(leagues, current, lang) {
+  const tab = (id, label) => `<a class="league-tab" href="${viewHref(id, 'matches')}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
   return leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name)).join('') + tab('all', STR[lang].all);
 }
 
@@ -79,31 +78,31 @@ ${team(m.home, 'home')}${score}${team(m.away, 'away')}${showLeague ? `<span clas
 </li>`;
 }
 
-export function renderMatches(matches, { lang, tz, now, mode = 'fixtures', showLeague = false, league = 'eng.1' }) {
+// One sheet: what is coming up first (from today, soonest first), then what has been played
+// (newest first). A finished match shows its score, an upcoming one its kick-off time.
+export function renderMatches(matches, { lang, tz, now, showLeague = false }) {
   const S = STR[lang];
   const today = dayKey(now, tz), tomorrow = dayKey(now + 86400e3, tz), yesterday = dayKey(now - 86400e3, tz);
   const days = new Map();
   for (const m of matches) {
     const k = dayKey(m.date, tz);
-    if (mode === 'fixtures' ? k < today : !(m.status === 'ft' && k <= today)) continue;
     if (!days.has(k)) days.set(k, []);
     days.get(k).push(m);
   }
   const keys = [...days.keys()].sort();
-  if (mode === 'results') keys.reverse();
-  if (!keys.length) {
-    const other = mode === 'fixtures' ? 'results' : 'fixtures';
-    return `<div class="empty"><p>${esc(mode === 'fixtures' ? S.noFixtures : S.noResults)}</p><a class="btn" href="${viewHref(league, other)}">${esc(mode === 'fixtures' ? S.seeResults : S.seeFixtures)}</a></div>`;
-  }
-  return keys.map((k) => {
+  if (!keys.length) return `<div class="empty"><p>${esc(S.noMatches)}</p></div>`;
+  const day = (k) => {
     const list = days.get(k);
     const rel = k === today ? S.today : k === tomorrow ? S.tomorrow : k === yesterday ? S.yesterday : '';
     const name = fmt(lang, tz, { weekday: 'long', day: 'numeric', month: 'short' }).format(new Date(list[0].date));
     return `<section class="day${k === today ? ' is-today' : ''}">
-<h2 class="day-head"><span class="day-name">${esc(name)}</span>${rel ? `<span class="day-tag">${esc(rel)}</span>` : ''}</h2>
+<h3 class="day-head"><span class="day-name">${esc(name)}</span>${rel ? `<span class="day-tag">${esc(rel)}</span>` : ''}</h3>
 <ul class="matches">${list.map((m) => matchRow(m, { lang, tz, now, showLeague })).join('')}</ul>
 </section>`;
-  }).join('');
+  };
+  const upcoming = keys.filter((k) => k >= today), past = keys.filter((k) => k < today).reverse();
+  return `<section class="sheet" aria-label="${esc(S.fixtures)}">${upcoming.length ? upcoming.map(day).join('') : `<div class="empty"><p>${esc(S.noFixtures)}</p></div>`}</section>`
+    + (past.length ? `<section class="sheet sheet-past"><h2 class="sheet-head">${esc(S.recent)}</h2>${past.map(day).join('')}</section>` : '');
 }
 
 export function renderTable(groups, lang) {

@@ -1,6 +1,6 @@
 import { STR, renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, newsFor, viewHref } from './render.js';
 
-const VIEWS = ['fixtures', 'results', 'table', 'news'];
+const VIEWS = ['matches', 'table', 'news'];
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -14,7 +14,7 @@ function route() {
   const ids = data ? data.leagues.map((l) => l.id).concat('all') : null;
   return {
     league: league && (!ids || ids.includes(league)) ? league : 'eng.1',
-    view: VIEWS.includes(view) ? view : 'fixtures',
+    view: VIEWS.includes(view) ? view : 'matches', // old #/league/fixtures and /results links land here
   };
 }
 
@@ -27,10 +27,9 @@ function render() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = S[el.dataset.i18n]; });
   $('leagues-nav').setAttribute('aria-label', S.leagues);
   $('views').setAttribute('aria-label', S.views);
-  document.querySelector('.skip').textContent = lang === 'th' ? 'ข้ามไปที่โปรแกรม' : 'Skip to fixtures';
+  document.querySelector('.skip').textContent = lang === 'th' ? 'ข้ามไปที่โปรแกรม' : 'Skip to matches';
 
-  // On a wide screen the table and news sit beside the sheet, so those two views show fixtures.
-  const shown = wide.matches && (view === 'table' || view === 'news') ? 'fixtures' : view;
+  const shown = view;
   $('views').querySelectorAll('a').forEach((a) => {
     a.href = viewHref(league, a.dataset.view);
     a.textContent = S[a.dataset.view];
@@ -45,10 +44,10 @@ function render() {
     .flatMap((l) => l.matches.map((m) => ({ ...m, league: name(l) })))
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  $('leagues').innerHTML = renderLeagueTabs(data.leagues, league, view, lang);
+  $('leagues').innerHTML = renderLeagueTabs(data.leagues, league, lang);
   $('title').textContent = lg ? name(lg) : S.all;
   document.title = `${lg ? name(lg) : S.all}: ${S.fixtures}, ${S.results}, ${S.table}`;
-  $('matches').innerHTML = renderMatches(matches, { lang, tz, now, mode: view === 'results' ? 'results' : 'fixtures', showLeague: !lg, league });
+  $('matches').innerHTML = renderMatches(matches, { lang, tz, now, showLeague: !lg });
   $('table').innerHTML = renderTable(lg ? lg.table : [], lang);
   $('news').innerHTML = renderNews(newsFor(data.news, league, lang), { lang, now });
   $('updated').innerHTML = `${renderUpdated(data.updated, { lang })} (${tz === 'Asia/Bangkok' ? S.thaiTime : S.localTime})`;

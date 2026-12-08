@@ -12,12 +12,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&family=Noto+Sans+Thai:wdth,wght@75,700;100,400;100,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-view="fixtures">
+<body data-view="matches">
 <a class="skip" href="#matches">ข้ามไปที่โปรแกรม</a>
 
 <header class="top">
   <div class="container top-in">
-    <a class="wordmark" href="#/eng.1/fixtures">Football</a>
+    <a class="wordmark" href="#/eng.1/matches">Football</a>
     <p class="updated" id="updated"><!--build:updated-->อัปเดตล่าสุด <time datetime="2026-12-08T05:32:09.978Z">8 ธ.ค. 12:32</time> (เวลาไทย)<!--/build:updated--></p>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="th" aria-pressed="true">ไทย</button>
@@ -27,17 +27,16 @@
 </header>
 
 <nav class="leagues" aria-label="เลือกลีก" id="leagues-nav">
-  <div class="container leagues-in" id="leagues"><!--build:leagues--><a class="league-tab" href="#/eng.1/fixtures" aria-current="page">พรีเมียร์ลีก</a><a class="league-tab" href="#/esp.1/fixtures">ลาลีกา</a><a class="league-tab" href="#/ger.1/fixtures">บุนเดสลีกา</a><a class="league-tab" href="#/ita.1/fixtures">เซเรีย อา</a><a class="league-tab" href="#/fra.1/fixtures">ลีกเอิง</a><a class="league-tab" href="#/uefa.champions/fixtures">แชมเปียนส์ลีก</a><a class="league-tab" href="#/uefa.europa/fixtures">ยูโรปาลีก</a><a class="league-tab" href="#/tha.1/fixtures">ไทยลีก</a><a class="league-tab" href="#/jpn.1/fixtures">เจลีก</a><a class="league-tab" href="#/all/fixtures">ทุกลีก</a><!--/build:leagues--></div>
+  <div class="container leagues-in" id="leagues"><!--build:leagues--><a class="league-tab" href="#/eng.1/matches" aria-current="page">พรีเมียร์ลีก</a><a class="league-tab" href="#/esp.1/matches">ลาลีกา</a><a class="league-tab" href="#/ger.1/matches">บุนเดสลีกา</a><a class="league-tab" href="#/ita.1/matches">เซเรีย อา</a><a class="league-tab" href="#/fra.1/matches">ลีกเอิง</a><a class="league-tab" href="#/uefa.champions/matches">แชมเปียนส์ลีก</a><a class="league-tab" href="#/uefa.europa/matches">ยูโรปาลีก</a><a class="league-tab" href="#/tha.1/matches">ไทยลีก</a><a class="league-tab" href="#/jpn.1/matches">เจลีก</a><a class="league-tab" href="#/all/matches">ทุกลีก</a><!--/build:leagues--></div>
 </nav>
 
 <main class="container page">
   <div class="page-head">
     <h1 id="title"><!--build:title-->พรีเมียร์ลีก<!--/build:title--></h1>
     <nav class="views" aria-label="มุมมอง" id="views">
-      <a href="#/eng.1/fixtures" data-view="fixtures" aria-current="page">โปรแกรม</a>
-      <a href="#/eng.1/results" data-view="results">ผลบอล</a>
-      <a href="#/eng.1/table" data-view="table" class="views-side">ตารางคะแนน</a>
-      <a href="#/eng.1/news" data-view="news" class="views-side">ข่าว</a>
+      <a href="#/eng.1/matches" data-view="matches" aria-current="page">โปรแกรมและผล</a>
+      <a href="#/eng.1/table" data-view="table">ตารางคะแนน</a>
+      <a href="#/eng.1/news" data-view="news">ข่าว</a>
     </nav>
   </div>
 
@@ -47,8 +46,8 @@
   </div>
 
   <div class="cols">
-    <section class="col-main" id="matches" aria-labelledby="title" tabindex="-1"><!--build:matches--><section class="day">
-<h2 class="day-head"><span class="day-name">วันเสาร์ที่ 12 ธ.ค.</span></h2>
+    <section class="col-main" id="matches" aria-labelledby="title" tabindex="-1"><!--build:matches--><section class="sheet" aria-label="โปรแกรม"><section class="day">
+<h3 class="day-head"><span class="day-name">วันเสาร์ที่ 12 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-12T15:00:00.000Z">22:00</time></div>
 <div class="m-team m-home"><span class="m-name" title="Fulham">Fulham</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/370.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/337.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Brentford">Brentford</span></div>
@@ -60,7 +59,7 @@
 <div class="m-team m-home"><span class="m-name" title="Liverpool">Liverpool</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/364.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/357.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Leeds United">Leeds</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันอาทิตย์ที่ 13 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันอาทิตย์ที่ 13 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-12T17:30:00.000Z">00:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Manchester City">Man City</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/382.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/363.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Chelsea">Chelsea</span></div>
@@ -78,19 +77,19 @@
 <div class="m-team m-home"><span class="m-name" title="Coventry City">Coventry</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/388.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/362.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Aston Villa">Aston Villa</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันจันทร์ที่ 14 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันจันทร์ที่ 14 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-13T19:00:00.000Z">02:00</time></div>
 <div class="m-team m-home"><span class="m-name" title="Crystal Palace">C Palace</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/384.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/360.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Manchester United">Man Utd</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันอังคารที่ 15 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันอังคารที่ 15 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-14T20:00:00.000Z">03:00</time></div>
 <div class="m-team m-home"><span class="m-name" title="Hull City">Hull</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/367.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Tottenham Hotspur">Spurs</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันเสาร์ที่ 19 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันเสาร์ที่ 19 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-19T12:30:00.000Z">19:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Brentford">Brentford</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/337.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/361.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Newcastle United">Newcastle</span></div>
@@ -105,7 +104,7 @@
 <div class="m-team m-home"><span class="m-name" title="Manchester City">Man City</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/382.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Hull City">Hull</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันอาทิตย์ที่ 20 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันอาทิตย์ที่ 20 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-19T17:30:00.000Z">00:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Liverpool">Liverpool</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/364.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/367.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Tottenham Hotspur">Spurs</span></div>
@@ -123,13 +122,13 @@
 <div class="m-team m-home"><span class="m-name" title="Arsenal">Arsenal</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/359.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/360.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Manchester United">Man Utd</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันอังคารที่ 22 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันอังคารที่ 22 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-21T20:00:00.000Z">03:00</time></div>
 <div class="m-team m-home"><span class="m-name" title="Chelsea">Chelsea</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/363.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/362.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Aston Villa">Aston Villa</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันเสาร์ที่ 26 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันเสาร์ที่ 26 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-26T12:30:00.000Z">19:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Aston Villa">Aston Villa</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/362.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/357.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Leeds United">Leeds</span></div>
@@ -147,7 +146,7 @@
 <div class="m-team m-home"><span class="m-name" title="Tottenham Hotspur">Spurs</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/367.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/349.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="AFC Bournemouth">Bournemouth</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันอาทิตย์ที่ 27 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันอาทิตย์ที่ 27 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-26T17:30:00.000Z">00:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Hull City">Hull</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/364.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Liverpool">Liverpool</span></div>
@@ -162,13 +161,13 @@
 <div class="m-team m-home"><span class="m-name" title="Manchester United">Man Utd</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/360.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/393.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Nottingham Forest">Nottm Forest</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันจันทร์ที่ 28 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันจันทร์ที่ 28 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-27T19:00:00.000Z">02:00</time></div>
 <div class="m-team m-home"><span class="m-name" title="Crystal Palace">C Palace</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/384.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/359.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Arsenal">Arsenal</span></div>
 </li></ul>
 </section><section class="day">
-<h2 class="day-head"><span class="day-name">วันพุธที่ 30 ธ.ค.</span></h2>
+<h3 class="day-head"><span class="day-name">วันพุธที่ 30 ธ.ค.</span></h3>
 <ul class="matches"><li class="match is-sched">
 <div class="m-when"><time datetime="2026-12-29T19:30:00.000Z">02:30</time></div>
 <div class="m-team m-home"><span class="m-name" title="Hull City">Hull</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/357.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Leeds United">Leeds</span></div>
@@ -179,7 +178,82 @@
 <div class="m-when"><time datetime="2026-12-29T20:15:00.000Z">03:15</time></div>
 <div class="m-team m-home"><span class="m-name" title="Everton">Everton</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/368.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score m-score-none"><span class="m-sep">v</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/382.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Manchester City">Man City</span></div>
 </li></ul>
-</section><!--/build:matches--></section>
+</section></section><section class="sheet sheet-past"><h2 class="sheet-head">ผลที่ผ่านมา</h2><section class="day">
+<h3 class="day-head"><span class="day-name">วันอาทิตย์ที่ 6 ธ.ค.</span></h3>
+<ul class="matches"><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T17:30:00.000Z">00:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Nottingham Forest">Nottm Forest</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/393.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">0</span><span class="m-sep">-</span><span class="num">0</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/331.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Brighton &amp; Hove Albion">Brighton</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T20:00:00.000Z">03:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Brentford">Brentford</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/337.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">1</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/382.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Manchester City">Man City</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-06T14:00:00.000Z">21:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Everton">Everton</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/368.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">2</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/370.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Fulham">Fulham</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-06T14:00:00.000Z">21:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home is-lost"><span class="m-name" title="Newcastle United">Newcastle</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/361.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">0</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/366.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Sunderland">Sunderland</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-06T16:30:00.000Z">23:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Tottenham Hotspur">Spurs</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/367.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">1</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/359.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Arsenal">Arsenal</span></div>
+</li></ul>
+</section><section class="day">
+<h3 class="day-head"><span class="day-name">วันเสาร์ที่ 5 ธ.ค.</span></h3>
+<ul class="matches"><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T12:30:00.000Z">19:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Chelsea">Chelsea</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/363.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">3</span><span class="m-sep">-</span><span class="num">0</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/364.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Liverpool">Liverpool</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T15:00:00.000Z">22:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Aston Villa">Aston Villa</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/362.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">3</span><span class="m-sep">-</span><span class="num">3</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/384.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Crystal Palace">C Palace</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T15:00:00.000Z">22:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home is-lost"><span class="m-name" title="AFC Bournemouth">Bournemouth</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/349.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">0</span><span class="m-sep">-</span><span class="num">2</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Hull City">Hull</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T15:00:00.000Z">22:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Leeds United">Leeds</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/357.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/373.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Ipswich Town">Ipswich</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-05T16:35:00.000Z">23:35</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Manchester United">Man Utd</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/360.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">3</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/388.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Coventry City">Coventry</span></div>
+</li></ul>
+</section><section class="day">
+<h3 class="day-head"><span class="day-name">วันศุกร์ที่ 4 ธ.ค.</span></h3>
+<ul class="matches"><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-03T20:00:00.000Z">03:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Tottenham Hotspur">Spurs</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/367.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">1</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/370.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Fulham">Fulham</span></div>
+</li></ul>
+</section><section class="day">
+<h3 class="day-head"><span class="day-name">วันพฤหัสบดีที่ 3 ธ.ค.</span></h3>
+<ul class="matches"><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T19:30:00.000Z">02:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Chelsea">Chelsea</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/363.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/384.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Crystal Palace">C Palace</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T19:30:00.000Z">02:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Hull City">Hull</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/306.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">1</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/393.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Nottingham Forest">Nottm Forest</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T19:30:00.000Z">02:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Liverpool">Liverpool</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/364.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/366.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Sunderland">Sunderland</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T19:30:00.000Z">02:30</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Manchester City">Man City</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/382.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">0</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/357.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Leeds United">Leeds</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T20:15:00.000Z">03:15</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Aston Villa">Aston Villa</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/362.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/368.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Everton">Everton</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T20:15:00.000Z">03:15</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="AFC Bournemouth">Bournemouth</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/349.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">0</span><span class="m-sep">-</span><span class="num">0</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/331.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Brighton &amp; Hove Albion">Brighton</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T20:15:00.000Z">03:15</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Brentford">Brentford</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/337.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">1</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/359.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Arsenal">Arsenal</span></div>
+</li><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-02T20:15:00.000Z">03:15</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Newcastle United">Newcastle</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/361.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">1</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/360.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Manchester United">Man Utd</span></div>
+</li></ul>
+</section><section class="day">
+<h3 class="day-head"><span class="day-name">วันพุธที่ 2 ธ.ค.</span></h3>
+<ul class="matches"><li class="match is-ft">
+<div class="m-when"><time datetime="2026-12-01T20:00:00.000Z">03:00</time><span class="m-status">จบ</span></div>
+<div class="m-team m-home"><span class="m-name" title="Coventry City">Coventry</span><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/388.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"></div><div class="m-score"><span class="num">2</span><span class="m-sep">-</span><span class="num">0</span></div><div class="m-team m-away is-lost"><img class="crest" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/soccer/500/373.png&amp;h=64&amp;w=64" alt="" width="24" height="24" loading="lazy" decoding="async"><span class="m-name" title="Ipswich Town">Ipswich</span></div>
+</li></ul>
+</section></section><!--/build:matches--></section>
     <aside class="col-side">
       <section class="panel" id="panel-table">
         <h2 class="panel-head" data-i18n="table">ตารางคะแนน</h2>

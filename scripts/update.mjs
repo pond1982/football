@@ -298,9 +298,9 @@ async function build(data) {
     if (!re.test(html)) throw new Error(`index.html is missing the ${name} marker`);
     html = html.replace(re, (_, a, b) => `${a}${content}${b}`);
   };
-  put('leagues', renderLeagueTabs(data.leagues, lg.id, 'fixtures', lang));
+  put('leagues', renderLeagueTabs(data.leagues, lg.id, lang));
   put('title', lg.th);
-  put('matches', renderMatches(lg.matches, { lang, tz, now, mode: 'fixtures' }));
+  put('matches', renderMatches(lg.matches, { lang, tz, now }));
   put('table', renderTable(lg.table, lang));
   put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
   put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${STR[lang].thaiTime})`);
