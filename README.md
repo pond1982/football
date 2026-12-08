@@ -68,6 +68,8 @@ For matches kicking off in the next 48 hours (top five leagues, Champions League
 
 - **Switching it on:** create an API key at https://platform.claude.com/ and add it to the repository as an Actions secret named `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). Without the secret the site works as before and no previews are written.
 - **What the writer is given:** `data/factsheets.json` holds the latest fact sheets: table position, home and away record, each side's last five matches, top scorers, previous meetings and recent headlines naming either team. Thai League sheets have the table, form and previous meetings only.
+- **On the page:** a match with a fact sheet gets a small chart icon in its row, and its details show each side's last five matches and scorers, with or without the API key.
+- **Thai headlines:** `teams-th.json` lists how Thai media write each team (name, other spellings, nicknames). Add a team there when a promoted club is missing; the first name is also the one the writer uses in Thai.
 - **Guardrails:** the instructions forbid anything not in the sheet (injuries, line-ups, tactics), score predictions and betting language. After writing, every score and every number above ten in the text is checked against the sheet, and a preview that fails is dropped. Each preview is labelled as written by AI.
 - **Cost:** each preview is written once and saved in `data/previews.json`. `PREVIEW_MAX` (default 40) caps how many are written per run. The model is set by `MODEL` in `scripts/preview.mjs` (or a `PREVIEW_MODEL` variable in the workflow).
 - **Trying it locally:** `npm install`, then `ANTHROPIC_API_KEY=... node scripts/update.mjs --previews`.

@@ -29,7 +29,7 @@ This is not a betting tip. Do not predict a score or a winner, do not mention od
 
 Shape: three short paragraphs separated by a blank line, about 90 to 130 words in English and a similar length in Thai. First, what is at stake from the table or the cup round. Second, how each side arrives: recent results, home or away record, who has been scoring. Third, the previous meetings and one thing to watch for. Plain text only: no headings, lists, markdown or emoji. Do not repeat the kick-off time, venue or TV channel; the page shows them next to the preview.
 
-In Thai, use the name Thai fans use for well-known clubs and players (แมนฯ ซิตี้, เรอัล มาดริด); keep the English spelling for names you are not sure how Thai media write. Write in the clear, lively register of a Thai sports desk, without slang.`;
+In Thai, use each side's \"thai_name\" from the sheet when it has one, and the name Thai fans use for well-known clubs and players; keep the English spelling for names you are not sure how Thai media write. Write in the clear, lively register of a Thai sports desk, without slang.`;
 
 const SCHEMA = {
   type: 'object',
@@ -80,11 +80,35 @@ function fromSummary(sum, tid) {
   return out;
 }
 
+// Thai headlines use Thai names and nicknames (teams-th.json). Spaces, dots, ฯ and tone marks are
+// dropped on both sides, so แมนฯ ซิตี้ and แมนซิตี้ are the same. Names are taken longest first and
+// each stretch of a headline counts once: "แอตเลติโก มาดริด" is Atlético, and never also Real Madrid.
+const norm = (s) => String(s).toLowerCase().replace(/[\s.ฯ\u0E48-\u0E4B'’\-–]/g, '');
+let thaiNames = null;
+function loadThai(raw) {
+  const list = [];
+  for (const [team, names] of Object.entries(raw)) if (team !== '_readme') for (const n of names) list.push({ team: team === '_other' ? '' : team, a: norm(n) });
+  thaiNames = { first: (team) => raw[team]?.[0], list: list.filter((x) => x.a.length >= 3).sort((x, y) => y.a.length - x.a.length) };
+}
+export function teamsIn(title) {
+  let t = norm(title);
+  const found = new Set();
+  for (const { team, a } of thaiNames?.list || []) {
+    if (!t.includes(a)) continue;
+    if (team) found.add(team);
+    t = t.split(a).join('\u0000');
+  }
+  return found;
+}
+
 function headlines(news, m, now) {
   const names = [...new Set([m.home.full, m.home.name, m.away.full, m.away.name].filter((n) => n && n.length >= 4))].map((n) => n.toLowerCase());
-  return (news || [])
-    .filter((n) => now - new Date(n.ts).getTime() < 4 * 86400e3 && names.some((x) => n.t.toLowerCase().includes(x)))
-    .slice(0, 3).map((n) => ({ title: n.t, source: n.src, date: n.ts.slice(0, 10) }));
+  const sides = [teamKey(m.home), teamKey(m.away)];
+  const about = (n) => (n.lang === 'th' ? sides.some((s) => teamsIn(n.t).has(s)) : names.some((x) => n.t.toLowerCase().includes(x)));
+  const fresh = (news || []).filter((n) => now - new Date(n.ts).getTime() < 4 * 86400e3 && about(n));
+  // Up to two in each language, so Thai stories are not crowded out by the English feeds.
+  const pick = [...fresh.filter((n) => n.lang === 'th').slice(0, 2), ...fresh.filter((n) => n.lang !== 'th').slice(0, 2)];
+  return pick.map((n) => ({ title: n.t, source: n.src, date: n.ts.slice(0, 10) }));
 }
 
 function buildSheet(m, league, data, sum, now) {
@@ -92,7 +116,8 @@ function buildSheet(m, league, data, sum, now) {
     const t = tableRow(league, s), rec = splitRow(league, s, where);
     const extra = s.tid ? fromSummary(sum, s.tid) : {};
     // The form letters are only needed when the dated list of recent matches is missing.
-    return { name: teamKey(s), ...(t ? { table: t } : {}), ...(rec ? { [`${where}_record`]: rec } : {}), ...(s.form && !extra.last_matches ? { form_last_five: s.form } : {}), ...extra };
+    const thai = thaiNames?.first(teamKey(s));
+    return { name: teamKey(s), ...(thai ? { thai_name: thai } : {}), ...(t ? { table: t } : {}), ...(rec ? { [`${where}_record`]: rec } : {}), ...(s.form && !extra.last_matches ? { form_last_five: s.form } : {}), ...extra };
   };
   const prev = (m.h2h || []).map(([d, hs, as, flip]) => ({ date: d, home: teamKey(flip ? m.away : m.home), away: teamKey(flip ? m.home : m.away), score: `${hs}-${as}` }));
   const round = m.rd ? roundName(m.rd, 'en') : m.round ? `Matchday ${m.round}` : '';
@@ -104,6 +129,17 @@ function buildSheet(m, league, data, sum, now) {
     ...(prev.length ? { previous_meetings_latest_first: prev } : {}),
     ...(news.length ? { headlines: news } : {}),
   };
+}
+
+// What the page shows of a sheet: each side's last matches as [date, h|a, opponent, score, W|D|L]
+// and its scorers as [name, goals]. Nothing is kept for a sheet that has neither.
+function compact(sheet) {
+  const side = (t) => ({
+    last: (t.last_matches || []).map((e) => [e.date, e.played === 'home' ? 'h' : 'a', e.opponent, e.score, { won: 'W', drew: 'D', lost: 'L' }[e.result] || '']),
+    top: (t.top_scorers_in_this_competition || []).map((p) => [p.name, p.goals]),
+  });
+  const h = side(sheet.home), a = side(sheet.away);
+  return h.last.length || a.last.length || h.top.length || a.top.length ? { h, a } : null;
 }
 
 // A last check on what came back: every score and every larger number in the text must be in the
@@ -143,7 +179,7 @@ async function write(client, Anthropic, sheet) {
 export async function addPreviews(data, { root, get, log, fetchNew = true }) {
   const file = path.join(root, 'data', 'previews.json');
   const now = Date.now();
-  let saved = {};
+  let saved = {}, facts = null;
   try { saved = JSON.parse(await readFile(file, 'utf8')); } catch { /* none yet */ }
   for (const [id, p] of Object.entries(saved)) if (new Date(p.kick).getTime() < now - KEEP_DAYS * 86400e3) delete saved[id];
 
@@ -151,11 +187,12 @@ export async function addPreviews(data, { root, get, log, fetchNew = true }) {
     const todo = [];
     for (const l of data.leagues) if (LEAGUES.includes(l.id) && !l.stale) for (const m of l.matches) {
       const t = new Date(m.date).getTime();
-      if (m.status === 'sched' && t > now && t < now + HOURS_AHEAD * 3600e3 && !saved[m.id] && !todo.some((x) => x.m.id === m.id)) todo.push({ m, l });
+      if (m.status === 'sched' && t > now && t < now + HOURS_AHEAD * 3600e3 && !todo.some((x) => x.m.id === m.id)) todo.push({ m, l });
     }
     todo.sort((a, b) => a.m.date.localeCompare(b.m.date));
     const batch = todo.slice(0, MAX_PER_RUN);
 
+    try { loadThai(JSON.parse(await readFile(path.join(root, 'teams-th.json'), 'utf8'))); } catch (e) { log(`  teams-th.json: ${e.message}`); }
     const sheets = {};
     for (const { m, l } of batch) {
       let sum = null;
@@ -167,7 +204,9 @@ export async function addPreviews(data, { root, get, log, fetchNew = true }) {
     await writeFile(path.join(root, 'data', 'factsheets.json'), JSON.stringify(sheets, null, 1));
     log(`previews: ${batch.length} fact sheets${todo.length > batch.length ? ` (${todo.length - batch.length} more left for the next run)` : ''}`);
 
-    if (!batch.length) { /* nothing is kicking off soon */ }
+    facts = Object.fromEntries(Object.entries(sheets).map(([id, sh]) => [id, compact(sh)]).filter(([, f]) => f));
+    const unwritten = batch.filter(({ m }) => !saved[m.id]);
+    if (!unwritten.length) { /* nothing new to write */ }
     else if (!process.env.ANTHROPIC_API_KEY) log('previews: no ANTHROPIC_API_KEY, so nothing was written (see README)');
     else {
       let Anthropic;
@@ -175,7 +214,7 @@ export async function addPreviews(data, { root, get, log, fetchNew = true }) {
       if (Anthropic) {
         const client = new Anthropic();
         let wrote = 0, failed = 0, tin = 0, tout = 0;
-        for (const { m } of batch) {
+        for (const { m } of unwritten) {
           const sheet = sheets[m.id], label = `${teamKey(m.home)} v ${teamKey(m.away)}`;
           try {
             const p = await write(client, Anthropic, sheet);
@@ -193,7 +232,7 @@ export async function addPreviews(data, { root, get, log, fetchNew = true }) {
             if (++failed >= 3) { log('previews: three failures; stopping'); break; }
           }
         }
-        log(`previews: wrote ${wrote} of ${batch.length} (${tin} tokens in, ${tout} out)`);
+        log(`previews: wrote ${wrote} of ${unwritten.length} (${tin} tokens in, ${tout} out)`);
       }
     }
     await writeFile(file, JSON.stringify(saved, null, 1));
@@ -204,6 +243,8 @@ export async function addPreviews(data, { root, get, log, fetchNew = true }) {
   for (const l of data.leagues) for (const m of l.matches) {
     const p = saved[m.id];
     if (p && m.status !== 'ft') { m.pv = { th: p.th, en: p.en }; shown++; } else delete m.pv;
+    // The facts behind the sheet are shown on the page too. A build-only run keeps the ones it has.
+    if (facts) { if (facts[m.id] && m.status === 'sched') m.fs = facts[m.id]; else delete m.fs; }
   }
   return shown;
 }

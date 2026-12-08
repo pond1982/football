@@ -279,7 +279,7 @@ async function liveTick() {
           const up = (f.home.score ?? 0) > (m.home.score ?? 0) || (f.away.score ?? 0) > (m.away.score ?? 0);
           if (up && (m.fresh || now - new Date(m.date).getTime() < 4 * 60e3)) goals.push(f);
           const keep = {};
-          for (const key of ['lg', 'rd', 'h2h', 'pv']) if (m[key] !== undefined) keep[key] = m[key];
+          for (const key of ['lg', 'rd', 'h2h', 'pv', 'fs']) if (m[key] !== undefined) keep[key] = m[key];
           return { ...f, ...keep, fresh: true };
         });
       }

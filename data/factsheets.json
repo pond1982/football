@@ -5,6 +5,7 @@
   "venue": "Viking Stadion",
   "home": {
    "name": "Viking FK",
+   "thai_name": "ไวกิ้ง",
    "table": {
     "position": 27,
     "of": 36,
@@ -97,6 +98,7 @@
   },
   "away": {
    "name": "Feyenoord Rotterdam",
+   "thai_name": "เฟเยนูร์ด",
    "table": {
     "position": 32,
     "of": 36,
@@ -194,6 +196,7 @@
   "venue": "Estadio de la Cerámica",
   "home": {
    "name": "Villarreal",
+   "thai_name": "บียาร์เรอัล",
    "table": {
     "position": 24,
     "of": 36,
@@ -286,6 +289,7 @@
   },
   "away": {
    "name": "Sabah FK",
+   "thai_name": "ซาบาห์",
    "table": {
     "position": 33,
     "of": 36,
@@ -383,6 +387,7 @@
   "venue": "OPAP Arena",
   "home": {
    "name": "AEK Athens",
+   "thai_name": "เออีเค เอเธนส์",
    "table": {
     "position": 31,
     "of": 36,
@@ -475,6 +480,7 @@
   },
   "away": {
    "name": "Galatasaray",
+   "thai_name": "กาลาตาซาราย",
    "table": {
     "position": 14,
     "of": 36,
@@ -572,6 +578,7 @@
   "venue": "Olimpico",
   "home": {
    "name": "AS Roma",
+   "thai_name": "โรมา",
    "table": {
     "position": 25,
     "of": 36,
@@ -664,6 +671,7 @@
   },
   "away": {
    "name": "Sporting CP",
+   "thai_name": "สปอร์ติ้ง ลิสบอน",
    "table": {
     "position": 9,
     "of": 36,
@@ -756,6 +764,7 @@
   "venue": "Villa Park",
   "home": {
    "name": "Aston Villa",
+   "thai_name": "แอสตัน วิลลา",
    "table": {
     "position": 11,
     "of": 36,
@@ -848,6 +857,7 @@
   },
   "away": {
    "name": "Paris Saint-Germain",
+   "thai_name": "ปารีส แซงต์ แชร์กแมง",
    "table": {
     "position": 2,
     "of": 36,
@@ -971,6 +981,7 @@
   "venue": "Spotify Camp Nou",
   "home": {
    "name": "Barcelona",
+   "thai_name": "บาร์เซโลนา",
    "table": {
     "position": 4,
     "of": 36,
@@ -1063,6 +1074,7 @@
   },
   "away": {
    "name": "Manchester City",
+   "thai_name": "แมนเชสเตอร์ ซิตี้",
    "table": {
     "position": 8,
     "of": 36,
@@ -1155,6 +1167,16 @@
   },
   "headlines": [
    {
+    "title": "เผย ฮาลันด์ ต้องการย้ายซบ บาร์เซโลนา ในปี 2027 – ร่วมงาน โรดรี-ยามาล",
+    "source": "ข่าวสด",
+    "date": "2026-12-08"
+   },
+   {
+    "title": "มาเรสก้ายันไม่เคยคุยเรื่องคดีแต่งบัญชีกับแมนซิตี้ก่อนรับงาน ยังมั่นใจบอร์ดบริหารไม่ได้ทำผิด",
+    "source": "มติชน",
+    "date": "2026-12-08"
+   },
+   {
     "title": "Manchester City charges: Features, explainers, what's next after guilty verdict",
     "source": "ESPN",
     "date": "2026-12-07"
@@ -1162,11 +1184,6 @@
    {
     "title": "Onuoha: Someone will end up looking silly over Man City case",
     "source": "ESPN",
-    "date": "2026-12-07"
-   },
-   {
-    "title": "Haaland wants to join Barcelona - Tuesday's gossip",
-    "source": "BBC Sport",
     "date": "2026-12-07"
    }
   ]
@@ -1177,6 +1194,7 @@
   "venue": "Allianz Arena",
   "home": {
    "name": "Bayern Munich",
+   "thai_name": "บาเยิร์น มิวนิค",
    "table": {
     "position": 15,
     "of": 36,
@@ -1269,6 +1287,7 @@
   },
   "away": {
    "name": "Slavia Prague",
+   "thai_name": "สลาเวีย ปราก",
    "table": {
     "position": 35,
     "of": 36,
@@ -1361,6 +1380,11 @@
   },
   "headlines": [
    {
+    "title": "ดอร์ทมุนด์บุกชนะชาลเก้ 1-0 แซงบาเยิร์นกลับขึ้นจ่าฝูง",
+    "source": "มติชน",
+    "date": "2026-12-06"
+   },
+   {
     "title": "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
     "source": "ESPN",
     "date": "2026-12-08"
@@ -1369,11 +1393,6 @@
     "title": "Transfer rumors, news: Liverpool want to extend Rio Ngumoha amid Bayern interest",
     "source": "ESPN",
     "date": "2026-12-05"
-   },
-   {
-    "title": "Third-choice GK Ulreich's heroics lift depleted Bayern against Paderborn",
-    "source": "ESPN",
-    "date": "2026-12-04"
    }
   ]
  },
@@ -1383,6 +1402,7 @@
   "venue": "Old Trafford",
   "home": {
    "name": "Manchester United",
+   "thai_name": "แมนเชสเตอร์ ยูไนเต็ด",
    "table": {
     "position": 19,
     "of": 36,
@@ -1475,6 +1495,7 @@
   },
   "away": {
    "name": "RB Leipzig",
+   "thai_name": "แอร์เบ ไลป์ซิก",
    "table": {
     "position": 23,
     "of": 36,
@@ -1567,6 +1588,16 @@
   },
   "headlines": [
    {
+    "title": "เชลซีปะทะแมนยู แมนซิตี้-อาร์เซน่อลงานเบา จับติ้วเอฟเอคัพ รอบสาม",
+    "source": "มติชน",
+    "date": "2026-12-08"
+   },
+   {
+    "title": "เชลซี เปิดบ้านดวล แมนยู – ลิเวอร์พูล บุกเยือน ฟอเรสต์ ฟุตบอล เอฟเอ คัพ รอบ 3",
+    "source": "ข่าวสด",
+    "date": "2026-12-07"
+   },
+   {
     "title": "Man Utd drawn away to Chelsea in FA Cup third round",
     "source": "BBC Sport",
     "date": "2026-12-07"
@@ -1579,6 +1610,7 @@
   "venue": "Stadio Diego Armando Maradona",
   "home": {
    "name": "Napoli",
+   "thai_name": "นาโปลี",
    "table": {
     "position": 28,
     "of": 36,
@@ -1671,6 +1703,7 @@
   },
   "away": {
    "name": "Club Brugge",
+   "thai_name": "คลับ บรูช",
    "table": {
     "position": 13,
     "of": 36,
@@ -1775,6 +1808,7 @@
   "venue": "Estadio La Cartuja",
   "home": {
    "name": "Real Betis",
+   "thai_name": "เรอัล เบติส",
    "table": {
     "position": 6,
     "of": 36,
@@ -1867,6 +1901,7 @@
   },
   "away": {
    "name": "Como",
+   "thai_name": "โคโม",
    "table": {
     "position": 3,
     "of": 36,
@@ -1976,6 +2011,7 @@
   "venue": "Národny Futbalovy Stadión",
   "home": {
    "name": "Slovan Bratislava",
+   "thai_name": "สโลวาน บราติสลาวา",
    "table": {
     "position": 36,
     "of": 36,
@@ -2048,6 +2084,7 @@
   },
   "away": {
    "name": "Shakhtar Donetsk",
+   "thai_name": "ชัคตาร์ โดเนตสค์",
    "table": {
     "position": 26,
     "of": 36,
@@ -2140,6 +2177,7 @@
   "venue": "Estadio de Vallecas",
   "home": {
    "name": "Rayo Vallecano",
+   "thai_name": "ราโย บาเยกาโน",
    "table": {
     "position": 13,
     "of": 20,
@@ -2240,6 +2278,7 @@
   },
   "away": {
    "name": "Athletic Club",
+   "thai_name": "แอธเลติก บิลเบา",
    "table": {
     "position": 8,
     "of": 20,
@@ -2359,17 +2398,17 @@
   ],
   "headlines": [
    {
+    "title": "มาดริด 10 คน ไล่เจ๊าบิลเบา 1-1 ตามหลังบาร์ซ่า 8 คะแนน",
+    "source": "มติชน",
+    "date": "2026-12-06"
+   },
+   {
     "title": "10-man Real Madrid salvage a point vs. Athletic Club",
     "source": "ESPN",
     "date": "2026-12-06"
    },
    {
     "title": "Dean Huijsen rescues a point for 10-man Real Madrid against Athletic Club",
-    "source": "ESPN",
-    "date": "2026-12-06"
-   },
-   {
-    "title": "Athletic Club vs. Real Madrid - Game Highlights",
     "source": "ESPN",
     "date": "2026-12-06"
    }
@@ -2381,6 +2420,7 @@
   "venue": "Emirates Stadium",
   "home": {
    "name": "Arsenal",
+   "thai_name": "อาร์เซนอล",
    "table": {
     "position": 7,
     "of": 36,
@@ -2473,6 +2513,7 @@
   },
   "away": {
    "name": "Real Madrid",
+   "thai_name": "เรอัล มาดริด",
    "table": {
     "position": 1,
     "of": 36,
@@ -2579,17 +2620,22 @@
   ],
   "headlines": [
    {
+    "title": "เชลซีปะทะแมนยู แมนซิตี้-อาร์เซน่อลงานเบา จับติ้วเอฟเอคัพ รอบสาม",
+    "source": "มติชน",
+    "date": "2026-12-08"
+   },
+   {
+    "title": "เด แซร์บี ขอโทษ อาร์เตตา หลังฉลองประตูขึ้นนำต่อหน้าซุ้มม้านั่งสำรอง อาร์เซนอล",
+    "source": "ข่าวสด",
+    "date": "2026-12-07"
+   },
+   {
     "title": "Arsenal midfielder Rice commits to new long-term contract",
     "source": "BBC Sport",
     "date": "2026-12-08"
    },
    {
     "title": "Burley: Arteta has made Arsenal too robotic",
-    "source": "ESPN",
-    "date": "2026-12-07"
-   },
-   {
-    "title": "Tottenham rising, Arsenal waning? PLUS: Man United win wasn't due to fan protest",
     "source": "ESPN",
     "date": "2026-12-07"
    }
@@ -2601,6 +2647,7 @@
   "venue": "Signal Iduna Park",
   "home": {
    "name": "Borussia Dortmund",
+   "thai_name": "โบรุสเซีย ดอร์ทมุนด์",
    "table": {
     "position": 10,
     "of": 36,
@@ -2693,6 +2740,7 @@
   },
   "away": {
    "name": "Internazionale",
+   "thai_name": "อินเตอร์ มิลาน",
    "table": {
     "position": 12,
     "of": 36,
@@ -2793,6 +2841,16 @@
   ],
   "headlines": [
    {
+    "title": "ผลฟุตบอล 6 ธ.ค. 2569 ดอร์ตมุนด์บุกเชือดชาลเกในศึกดาร์บี้แคว้นรัวห์ร",
+    "source": "ข่าวสด",
+    "date": "2026-12-06"
+   },
+   {
+    "title": "ดอร์ทมุนด์บุกชนะชาลเก้ 1-0 แซงบาเยิร์นกลับขึ้นจ่าฝูง",
+    "source": "มติชน",
+    "date": "2026-12-06"
+   },
+   {
     "title": "Schalke 04 and Borussia Dortmund fans clash in the stands before Dortmund win derby",
     "source": "ESPN",
     "date": "2026-12-06"
@@ -2805,6 +2863,7 @@
   "venue": "Raiffeisen Arena (Linz)",
   "home": {
    "name": "LASK Linz",
+   "thai_name": "ลาสค์ ลินซ์",
    "table": {
     "position": 21,
     "of": 36,
@@ -2897,6 +2956,7 @@
   },
   "away": {
    "name": "Fenerbahce",
+   "thai_name": "เฟเนร์บาห์เช",
    "table": {
     "position": 16,
     "of": 36,
@@ -2994,6 +3054,7 @@
   "venue": "Stade Bollaert-Delelis",
   "home": {
    "name": "Lens",
+   "thai_name": "ล็องส์",
    "table": {
     "position": 34,
     "of": 36,
@@ -3081,6 +3142,7 @@
   },
   "away": {
    "name": "Bodo/Glimt",
+   "thai_name": "โบโด กลิมท์",
    "table": {
     "position": 20,
     "of": 36,
@@ -3173,6 +3235,7 @@
   "venue": "Anfield",
   "home": {
    "name": "Liverpool",
+   "thai_name": "ลิเวอร์พูล",
    "table": {
     "position": 5,
     "of": 36,
@@ -3265,6 +3328,7 @@
   },
   "away": {
    "name": "FC Porto",
+   "thai_name": "ปอร์โต้",
    "table": {
     "position": 22,
     "of": 36,
@@ -3358,6 +3422,16 @@
   },
   "headlines": [
    {
+    "title": "เชลซี เปิดบ้านดวล แมนยู – ลิเวอร์พูล บุกเยือน ฟอเรสต์ ฟุตบอล เอฟเอ คัพ รอบ 3",
+    "source": "ข่าวสด",
+    "date": "2026-12-07"
+   },
+   {
+    "title": "กลุ่มทุนที่มีผู้ก่อตั้งเว็บไซต์ แอมะซอน ร่วมวงซื้อหุ้น ลิเวอร์พูล 38% ทางการ",
+    "source": "ข่าวสด",
+    "date": "2026-12-07"
+   },
+   {
     "title": "Transfer rumors, news: Liverpool, Bayern eye Cruzeiro midfielder Eduardo Pape",
     "source": "ESPN",
     "date": "2026-12-08"
@@ -3365,11 +3439,6 @@
    {
     "title": "FA Cup draw: Man United to face Chelsea, Liverpool travel to Nottingham Forest",
     "source": "ESPN",
-    "date": "2026-12-07"
-   },
-   {
-    "title": "Bezos consortium wins approval to buy Liverpool stake",
-    "source": "BBC Sport",
     "date": "2026-12-07"
    }
   ]
@@ -3380,6 +3449,7 @@
   "venue": "Philips Stadion",
   "home": {
    "name": "PSV Eindhoven",
+   "thai_name": "พีเอสวี ไอนด์โฮเฟน",
    "table": {
     "position": 30,
     "of": 36,
@@ -3467,6 +3537,7 @@
   },
   "away": {
    "name": "Atlético Madrid",
+   "thai_name": "แอตเลติโก มาดริด",
    "table": {
     "position": 18,
     "of": 36,
@@ -3584,6 +3655,7 @@
   "venue": "MHPArena",
   "home": {
    "name": "VfB Stuttgart",
+   "thai_name": "สตุ๊ตการ์ท",
    "table": {
     "position": 17,
     "of": 36,
@@ -3676,6 +3748,7 @@
   },
   "away": {
    "name": "Lille",
+   "thai_name": "ลีลล์",
    "table": {
     "position": 29,
     "of": 36,
