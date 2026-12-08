@@ -5,7 +5,8 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, newsFor, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, toICS, newsFor, STR } from '../render.js';
+import { ESPN, iso, httpUrl, espnLogo, espnEvent } from '../espn.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'data.json');
@@ -62,42 +63,7 @@ async function pool(items, size, fn) {
   return out;
 }
 
-const iso = (d) => { const t = new Date(d); return isNaN(t) ? null : t.toISOString(); };
-const httpUrl = (u) => (typeof u === 'string' && /^https?:\/\//i.test(u) ? u : '');
-
-/* ---------- ESPN (unofficial public JSON) ---------- */
-const ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
-const espnLogo = (u) => {
-  const m = /espncdn\.com(\/i\/teamlogos\/.+\.png)/.exec(u || '');
-  return m ? `https://a.espncdn.com/combiner/i?img=${m[1]}&h=64&w=64` : httpUrl(u);
-};
-
-function espnStatus(type = {}) {
-  const n = type.name || '';
-  if (/POSTPONED|DELAYED|SUSPENDED/.test(n)) return { status: 'postponed' };
-  if (/CANCEL|ABANDON/.test(n)) return { status: 'canceled' };
-  if (type.state === 'post') return { status: 'ft', detail: /PEN/.test(n) ? 'pens' : /AET/.test(n) ? 'aet' : '' };
-  if (type.state === 'in') return { status: 'live' };
-  return { status: 'sched' };
-}
-
-function espnEvent(ev) {
-  const c = ev.competitions?.[0];
-  if (!c) return null;
-  const side = (ha) => {
-    const t = c.competitors?.find((x) => x.homeAway === ha);
-    if (!t) return null;
-    const score = t.score === undefined || t.score === null || t.score === '' ? null : Number(t.score);
-    return { name: t.team?.shortDisplayName || t.team?.displayName || '?', full: t.team?.displayName || '', logo: espnLogo(t.team?.logo), score: Number.isFinite(score) ? score : null };
-  };
-  const home = side('home'), away = side('away');
-  const date = iso(ev.date);
-  if (!home || !away || !date) return null;
-  const st = espnStatus(ev.status?.type);
-  if (st.status === 'sched') { home.score = null; away.score = null; }
-  return { id: `e${ev.id}`, date, ...st, home, away, venue: c.venue?.fullName || '' };
-}
-
+/* ---------- ESPN (unofficial public JSON; the parsers live in espn.js) ---------- */
 async function espnMatches(lg, days) {
   const lists = await pool(days, 8, async (d) => {
     const j = await get(`${ESPN}/${lg.id}/scoreboard?dates=${d}&limit=100`);
@@ -113,7 +79,7 @@ async function espnTable(lg) {
   const groups = (j.children?.length ? j.children : [j]).map((ch) => {
     const rows = (ch.standings?.entries || []).map((e) => {
       const s = Object.fromEntries((e.stats || []).map((x) => [x.name, x.value]));
-      return { name: e.team?.shortDisplayName || e.team?.displayName || '?', logo: espnLogo(e.team?.logos?.[0]?.href),
+      return { name: e.team?.shortDisplayName || e.team?.displayName || '?', full: e.team?.displayName || '', logo: espnLogo(e.team?.logos?.[0]?.href),
         rank: s.rank ?? 0, p: s.gamesPlayed ?? 0, w: s.wins ?? 0, d: s.ties ?? 0, l: s.losses ?? 0,
         gf: s.pointsFor ?? 0, ga: s.pointsAgainst ?? 0, gd: s.pointDifferential ?? 0, pts: s.points ?? 0 };
     }).sort((a, b) => (a.rank || 99) - (b.rank || 99));
@@ -122,6 +88,15 @@ async function espnTable(lg) {
   }).filter((g) => g.rows.length);
   if (groups.length === 1) groups[0].name = '';
   return groups;
+}
+
+async function espnLeaders(lg) {
+  const j = await get(`${ESPN}/${lg.id}/statistics`);
+  const pick = (name) => ((j.stats || []).find((x) => x.name === name)?.leaders || []).slice(0, 10).map((l) => {
+    const v = Number.isFinite(Number(l.value)) ? Number(l.value) : Number((/(\d+)\s*$/.exec(l.displayValue || '') || [])[1]);
+    return { name: l.athlete?.displayName || '', team: l.athlete?.team?.shortDisplayName || l.athlete?.team?.displayName || '', v };
+  }).filter((r) => r.name && Number.isFinite(r.v));
+  return { goals: pick('goalsLeaders'), assists: pick('assistsLeaders') };
 }
 
 async function espnNews(lg) {
@@ -203,6 +178,14 @@ async function sportsdbLeague(lg) {
   const rows = [...t.values()].map((r) => ({ ...r, gd: r.gf - r.ga }))
     .sort((x, y) => y.pts - x.pts || y.gd - x.gd || y.gf - x.gf || x.name.localeCompare(y.name));
   rows.forEach((r, i) => { r.rank = i + 1; });
+  // Form: the last five finished matches of each team, oldest first.
+  const played = matches.filter((m) => m.status === 'ft').sort((a, b) => a.date.localeCompare(b.date));
+  for (const r of rows) {
+    r.form = played.filter((m) => m.home.name === r.name || m.away.name === r.name).slice(-5).map((m) => {
+      const mine = m.home.name === r.name ? m.home.score : m.away.score, theirs = m.home.name === r.name ? m.away.score : m.home.score;
+      return mine > theirs ? 'W' : mine < theirs ? 'L' : 'D';
+    }).join('');
+  }
   return { matches, table: [{ name: '', rows }] };
 }
 
@@ -252,12 +235,24 @@ async function fetchAll(prev) {
 
   for (const lg of LEAGUES) {
     const old = prevLeague(lg.id);
-    const out = { id: lg.id, name: lg.name, th: lg.th, short: lg.short, matches: old?.matches || [], table: old?.table || [], stale: false };
+    const out = { id: lg.id, name: lg.name, th: lg.th, short: lg.short, matches: old?.matches || [], table: old?.table || [], leaders: old?.leaders || null, stale: false };
+    let formOf = new Map();
     try {
       if (lg.src === 'espn') {
         out.matches = await espnMatches(lg, days);
+        formOf = new Map();
+        const sorted = [...out.matches].sort((a, b) => a.date.localeCompare(b.date));
+        const nowT = Date.now(), next = new Set();
+        for (const m of sorted) for (const t of [m.home, m.away]) {
+          if (!t.form) continue;
+          // The form on a team's next fixture is the current one; otherwise use its latest played match.
+          if (new Date(m.date).getTime() < nowT) formOf.set(t.full, t.form);
+          else if (!next.has(t.full)) { next.add(t.full); formOf.set(t.full, t.form); }
+        }
         try { out.table = await espnTable(lg); } catch (e) { log(`  table ${lg.id}: ${e.message}`); }
+        for (const g of out.table) for (const r of g.rows) { const f = formOf.get(r.full); if (f) r.form = f; }
         try { news.push(...await espnNews(lg)); } catch (e) { log(`  news ${lg.id}: ${e.message}`); }
+        try { const ld = await espnLeaders(lg); if (ld.goals.length) out.leaders = ld; } catch (e) { log(`  leaders ${lg.id}: ${e.message}`); }
       } else {
         const r = await sportsdbLeague(lg);
         out.matches = r.matches; out.table = r.table;
@@ -302,6 +297,8 @@ async function build(data) {
   put('title', lg.th);
   const label = data.watch?.leagues?.[lg.id]?.label;
   put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label })), { lang, tz, now }));
+  put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics` }));
+  put('leaders', renderLeaders(lg.leaders, lang));
   put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
   put('table', renderTable(lg.table, lang));
   put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
@@ -323,5 +320,12 @@ if (!data) throw new Error('no data to build from');
 try { const w = JSON.parse(await readFile(path.join(ROOT, 'watch.json'), 'utf8')); data.watch = { checked: w.checked, leagues: w.leagues }; }
 catch (e) { log(`  watch.json: ${e.message}`); }
 await writeFile(DATA_FILE, JSON.stringify(data));
+// One calendar file per league, so a phone calendar can subscribe to it.
+await mkdir(path.join(ROOT, 'cal'), { recursive: true });
+for (const lg of data.leagues) {
+  const from = Date.now() - 2 * 86400e3, label = data.watch?.leagues?.[lg.id]?.label;
+  const list = lg.matches.filter((m) => new Date(m.date).getTime() > from).map((m) => ({ ...m, league: lg.name, watch: label }));
+  await writeFile(path.join(ROOT, 'cal', `${lg.id}.ics`), toICS(list, `${lg.name} (${lg.th})`, new Date(data.updated).getTime()));
+}
 await build(data);
 log(`done: ${data.leagues.reduce((n, l) => n + l.matches.length, 0)} matches, ${data.news.length} headlines`);

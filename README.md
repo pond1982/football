@@ -37,3 +37,12 @@ Club crests are loaded from the data providers' servers, not stored in this repo
 ## Where to watch
 
 `watch.json` lists who shows each league in Thailand. It is edited by hand: when rights change, update the league entry, set `checked` to the date you verified it, and push. The daily job folds it into `data/data.json`.
+
+## Features that run in the browser
+
+- **Live scores and late results**: `app.js` asks ESPN directly for any match that has kicked off since the daily update (once a minute while one is in play). Thai League has no live source and waits for the daily update.
+- **Match details**: opening a row shows scorers and red cards from the data file, then loads statistics and line-ups from ESPN on demand.
+- **My teams**: followed teams are kept in the browser's local storage, no account.
+- **Calendars**: `cal/<league>.ics` is rebuilt by the daily job; team and "my teams" calendars are generated in the browser.
+
+`espn.js` holds the ESPN parsers shared by the build and the page.
