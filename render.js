@@ -51,7 +51,7 @@ export const viewHref = (league, view) => `#/${league}/${view}`;
 
 export function renderLeagueTabs(leagues, current, lang) {
   const tab = (id, label) => `<a class="league-tab" href="${viewHref(id, 'matches')}"${id === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
-  return leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name)).join('') + tab('all', STR[lang].all);
+  return tab('all', STR[lang].all) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name)).join('');
 }
 
 function crest(side) {
