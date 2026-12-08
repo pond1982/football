@@ -3,8 +3,8 @@
  * look re-dealt with taste-skill 2.5.1 (palette cool-white-slate, type familjen, radius soft; motion: load entrance, hover and press layer, score roll)
  * axes: light/display-condensed/chromatic-volt · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the sheet carries the look alone, so the day rule, the volt tag and mono times do the work */
-@import url("./tokens.css?v=8cbdfea6");
-@import url("./base.css?v=8cbdfea6");
+@import url("./tokens.css?v=8bf6e7ff");
+@import url("./base.css?v=8bf6e7ff");
 
 body { min-height: 100dvh; display: flex; flex-direction: column; }
 :lang(th) { line-height: 1.6; }

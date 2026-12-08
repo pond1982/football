@@ -1,13 +1,13 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=8cbdfea6';
-import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=8cbdfea6';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=8bf6e7ff';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=8bf6e7ff';
 
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
-import { analyticsOn, track, pageView } from './analytics.js?v=8cbdfea6';
-import { shareImages, shareText, shareTitle, toBlob, fileName } from './share.js?v=8cbdfea6';
+import { analyticsOn, track, pageView } from './analytics.js?v=8bf6e7ff';
+import { shareImages, shareText, shareTitle, toBlob, fileName } from './share.js?v=8bf6e7ff';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';

@@ -1,6 +1,6 @@
 // Share picked matches as phone-sized images (for LINE, Facebook, stories) and as plain text.
 // Images are drawn on a canvas, 1080 px wide, at most PER matches each, in the site's own colours.
-import { STR, teamKey } from './render.js?v=8cbdfea6';
+import { STR, teamKey } from './render.js?v=8bf6e7ff';
 
 const W = 1080, PAD = 56, PER = 8;
 const SITE = 'pond1982.github.io/football';
@@ -76,7 +76,9 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.roundRect(x, y, w, h, r);
 }
 
-const HEAD = 300, DAY = 96, ROW = 196, GAP = 16, FOOT = 150;
+const HEAD = 300, DAY = 96, ROW = 196, GAP = 16, FOOT = 230, QR = 176;
+// A QR code of the site address, made once (brand/qr.png), sits beside the address at the foot.
+const qrImg = () => loadCrest(new URL('brand/qr.png', import.meta.url).href);
 
 async function drawPage(groups, { lang, tz, title, page, pages }) {
   const S = STR[lang];
@@ -138,10 +140,17 @@ async function drawPage(groups, { lang, tz, title, page, pages }) {
       y += ROW + GAP;
     }
   }
+  const qr = await qrImg(), qx = W - PAD - QR, qy = H - PAD - QR + 16;
+  if (qr) {
+    ctx.fillStyle = '#ffffff'; roundRect(ctx, qx - 8, qy - 8, QR + 16, QR + 16, 12); ctx.fill(); // a QR needs a light quiet zone in both themes
+    ctx.drawImage(qr, qx, qy, QR, QR);
+  }
+  const tw = (qr ? qx - 32 : W - PAD) - PAD;
   ctx.fillStyle = c.muted; ctx.font = `400 30px ${display}`;
-  ctx.fillText(S.shareFoot, PAD, H - 82);
-  ctx.fillStyle = c.ink; ctx.font = `600 34px ${display}`;
-  ctx.fillText(SITE, PAD, H - 38);
+  ctx.fillText(fit(ctx, S.shareFoot, tw), PAD, H - 120);
+  ctx.fillStyle = c.ink; ctx.font = `600 40px ${display}`;
+  ctx.fillText(fit(ctx, SITE, tw), PAD, H - 68);
+  if (qr) { ctx.fillStyle = c.muted; ctx.font = `400 26px ${display}`; ctx.fillText(S.scanQr, PAD, H - 28); }
   return cv;
 }
 
