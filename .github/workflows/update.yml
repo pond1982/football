@@ -49,7 +49,8 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html styles.css tokens.css base.css app.js render.js espn.js _site/
-          cp -r cal _site/
+          cp -r cal brand _site/
+          cp manifest.webmanifest _site/
           cp data/data.json _site/data/
 
       - uses: actions/configure-pages@v5
