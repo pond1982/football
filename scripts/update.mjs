@@ -3,11 +3,11 @@
 // Run: node scripts/update.mjs            (fetch + build)
 //      node scripts/update.mjs --build    (build only, from the existing data file)
 //      node scripts/update.mjs --previews (build, plus the pre-match previews for the existing data)
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, pageWords, teamKey, toICS, newsFor, esc, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, pageWords, teamKey, teamSlug, setTeamPages, toICS, newsFor, esc, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
 import { addPreviews } from './preview.mjs';
 
@@ -448,11 +448,23 @@ async function build(data) {
       .replace(/(import\('\.\/[\w-]+\.js)(\?v=\w+)?(')/g, `$1?v=${v}$3`);
     if (now2 !== was) await writeFile(file, now2);
   }
+  setTeamPages(data.teamPages);
   const label = (id) => data.watch?.leagues?.[id]?.label;
   const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
 
-  // scope: a league id, 'today' or 'results' (last night's scores). sub: true for a page one folder down.
-  const page = (scope, sub) => {
+  // Every match once (the national team's matches also sit in their own competitions), soonest first.
+  const seenIds = new Set(data.leagues.filter((l) => !l.agg).flatMap((l) => l.matches.map((m) => m.id)));
+  const every = data.leagues.flatMap((l) => l.matches.filter((m) => !l.agg || !seenIds.has(m.id)).map((m) => ({ ...m, league: l.th, lid: l.id, watch: label(l.id) })))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  // The league a team's page follows: its domestic league table, else any table it is in, else where it plays.
+  const teamLeague = (name) => {
+    const inTable = (l) => l.table.some((g) => g.rows.some((r) => teamKey(r) === name));
+    return data.leagues.filter((l) => l.kind !== 'cup' && !l.agg).find(inTable) || data.leagues.filter((l) => l.agg).find(inTable) || data.leagues.find(inTable);
+  };
+
+  // scope: a league id, 'today', 'results' (last night's scores) or 'team' (with team, its name).
+  // depth: how many folders down the page sits (0 for the home page).
+  const page = (scope, depth, team) => {
     let html = template;
     const put = (name, content) => {
       const re = new RegExp(`(<!--build:${name}-->)[\\s\\S]*?(<!--/build:${name}-->)`);
@@ -464,7 +476,25 @@ async function build(data) {
     put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${S.thaiTime})`);
     let title, desc, url;
     let listed = [];
-    if (lg) {
+    let teamInfo = null;
+    if (scope === 'team') {
+      const side = teamLeague(team), th = data.teamTh?.[team] || '';
+      const list = every.filter((m) => teamKey(m.home) === team || teamKey(m.away) === team);
+      teamInfo = { name: team, th, league: side?.th || '', side };
+      put('title', esc(th || team));
+      put('matches', renderMatches(list, { lang, tz, now, showLeague: true, emptyText: S.noMatches || '' }));
+      listed = list.map((m) => ({ ...m, league: data.leagues.find((l) => l.id === m.lid)?.name }));
+      put('tools', renderTools({ lang, team, pick: list.length > 0 }));
+      put('leaders', '');
+      put('watch', renderWatch(data.watch, side ? side.id : 'all', data.leagues, lang));
+      put('table', side ? renderTable(side.table, lang, { hl: team, zones: side.zones, split: side.split }) : renderTable([], lang));
+      put('rounds', '');
+      const keys = [team, th].filter(Boolean).map((k) => k.toLowerCase());
+      const own = (data.news || []).filter((n) => keys.some((k) => n.t.toLowerCase().includes(k)));
+      const base = newsFor(data.news, side ? side.id : 'all', lang);
+      put('news', renderNews([...own, ...base.filter((n) => !own.includes(n))].slice(0, 12), { lang, now }));
+      url = `${SITE}team/${teamSlug(team)}/`;
+    } else if (lg) {
       put('title', lg.th);
       put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label(lg.id) })), { lang, tz, now }));
       listed = lg.matches.map((m) => ({ ...m, league: lg.name }));
@@ -493,12 +523,21 @@ async function build(data) {
       url = SITE; // the home page shows the same thing, so it is the canonical address
       if (res) url = `${SITE}results/`;
     }
-    ({ title, desc } = pageWords(scope, lg, lang));
-    put('lede', esc(pageWords(scope, lg, lang).lede));
+    const words = pageWords(scope, lg, lang, 'เปิดบอล', teamInfo);
+    ({ title, desc } = words);
+    put('lede', esc(words.lede));
     // Structured data: what the site is, where this page sits, and the matches still to be played,
     // so a search engine can read fixtures as events.
     const ld = [{ '@type': 'WebSite', '@id': `${SITE}#site`, name: 'เปิดบอล', alternateName: 'Perd Ball', url: SITE, inLanguage: 'th', description: 'โปรแกรมบอล ผลบอล ตารางคะแนน และช่องถ่ายทอดสด เวลาไทย' }];
     if (scope === 'results') ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: S.lastNightTitle, item: url }] });
+    if (teamInfo) {
+      const crumbs = [{ name: 'เปิดบอล', item: SITE }];
+      if (teamInfo.side?.slug) crumbs.push({ name: teamInfo.side.th, item: `${SITE}${teamInfo.side.slug}/` });
+      crumbs.push({ name: teamInfo.th || team, item: url });
+      ld.push({ '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, ...c })) });
+      ld.push({ '@type': 'SportsTeam', name: team, ...(teamInfo.th ? { alternateName: teamInfo.th } : {}), sport: 'Soccer', url,
+        ...(teamInfo.side ? { memberOf: { '@type': 'SportsOrganization', name: teamInfo.side.name } } : {}) });
+    }
     if (lg) ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: lg.th, item: url }] });
     for (const m of listed.filter((x) => x.status === 'sched' && new Date(x.date).getTime() > now).slice(0, 30)) {
       const team = (t) => ({ '@type': 'SportsTeam', name: teamKey(t) });
@@ -508,32 +547,43 @@ async function build(data) {
     }
     put('ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>`);
     html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
-    html = html.replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replace(/#\/[^/"]+\//g, `#/${scope}/`));
+    const key = scope === 'team' ? `team/${encodeURIComponent(team)}` : scope;
+    html = html.replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replace(/#\/[^/"]+\//g, `#/${key}/`));
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`);
-    if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
-    // A page one folder down: its own address, and every relative link stepped up a level.
-    html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}">`)
+    if (!depth) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
+    // A page further down: its own address, and every relative link stepped up to the site's folder.
+    html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}"${team ? ` data-team="${esc(team)}"` : ''}>`)
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
-      .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, '$1="../$2"');
+      .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, `$1="${'../'.repeat(depth)}$2"`);
     return html;
   };
 
-  await writeFile(INDEX_FILE, page('today', false));
+  await writeFile(INDEX_FILE, page('today', 0));
   const dirs = [];
   for (const scope of ['today', 'results', ...data.leagues.map((l) => l.id)]) {
     const dir = scope === 'today' || scope === 'results' ? scope : data.leagues.find((l) => l.id === scope).slug;
     await mkdir(path.join(ROOT, dir), { recursive: true });
-    await writeFile(path.join(ROOT, dir, 'index.html'), page(scope, true));
+    await writeFile(path.join(ROOT, dir, 'index.html'), page(scope, 1));
     dirs.push(dir);
   }
+  // One page per team in team/<slug>/. The folder is rebuilt each time, so a relegated team's page goes.
+  await rm(path.join(ROOT, 'team'), { recursive: true, force: true });
+  const teamUrls = [];
+  for (const name of data.teamPages || []) {
+    const slug = teamSlug(name);
+    await mkdir(path.join(ROOT, 'team', slug), { recursive: true });
+    await writeFile(path.join(ROOT, 'team', slug, 'index.html'), page('team', 2, name));
+    teamUrls.push(`${SITE}team/${slug}/`);
+  }
+  if (teamUrls.length) dirs.push('team');
   // The list of page folders (the deploy step copies them) and a sitemap for search engines.
   await writeFile(path.join(ROOT, 'pages.txt'), dirs.join('\n') + '\n');
   const day = data.updated.slice(0, 10);
-  const urls = [SITE, ...dirs.filter((d) => d !== 'today').map((d) => `${SITE}${d}/`)];
+  const urls = [SITE, ...dirs.filter((d) => d !== 'today' && d !== 'team').map((d) => `${SITE}${d}/`), ...teamUrls];
   await writeFile(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 }
@@ -554,6 +604,19 @@ catch (e) { log(`  watch.json: ${e.message}`); }
 // Pre-match previews: new ones are written on a full run, saved ones are attached on every run.
 try { const n = await addPreviews(data, { root: ROOT, get, log, fetchNew: !process.argv.includes('--build') }); log(`previews: ${n} attached`); }
 catch (e) { log(`previews skipped: ${e.message}`); }
+// Teams that get a page of their own: every club in the domestic league tables we follow, and the
+// national team. Their Thai names (the first spelling in teams-th.json) go into the data for page titles.
+{
+  const LEAGUES = ['eng.1', 'esp.1', 'ger.1', 'ita.1', 'fra.1', 'tha.1', 'jpn.1'];
+  let thai = {};
+  try { thai = JSON.parse(await readFile(path.join(ROOT, 'teams-th.json'), 'utf8')); } catch (e) { log(`  teams-th.json: ${e.message}`); }
+  const names = [];
+  for (const l of data.leagues.filter((x) => LEAGUES.includes(x.id))) for (const g of l.table) for (const r of g.rows) if (!names.includes(teamKey(r))) names.push(teamKey(r));
+  if (data.leagues.some((l) => l.id === 'tha.nt' && l.matches.length)) names.push('Thailand');
+  const slugs = new Map();
+  data.teamPages = names.filter((n) => { const s = teamSlug(n); if (slugs.has(s)) { log(`  team page skipped, same address as ${slugs.get(s)}: ${n}`); return false; } slugs.set(s, n); return true; });
+  data.teamTh = Object.fromEntries(data.teamPages.map((n) => [n, Array.isArray(thai[n]) ? thai[n][0] : '']).filter(([, v]) => v));
+}
 await writeFile(DATA_FILE, JSON.stringify(data));
 // One calendar file per league, so a phone calendar can subscribe to it.
 await mkdir(path.join(ROOT, 'cal'), { recursive: true });

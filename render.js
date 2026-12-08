@@ -108,8 +108,19 @@ const AKA = { 'eng.1': 'พรีเมียร์ลีกอังกฤษ',
 // What a page says about itself: the browser title, the description for search results and the
 // line under the heading. The build and the page both use it, so a search engine reads the same
 // words either way. scope: 'today', 'results' or a league id (with lg). Other scopes return null.
-export function pageWords(scope, lg, lang, brand = 'เปิดบอล') {
+export function pageWords(scope, lg, lang, brand = 'เปิดบอล', team = null) {
   const th = lang === 'th';
+  // A team: team = { name, th (Thai name or empty), league (Thai league name or empty) }.
+  if (scope === 'team' && team) {
+    const n = team.th || team.name, both = team.th ? `${team.th} (${team.name})` : team.name;
+    return th
+      ? { title: `${both}: โปรแกรม ผลบอล ดูบอลช่องไหน | ${brand}`,
+        desc: `โปรแกรม${n}ทุกรายการ เวลาไทย ผลบอล${n}ล่าสุด${team.league ? ` อันดับใน${team.league}` : ''} และดูบอล${n}ช่องไหน อัปเดตทุกวัน`,
+        lede: `โปรแกรม${n} ผลบอลล่าสุด${team.league ? ` อันดับใน${team.league}` : ''} และช่องถ่ายทอดสด เวลาไทย` }
+      : { title: `${team.name}: fixtures, results and Thai TV channels | ${brand}`,
+        desc: `${team.name} fixtures in Thai time, latest results${team.league ? `, ${team.league} position` : ''} and where to watch in Thailand.`,
+        lede: `${team.name} fixtures, results and where to watch, in Thai time.` };
+  }
   if (scope === 'today') return th
     ? { title: `โปรแกรมบอลวันนี้ ตารางบอลวันนี้ ผลบอลสด ดูบอลช่องไหน | ${brand}`,
       desc: 'โปรแกรมบอลวันนี้และตารางบอลคืนนี้ทุกลีก เวลาไทย พร้อมผลบอลสด ตารางคะแนน และช่องถ่ายทอดสด พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก ทีมชาติไทย ดูบอลช่องไหนเช็กได้ที่นี่',
@@ -184,7 +195,16 @@ export function crest(side) {
 const FACTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>';
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg>';
 export const teamKey = (side) => side.full || side.name;
-export const teamHref = (name) => viewHref('team/' + encodeURIComponent(name), 'matches');
+// Teams with a page of their own (team/<slug>/) link to it, so search engines can follow; a click still
+// switches in place through data-route. Other teams link to the in-page team view only.
+export const teamSlug = (name) => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'team';
+let teamPages = new Set(), teamBase = 'https://pond1982.github.io/football/';
+export function setTeamPages(names, base) { teamPages = new Set(names || []); if (base) teamBase = base; }
+export const teamRoute = (name) => viewHref('team/' + encodeURIComponent(name), 'matches');
+export const teamPage = (name) => (teamPages.has(name) ? `${teamBase}team/${teamSlug(name)}/` : null);
+export const teamHref = (name) => teamPage(name) || teamRoute(name);
+const teamAttrs = (name) => `href="${esc(teamHref(name))}" data-route="${esc(teamRoute(name))}"`;
 export function starBtn(name, favs, lang) {
   return `<button type="button" class="star" data-fav="${esc(name)}" aria-pressed="${!!favs?.has(name)}" aria-label="${esc(STR[lang].follow)} ${esc(name)}">${STAR}</button>`;
 }
@@ -226,7 +246,7 @@ ${team(m.home, 'home')}${score}${team(m.away, 'away')}${meta}
 export function renderDetail(m, { lang, favs, sum, state }) {
   const S = STR[lang];
   const done = m.status === 'ft' || m.status === 'live';
-  const teamCell = (side) => `<div class="d-team"><a href="${teamHref(teamKey(side))}">${esc(teamKey(side))}</a>${starBtn(teamKey(side), favs, lang)}${formMarks(side.form, lang)}</div>`;
+  const teamCell = (side) => `<div class="d-team"><a ${teamAttrs(teamKey(side))}>${esc(teamKey(side))}</a>${starBtn(teamKey(side), favs, lang)}${formMarks(side.form, lang)}</div>`;
   const note = { pen: S.pen, og: S.og, rc: S.rc };
   const evs = done && m.ev?.length ? `<ol class="d-events">${m.ev.map((e) => `<li class="is-${e.s === 'h' ? 'h' : 'a'}"><span class="d-ev"><span class="d-min">${esc(e.t)}</span>${esc(e.who)}${note[e.k] ? ` (${esc(note[e.k])})` : ''}</span></li>`).join('')}</ol>` : '';
   const lines = [m.venue ? `${S.venue} ${m.venue}` : '', !done && m.watch ? `${S.watch} ${m.watch}` : ''].filter(Boolean).map((t) => `<p class="d-line">${esc(t)}</p>`).join('');
@@ -304,7 +324,7 @@ export function renderTable(groups, lang, { favs, hl, zones, split, mode = 'all'
   const key = used.size && zones?.length ? `<ul class="zones">${zones.filter((z) => used.has(z.c)).map((z) => `<li><span class="zone-key ${esc(z.c)}" aria-hidden="true"></span>${esc(zoneName(z.t, lang))}</li>`).join('')}</ul>` : '';
   return seg + shown.map((g) => `${g.name ? `<h3 class="group-name">${esc(g.name)}</h3>` : ''}<table class="standings${hasForm ? ' has-form' : ''}">
 <thead><tr><th class="num" scope="col"><span class="visually-hidden">#</span></th><th scope="col">${esc(S.team)}</th><th class="num" scope="col">${esc(S.p)}</th><th class="num wdl" scope="col">${esc(S.w)}</th><th class="num wdl" scope="col">${esc(S.d)}</th><th class="num wdl" scope="col">${esc(S.l)}</th><th class="num" scope="col">${esc(S.gd)}</th><th class="num" scope="col">${esc(S.pts)}</th>${hasForm ? `<th class="form-col" scope="col">${esc(S.form)}</th>` : ''}<th class="fav-col" scope="col"><span class="visually-hidden">${esc(S.follow)}</span></th></tr></thead>
-<tbody>${g.rows.map((r) => { const k = teamKey(r); return `<tr${hl === k ? ' class="is-hl"' : ''}><td class="num rank${r.z ? ` ${esc(r.z)}` : ''}">${esc(r.rank)}</td><th scope="row"><span class="t-team">${crest(r)}<a class="m-name" href="${teamHref(k)}" title="${esc(k)}">${esc(r.name)}</a></span></th><td class="num">${esc(r.p)}</td><td class="num wdl">${esc(r.w)}</td><td class="num wdl">${esc(r.d)}</td><td class="num wdl">${esc(r.l)}</td><td class="num">${esc(signed(r.gd))}</td><td class="num pts">${esc(r.pts)}</td>${hasForm ? `<td class="form-col">${formMarks(r.form, lang)}</td>` : ''}<td class="fav-col">${starBtn(k, favs, lang)}</td></tr>`; }).join('')}</tbody>
+<tbody>${g.rows.map((r) => { const k = teamKey(r); return `<tr${hl === k ? ' class="is-hl"' : ''}><td class="num rank${r.z ? ` ${esc(r.z)}` : ''}">${esc(r.rank)}</td><th scope="row"><span class="t-team">${crest(r)}<a class="m-name" ${teamAttrs(k)} title="${esc(k)}">${esc(r.name)}</a></span></th><td class="num">${esc(r.p)}</td><td class="num wdl">${esc(r.w)}</td><td class="num wdl">${esc(r.d)}</td><td class="num wdl">${esc(r.l)}</td><td class="num">${esc(signed(r.gd))}</td><td class="num pts">${esc(r.pts)}</td>${hasForm ? `<td class="form-col">${formMarks(r.form, lang)}</td>` : ''}<td class="fav-col">${starBtn(k, favs, lang)}</td></tr>`; }).join('')}</tbody>
 </table>`).join('') + key;
 }
 
@@ -361,7 +381,7 @@ export function renderTools({ lang, calFile, subUrl, blob, team, favs, alerts, p
 }
 
 export function renderFavChips(favs, lang) {
-  return favs?.size ? `<ul class="chips">${[...favs].map((n) => `<li class="chip"><a href="${teamHref(n)}">${esc(n)}</a>${starBtn(n, favs, lang)}</li>`).join('')}</ul>` : '';
+  return favs?.size ? `<ul class="chips">${[...favs].map((n) => `<li class="chip"><a ${teamAttrs(n)}>${esc(n)}</a>${starBtn(n, favs, lang)}</li>`).join('')}</ul>` : '';
 }
 
 // An iCalendar file of matches. Lines are folded short enough to stay inside 75 bytes in Thai too.

@@ -1,6 +1,6 @@
 // Share picked matches as phone-sized images (for LINE, Facebook, stories) and as plain text.
 // Images are drawn on a canvas, 1080 px wide, at most PER matches each, in the site's own colours.
-import { STR, teamKey, roundName } from './render.js?v=891632cb';
+import { STR, teamKey, roundName } from './render.js?v=2a0222e7';
 
 const W = 1080, PAD = 56, PER = 8;
 const SITE = 'pond1982.github.io/football';

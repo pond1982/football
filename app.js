@@ -1,16 +1,18 @@
-import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
+import { STR, esc, crest, teamKey, teamHref, teamRoute, setTeamPages, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=891632cb';
-import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=891632cb';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=2a0222e7';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=2a0222e7';
 
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
-import { analyticsOn, track, pageView } from './analytics.js?v=891632cb';
-import { shareImages, matchImage, shareText, shareTitle, toBlob, fileName } from './share.js?v=891632cb';
+import { analyticsOn, track, pageView } from './analytics.js?v=2a0222e7';
+import { shareImages, matchImage, shareText, shareTitle, toBlob, fileName } from './share.js?v=2a0222e7';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';
+// A team's own page (team/<slug>/) names its team; with no route in the address it opens on that team.
+const PAGE_TEAM = document.documentElement.dataset.team || '';
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -36,6 +38,7 @@ const picked = new Map(); // match id -> match, kept across leagues so one share
 
 function route() {
   const p = location.hash.split('/');
+  if (!p[1] && PAGE_TEAM) return { scope: 'team', team: PAGE_TEAM, key: `team/${encodeURIComponent(PAGE_TEAM)}`, view: 'matches' };
   const view = (v) => (VIEWS.includes(v) ? v : 'matches'); // old #/league/fixtures and /results links land on matches
   if (p[1] === 'team' && p[2]) {
     let team = '';
@@ -127,12 +130,12 @@ function render() {
     : scope === 'results' ? recentResults(every, now, tz)
     : every;
   shown = new Map(matches.map((m) => [m.id, m]));
-  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : scope === 'today' ? S.todayTitle : scope === 'results' ? S.lastNightTitle : S.all;
+  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? (lang === 'th' && data.teamTh?.[team]) || team : scope === 'today' ? S.todayTitle : scope === 'results' ? S.lastNightTitle : S.all;
 
   // Tabs link to each league's real page (for search engines); a click still switches in place.
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
   $('title').textContent = title;
-  const words = pageWords(scope, lg, lang, BRAND);
+  const words = pageWords(scope, lg, lang, BRAND, scope === 'team' ? { name: team, th: data.teamTh?.[team] || '', league: side ? name(side) : '' } : null);
   document.title = words ? words.title : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
   $('lede').textContent = words ? words.lede : '';
   $('lede').hidden = !words;
@@ -456,7 +459,7 @@ function search() {
   const hits = teams.filter((t) => t.n.includes(v)).slice(0, 8);
   const lname = (id) => { const l = data.leagues.find((x) => x.id === id); return l ? (lang === 'th' ? l.th : l.name) : ''; };
   list.innerHTML = hits.length
-    ? hits.map((t) => `<li><a href="${teamHref(t.k)}">${crest(t)}<span>${esc(t.k)}</span><small>${esc(lname(t.lid))}</small></a></li>`).join('')
+    ? hits.map((t) => `<li><a href="${esc(teamHref(t.k))}" data-route="${esc(teamRoute(t.k))}">${crest(t)}<span>${esc(t.k)}</span><small>${esc(lname(t.lid))}</small></a></li>`).join('')
     : `<li class="q-none">${esc(STR[lang].noResults)}</li>`;
   list.hidden = false;
 }
@@ -472,6 +475,7 @@ async function load() {
     const res = await fetch(new URL(`data/data.json?d=${new Date().toISOString().slice(0, 13)}`, BASE));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     data = await res.json();
+    setTeamPages(data.teamPages, BASE.href);
     buildTeams();
     notice.hidden = true;
   } catch (e) {
