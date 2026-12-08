@@ -187,6 +187,19 @@ export function zoneName(t, lang) {
   return (map.find(([re]) => re.test(t)) || [0, t])[1];
 }
 
+// A team's crest, from its table row or any match it plays, and a larger copy for the page heading.
+export function teamLogo(leagues, name) {
+  for (const l of leagues || []) for (const g of l.table || []) for (const r of g.rows) if (teamKey(r) === name && r.logo) return r.logo;
+  for (const l of leagues || []) for (const m of l.matches || []) for (const t of [m.home, m.away]) if (teamKey(t) === name && t.logo) return t.logo;
+  return '';
+}
+const bigLogo = (u) => (u ? u.replace(/([?&])h=\d+&w=\d+/, '$1h=160&w=160').replace(/\/tiny$/, '/small') : u);
+// The heading of a team's page: its crest on a light tile (so a dark crest still shows on the pitch), then its name.
+export function renderTeamTitle(label, logo) {
+  const u = safeUrl(bigLogo(logo));
+  return `${u ? `<span class="team-crest"><img src="${esc(u)}" alt="" width="80" height="80" decoding="async"></span>` : ''}<span>${esc(label)}</span>`;
+}
+
 export function crest(side) {
   const u = safeUrl(side.logo);
   return u ? `<img class="crest" src="${esc(u)}" alt="" width="24" height="24" loading="lazy" decoding="async">` : '<span class="crest crest-none" aria-hidden="true"></span>';

@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, pageWords, teamKey, teamSlug, setTeamPages, toICS, newsFor, esc, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, pageWords, teamKey, teamSlug, teamLogo, renderTeamTitle, setTeamPages, toICS, newsFor, esc, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
 import { addPreviews } from './preview.mjs';
 
@@ -481,7 +481,7 @@ async function build(data) {
       const side = teamLeague(team), th = data.teamTh?.[team] || '';
       const list = every.filter((m) => teamKey(m.home) === team || teamKey(m.away) === team);
       teamInfo = { name: team, th, league: side?.th || '', side };
-      put('title', esc(th || team));
+      put('title', renderTeamTitle(th || team, teamLogo(data.leagues, team)));
       put('matches', renderMatches(list, { lang, tz, now, showLeague: true, emptyText: S.noMatches || '' }));
       listed = list.map((m) => ({ ...m, league: data.leagues.find((l) => l.id === m.lid)?.name }));
       put('tools', renderTools({ lang, team, pick: list.length > 0 }));

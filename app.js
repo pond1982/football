@@ -1,13 +1,13 @@
-import { STR, esc, crest, teamKey, teamHref, teamRoute, setTeamPages, viewHref, newsFor, toICS,
+import { STR, esc, crest, teamKey, teamLogo, renderTeamTitle, teamHref, teamRoute, setTeamPages, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=2a0222e7';
-import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=2a0222e7';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=0eb2be26';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=0eb2be26';
 
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
-import { analyticsOn, track, pageView } from './analytics.js?v=2a0222e7';
-import { shareImages, matchImage, shareText, shareTitle, toBlob, fileName } from './share.js?v=2a0222e7';
+import { analyticsOn, track, pageView } from './analytics.js?v=0eb2be26';
+import { shareImages, matchImage, shareText, shareTitle, toBlob, fileName } from './share.js?v=0eb2be26';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';
@@ -134,7 +134,8 @@ function render() {
 
   // Tabs link to each league's real page (for search engines); a click still switches in place.
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
-  $('title').textContent = title;
+  if (scope === 'team') $('title').innerHTML = renderTeamTitle(title, teamLogo(data.leagues, team));
+  else $('title').textContent = title;
   const words = pageWords(scope, lg, lang, BRAND, scope === 'team' ? { name: team, th: data.teamTh?.[team] || '', league: side ? name(side) : '' } : null);
   document.title = words ? words.title : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
   $('lede').textContent = words ? words.lede : '';
