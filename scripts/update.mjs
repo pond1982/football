@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, toICS, newsFor, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent } from '../espn.js';
 
@@ -308,6 +309,10 @@ async function build(data) {
   put('table', renderTable(lg.table, lang));
   put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
   put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${STR[lang].thaiTime})`);
+  const ver = createHash('sha1');
+  for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js']) ver.update(await readFile(path.join(ROOT, f)));
+  const v = ver.digest('hex').slice(0, 8);
+  html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
   await writeFile(INDEX_FILE, html);
 }
 
