@@ -3,8 +3,8 @@
  * look re-dealt with taste-skill 2.5.1 (palette cool-white-slate, type familjen, radius soft; motion: load entrance, hover and press layer, score roll)
  * axes: light/display-condensed/chromatic-volt · posture: restrained · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the sheet carries the look alone, so the day rule, the volt tag and mono times do the work */
-@import url("./tokens.css");
-@import url("./base.css");
+@import url("./tokens.css?v=8cbdfea6");
+@import url("./base.css?v=8cbdfea6");
 
 body { min-height: 100dvh; display: flex; flex-direction: column; }
 :lang(th) { line-height: 1.6; }
@@ -367,7 +367,7 @@ a.watch-name:hover { text-decoration-color: var(--color-accent-deep); }
 
 /* Ground and surfaces: a tinted canvas with the fixtures and side panels as cards on it, and a
    pitch (mown stripes, halfway line, centre circle) behind the page title, so no screen is one sheet of white. */
-body { background: var(--color-canvas); }
+body { background: var(--color-canvas, #e2e9ec); }
 .leagues { background: var(--color-paper); }
 .page { padding-top: 0; }
 .page-head {
@@ -377,10 +377,10 @@ body { background: var(--color-canvas); }
 .page-head::before {
   content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline: calc(50% - 50vw);
   background:
-    radial-gradient(circle at 82% 50%, var(--color-pitch-line) 0 3px, transparent 4px),
-    radial-gradient(circle at 82% 50%, transparent 0 87px, var(--color-pitch-line) 88px 90px, transparent 91px),
-    linear-gradient(90deg, transparent calc(82% - 1px), var(--color-pitch-line) calc(82% - 1px) calc(82% + 1px), transparent calc(82% + 1px)),
-    repeating-linear-gradient(90deg, var(--color-band) 0 96px, var(--color-band-2) 96px 192px);
+    radial-gradient(circle at 82% 50%, var(--color-pitch-line, rgb(255 255 255 / 0.16)) 0 3px, transparent 4px),
+    radial-gradient(circle at 82% 50%, transparent 0 87px, var(--color-pitch-line, rgb(255 255 255 / 0.16)) 88px 90px, transparent 91px),
+    linear-gradient(90deg, transparent calc(82% - 1px), var(--color-pitch-line, rgb(255 255 255 / 0.16)) calc(82% - 1px) calc(82% + 1px), transparent calc(82% + 1px)),
+    repeating-linear-gradient(90deg, var(--color-band, #0a5b65) 0 96px, var(--color-band-2, #0c6470) 96px 192px);
 }
 .page-head .views a[aria-current="page"] { border-bottom-color: var(--color-accent-deep); }
 .day, .panel { background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: 0 var(--space-md) var(--space-2xs); }
@@ -392,4 +392,39 @@ body { background: var(--color-canvas); }
   .page-head { padding-block: var(--space-lg) 0; margin-bottom: var(--space-md); }
   .page-head .views { border-bottom: 0; }
   .day, .panel { padding-inline: var(--space-sm); }
+}
+
+/* Share mode: a tick on each row, a bar fixed to the bottom, and a sheet with the images. */
+.m-pick { display: none; }
+.picking .match { padding-inline-start: 2.75rem; }
+.picking .m-pick { position: absolute; left: var(--space-2xs); top: 50%; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-top: -0.875rem; border: var(--rule-bar) solid var(--color-rule-2); border-radius: var(--radius-card); color: transparent; background: var(--color-paper); }
+.picking .is-picked .m-pick { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.picking .is-picked .match { background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper)); }
+.picking .m-open:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.picking .page { padding-bottom: 6rem; }
+.pickbar { position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-top: var(--rule-bar) solid var(--color-rule-2); padding-bottom: env(safe-area-inset-bottom); }
+.pickbar[hidden] { display: none; }
+.pickbar-in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-md); padding-block: var(--space-sm); }
+.pickbar-count { margin: 0; margin-inline-end: auto; font-weight: 600; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover { background: var(--color-accent-deep); border-color: var(--color-accent-deep); color: var(--color-accent-ink); }
+.btn-primary:disabled { background: none; }
+.btn:focus-visible, .tool:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.sharesheet { width: min(34rem, 100% - 2 * var(--space-md)); max-height: min(90dvh, 60rem); padding: 0; border: var(--rule-bar) solid var(--color-rule-2); border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); }
+.sharesheet[open] { display: flex; flex-direction: column; }
+.sharesheet::backdrop { background: rgb(0 0 0 / 0.5); }
+.ss-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ss-head { margin: 0; font-size: var(--text-lg); }
+.ss-preview { flex: 1; min-height: 12rem; overflow-y: auto; display: grid; gap: var(--space-sm); padding: var(--space-md); background: var(--color-canvas, #e2e9ec); }
+.ss-preview img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+.ss-wait { margin: auto; color: var(--color-muted); }
+.ss-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom)); border-top: var(--rule-hair) solid var(--color-rule); }
+.ss-actions .btn { flex: 1 1 auto; justify-content: center; }
+.ss-actions .btn[hidden] { display: none; }
+@media (max-width: 40rem) {
+  /* On phones the sheet rises from the bottom, full width. */
+  .sharesheet { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: var(--radius-card) var(--radius-card) 0 0; border-bottom: 0; }
+  .pickbar-in { gap: var(--space-xs); }
+  .pickbar-count { flex-basis: 100%; }
+  .pickbar .btn-primary { margin-inline-start: auto; }
 }

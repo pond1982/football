@@ -17,7 +17,7 @@ export const STR = {
     noTable: 'เลือกลีกด้านบนเพื่อดูตารางคะแนน', noNews: 'ยังไม่มีข่าวใหม่ของลีกนี้',
     updated: 'อัปเดตล่าสุด', thaiTime: 'เวลาไทย', localTime: 'เวลาตามเครื่องของคุณ',
     loadError: 'โหลดข้อมูลล่าสุดไม่ได้', retry: 'ลองใหม่', leagues: 'เลือกลีก', views: 'มุมมอง',
-    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', lastNight: 'ผลเมื่อคืน', lastNightTitle: 'ผลบอลเมื่อคืน', noLastNight: 'ยังไม่มีผลการแข่งขันตั้งแต่เมื่อวาน', h2h: 'พบกันล่าสุด', preview: 'วิเคราะห์ก่อนเกม', previewNote: 'เขียนโดย AI จากตารางคะแนนและผลการแข่งขันล่าสุด ไม่ใช่การทำนายผล', hasPreview: 'อ่านบทวิเคราะห์', facts: 'ข้อมูลก่อนเกม', seeFacts: 'ดูข้อมูลก่อนเกม', last5: '5 นัดล่าสุด', scorers: 'ทำประตูในรายการนี้', awayAt: 'เยือน', homeV: 'เหย้า', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
+    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', lastNight: 'ผลเมื่อคืน', lastNightTitle: 'ผลบอลเมื่อคืน', noLastNight: 'ยังไม่มีผลการแข่งขันตั้งแต่เมื่อวาน', h2h: 'พบกันล่าสุด', preview: 'วิเคราะห์ก่อนเกม', previewNote: 'เขียนโดย AI จากตารางคะแนนและผลการแข่งขันล่าสุด ไม่ใช่การทำนายผล', hasPreview: 'อ่านบทวิเคราะห์', facts: 'ข้อมูลก่อนเกม', seeFacts: 'ดูข้อมูลก่อนเกม', last5: '5 นัดล่าสุด', scorers: 'ทำประตูในรายการนี้', awayAt: 'เยือน', homeV: 'เหย้า', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', sharePick: 'แชร์โปรแกรม', pickHint: 'แตะคู่ที่ต้องการแชร์', pickedN: 'เลือกแล้ว {n} คู่', pickAll: 'เลือกทั้งหมดในหน้านี้', pickClear: 'ล้าง', pickDone: 'แชร์', pickCancel: 'ยกเลิก', pickOne: 'เลือกคู่นี้', shareFixtures: 'โปรแกรมบอล', shareResults: 'ผลบอล', shareFoot: 'โปรแกรม ผลบอล และช่องถ่ายทอดสด ครบทุกลีก ที่', shareImg: 'แชร์รูป', saveImg: 'บันทึกรูป', copyList: 'คัดลอกข้อความ', listCopied: 'คัดลอกข้อความแล้ว', making: 'กำลังทำรูป…', close: 'ปิด', shareHead: 'แชร์ให้เพื่อน', highlights: 'หาไฮไลต์ใน YouTube',
     tAll: 'รวม', tHome: 'เหย้า', tAway: 'เยือน', agg: 'รวม', squad: 'ผู้เล่น', teamScorers: 'ดาวซัลโวของทีม', posG: 'ผู้รักษาประตู', posD: 'กองหลัง', posM: 'กองกลาง', posF: 'กองหน้า', posX: 'อื่น ๆ',
     player: 'ผู้เล่น', age: 'อายุ', apps: 'ลงเล่น', goals: 'ประตู', noSquad: 'ยังไม่มีรายชื่อผู้เล่นของทีมนี้', loadingSquad: 'กำลังโหลดรายชื่อผู้เล่น',
     alerts: 'แจ้งเตือนประตู', goal: 'ประตู', install: 'ติดตั้งเป็นแอป', offline: 'ออฟไลน์อยู่ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด',
@@ -40,7 +40,7 @@ export const STR = {
     noTable: 'Pick a league above to see its table.', noNews: 'No recent news for this league.',
     updated: 'Last updated', thaiTime: 'Thai time', localTime: 'your local time',
     loadError: 'Could not load the latest data', retry: 'Try again', leagues: 'Leagues', views: 'Views',
-    todayTitle: "Today's matches", noToday: 'No matches today.', lastNight: 'Last night', lastNightTitle: "Last night's results", noLastNight: 'No results since yesterday.', h2h: 'Previous meetings', preview: 'Pre-match preview', previewNote: 'Written by AI from the table and recent results. Not a prediction.', hasPreview: 'Read preview', facts: 'Pre-match facts', seeFacts: 'See the facts', last5: 'Last five matches', scorers: 'Scorers in this competition', awayAt: 'away', homeV: 'home', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
+    todayTitle: "Today's matches", noToday: 'No matches today.', lastNight: 'Last night', lastNightTitle: "Last night's results", noLastNight: 'No results since yesterday.', h2h: 'Previous meetings', preview: 'Pre-match preview', previewNote: 'Written by AI from the table and recent results. Not a prediction.', hasPreview: 'Read preview', facts: 'Pre-match facts', seeFacts: 'See the facts', last5: 'Last five matches', scorers: 'Scorers in this competition', awayAt: 'away', homeV: 'home', share: 'Share this match', copied: 'Link copied', sharePick: 'Share matches', pickHint: 'Tap the matches to share', pickedN: '{n} picked', pickAll: 'Pick all on this page', pickClear: 'Clear', pickDone: 'Share', pickCancel: 'Cancel', pickOne: 'Pick this match', shareFixtures: 'Fixtures', shareResults: 'Results', shareFoot: 'Fixtures, results and Thai TV channels for every league at', shareImg: 'Share image', saveImg: 'Save image', copyList: 'Copy text', listCopied: 'Text copied', making: 'Making the image…', close: 'Close', shareHead: 'Share with friends', highlights: 'Find highlights on YouTube',
     tAll: 'All', tHome: 'Home', tAway: 'Away', agg: 'agg', squad: 'Squad', teamScorers: 'Team top scorers', posG: 'Goalkeepers', posD: 'Defenders', posM: 'Midfielders', posF: 'Forwards', posX: 'Others',
     player: 'Player', age: 'Age', apps: 'Apps', goals: 'Goals', noSquad: 'No squad list for this team yet.', loadingSquad: 'Loading the squad',
     alerts: 'Goal alerts', goal: 'Goal', install: 'Install as an app', offline: 'You are offline. Showing the last saved data.',
@@ -349,12 +349,13 @@ export function renderLeaders(leaders, lang) {
 }
 
 // Page-head tools: follow a team, and take the fixtures into a calendar.
-export function renderTools({ lang, calFile, subUrl, blob, team, favs, alerts }) {
+export function renderTools({ lang, calFile, subUrl, blob, team, favs, alerts, pick }) {
   const S = STR[lang], out = [];
   if (team) out.push(`<button type="button" class="btn btn-follow" data-fav="${esc(team)}" aria-pressed="${!!favs?.has(team)}">${esc(favs?.has(team) ? S.following : S.follow)}</button>`);
   if (calFile) out.push(`<a class="tool" href="${esc(calFile)}" download>${esc(S.cal)}</a>`);
   if (subUrl) out.push(`<a class="tool" href="${esc(subUrl)}">${esc(S.calSub)}</a>`);
   if (blob) out.push(`<button type="button" class="tool" data-cal>${esc(S.cal)}</button>`);
+  if (pick) out.push(`<button type="button" class="tool" data-pick-start>${esc(S.sharePick)}</button>`);
   if (alerts !== undefined) out.push(`<button type="button" class="btn btn-follow" data-alerts aria-pressed="${!!alerts}">${esc(S.alerts)}</button>`);
   return out.join('');
 }

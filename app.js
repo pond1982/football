@@ -1,12 +1,13 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js';
-import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=8cbdfea6';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=8cbdfea6';
 
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
-import { analyticsOn, track, pageView } from './analytics.js';
+import { analyticsOn, track, pageView } from './analytics.js?v=8cbdfea6';
+import { shareImages, shareText, shareTitle, toBlob, fileName } from './share.js?v=8cbdfea6';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';
@@ -30,6 +31,8 @@ const open = new Set();   // match ids whose details are open
 const sums = new Map();   // match id -> { state: 'loading' | 'done', sum }
 let shown = new Map();    // match id -> match, for what is on screen now
 let teams = [];           // search index
+let picking = false;      // share mode: a tap picks a match instead of opening it
+const picked = new Map(); // match id -> match, kept across leagues so one share can mix them
 
 function route() {
   const p = location.hash.split('/');
@@ -141,6 +144,7 @@ function render() {
     subUrl: lg && BASE.protocol === 'https:' ? `webcal://${BASE.host}${BASE.pathname}cal/${lg.id}.ics` : '',
     blob: !lg && upcoming,
     alerts: scope === 'mine' || scope === 'team' ? alertsOn : undefined,
+    pick: matches.length > 0,
   });
 
   $('matches').innerHTML = (scope === 'mine' ? renderFavChips(favs, lang) : '')
@@ -175,6 +179,7 @@ function render() {
     const li = $('matches').querySelector(`[data-id="${CSS.escape(id)}"]`);
     if (li) showDetail(li); else open.delete(id);
   }
+  syncPick();
 
   const cur = $('leagues').querySelector('[aria-current]');
   if (cur) {
@@ -182,6 +187,90 @@ function render() {
     if (a.left < b.left + 16 || a.right > b.right - 16) strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
   }
 }
+
+// Share mode: each row gets a tick, a bar at the bottom counts the picks and opens the share sheet.
+function syncPick() {
+  const S = STR[lang];
+  document.body.classList.toggle('picking', picking);
+  $('pickbar').hidden = !picking;
+  if (!picking) return;
+  for (const li of $('matches').querySelectorAll('.match-item')) {
+    const on = picked.has(li.dataset.id), m = shown.get(li.dataset.id);
+    li.classList.toggle('is-picked', on);
+    if (!li.querySelector('.m-pick')) li.querySelector('.match').insertAdjacentHTML('afterbegin', '<span class="m-pick" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+    const b = li.querySelector('.m-open');
+    b.setAttribute('aria-pressed', String(on));
+    b.removeAttribute('aria-expanded');
+    if (m) b.setAttribute('aria-label', `${S.pickOne}: ${m.home.name} v ${m.away.name}`);
+  }
+  $('pick-count').textContent = picked.size ? S.pickedN.replace('{n}', picked.size) : S.pickHint;
+  $('pick-all').textContent = S.pickAll;
+  $('pick-cancel').textContent = picked.size ? S.pickClear : S.pickCancel;
+  $('pick-done').textContent = S.pickDone;
+  $('pick-done').disabled = !picked.size;
+}
+function togglePick(id) {
+  if (picked.has(id)) picked.delete(id); else { const m = shown.get(id); if (m) picked.set(id, m); }
+  syncPick();
+}
+
+// The share sheet: phone-sized images of the picked matches, plus the same list as text.
+let sheetFiles = [], sheetText = '', sheetUrls = [];
+async function openSheet(list, url) {
+  const S = STR[lang], dlg = $('sharesheet');
+  $('share-head').textContent = S.shareHead;
+  $('ss-close').textContent = S.close;
+  $('ss-share').textContent = S.shareImg;
+  $('ss-save').textContent = S.saveImg;
+  $('ss-copy').textContent = S.copyList;
+  for (const u of sheetUrls) URL.revokeObjectURL(u);
+  sheetFiles = []; sheetUrls = [];
+  sheetText = shareText(list, { lang, tz, url });
+  $('ss-preview').innerHTML = `<p class="ss-wait">${esc(S.making)}</p>`;
+  for (const b of ['ss-share', 'ss-save']) $(b).disabled = true;
+  if (!dlg.open) dlg.showModal();
+  track('share', { content_type: list.length > 1 ? 'matches' : 'match', item_id: list.map((m) => m.id).join(',').slice(0, 100) });
+  try {
+    const canvases = await shareImages(list, { lang, tz });
+    const blobs = await Promise.all(canvases.map(toBlob));
+    sheetFiles = blobs.map((b, i) => new File([b], fileName(i, blobs.length), { type: 'image/png' }));
+    sheetUrls = blobs.map((b) => URL.createObjectURL(b));
+    $('ss-preview').innerHTML = sheetUrls.map((u, i) => `<img src="${u}" alt="${esc(shareTitle(list, lang))} ${i + 1}/${sheetUrls.length}" width="1080">`).join('');
+    const canFiles = !!navigator.canShare?.({ files: sheetFiles });
+    $('ss-share').hidden = !canFiles;
+    $('ss-save').classList.toggle('btn-primary', !canFiles);
+    for (const b of ['ss-share', 'ss-save']) $(b).disabled = false;
+  } catch {
+    $('ss-preview').innerHTML = '';
+    $('ss-share').hidden = true;
+  }
+}
+$('ss-close').addEventListener('click', () => $('sharesheet').close());
+$('sharesheet').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$('ss-share').addEventListener('click', () => {
+  navigator.share({ files: sheetFiles, text: sheetText }).catch((err) => {
+    // Some apps take files but not text with them; try the files alone.
+    if (err?.name !== 'AbortError') navigator.share({ files: sheetFiles }).catch(() => {});
+  });
+  track('share_image', { n: sheetFiles.length });
+});
+$('ss-save').addEventListener('click', () => {
+  sheetUrls.forEach((u, i) => { const a = document.createElement('a'); a.href = u; a.download = fileName(i, sheetUrls.length); document.body.append(a); a.click(); a.remove(); });
+  track('save_image', { n: sheetUrls.length });
+});
+$('ss-copy').addEventListener('click', () => copyText(sheetText).then((ok) => toast(ok ? STR[lang].listCopied : sheetText)));
+$('pick-all').addEventListener('click', () => {
+  for (const li of $('matches').querySelectorAll('.match-item')) { const m = shown.get(li.dataset.id); if (m) picked.set(m.id, m); }
+  syncPick();
+});
+$('pick-cancel').addEventListener('click', () => {
+  if (picked.size) { picked.clear(); syncPick(); return; }
+  picking = false;
+  render();
+});
+$('pick-done').addEventListener('click', () => {
+  if (picked.size) openSheet([...picked.values()], BASE.href);
+});
 
 // Copy with the clipboard API, or the older selection way where that is not allowed.
 async function copyText(text) {
@@ -431,6 +520,17 @@ document.addEventListener('click', (e) => {
     if (location.hash !== tabLink.dataset.route) location.hash = tabLink.dataset.route;
     return;
   }
+  if (e.target.closest('[data-pick-start]')) {
+    picking = true;
+    for (const id of open) { const li = $('matches').querySelector(`[data-id="${CSS.escape(id)}"]`); if (li) toggleDetail(li); }
+    syncPick();
+    $('pickbar').querySelector('#pick-all').focus();
+    return;
+  }
+  if (picking) {
+    const li = e.target.closest('#matches .match-item');
+    if (li && !e.target.closest('.m-detail')) { togglePick(li.dataset.id); return; }
+  }
   const fav = e.target.closest('[data-fav]');
   if (fav) {
     const n = fav.dataset.fav;
@@ -459,12 +559,7 @@ document.addEventListener('click', (e) => {
   if (share) {
     const m = shown.get(share.dataset.share);
     if (!m) return;
-    const url = `${BASE.href}#/m/${encodeURIComponent(m.id)}`;
-    track('share', { content_type: 'match', item_id: m.id });
-    const when = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH-u-ca-gregory' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(m.date));
-    const text = `${m.home.name} v ${m.away.name}, ${when}${m.watch && m.status !== 'ft' ? `, ${m.watch}` : ''}`;
-    if (navigator.share) navigator.share({ title: `${m.home.name} v ${m.away.name}`, text, url }).catch(() => {});
-    else copyText(`${text} ${url}`).then((ok) => toast(ok ? STR[lang].copied : url));
+    openSheet([m], `${BASE.href}#/m/${encodeURIComponent(m.id)}`);
     return;
   }
   const openBtn = e.target.closest('.m-open');

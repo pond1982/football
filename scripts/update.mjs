@@ -434,9 +434,20 @@ async function build(data) {
   const template = await readFile(INDEX_FILE, 'utf8');
   const lang = 'th', tz = 'Asia/Bangkok', now = new Date(data.updated).getTime();
   const S = STR[lang];
+  // Every stylesheet and module address carries a stamp of what it loads, so a browser never mixes a new
+  // file with an old cached one (a new stylesheet over old colour tokens, a new app.js over an old render.js).
+  // Stamps are left out of the hash, so stamping a file does not change its own version.
+  const FILES = ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js', 'analytics.js', 'share.js'];
   const ver = createHash('sha1');
-  for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js', 'analytics.js']) ver.update(await readFile(path.join(ROOT, f)));
+  for (const f of FILES) ver.update((await readFile(path.join(ROOT, f), 'utf8')).replace(/\?v=\w+/g, ''));
   const v = ver.digest('hex').slice(0, 8);
+  for (const f of FILES) {
+    const file = path.join(ROOT, f), was = await readFile(file, 'utf8');
+    const now2 = was.replace(/(@import url\("\.\/[\w-]+\.css)(\?v=\w+)?("\))/g, `$1?v=${v}$3`)
+      .replace(/(from '\.\/[\w-]+\.js)(\?v=\w+)?(')/g, `$1?v=${v}$3`)
+      .replace(/(import\('\.\/[\w-]+\.js)(\?v=\w+)?(')/g, `$1?v=${v}$3`);
+    if (now2 !== was) await writeFile(file, now2);
+  }
   const label = (id) => data.watch?.leagues?.[id]?.label;
   const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
 
@@ -457,7 +468,7 @@ async function build(data) {
       put('title', lg.th);
       put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label(lg.id) })), { lang, tz, now }));
       listed = lg.matches.map((m) => ({ ...m, league: lg.name }));
-      put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics` }));
+      put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics`, pick: lg.matches.length > 0 }));
       put('leaders', renderLeaders(lg.leaders, lang));
       put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
       put('table', lg.table.length || !lg.rounds?.length ? renderTable(lg.table, lang, { zones: lg.zones, split: lg.split }) : '');
