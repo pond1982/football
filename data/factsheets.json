@@ -18,7 +18,6 @@
     "points": 4,
     "place_means": "Eliminated"
    },
-   "form_last_five": "WLLWD",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -61,7 +60,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Zlatko Tripic",
      "matches": 5,
@@ -78,7 +77,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Zlatko Tripic",
      "matches": 5,
@@ -111,7 +110,6 @@
     "points": 3,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LLLDL",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -154,7 +152,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Gjivai Zechiël",
      "matches": 5,
@@ -171,7 +169,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Luciano Valente",
      "matches": 5,
@@ -209,7 +207,6 @@
     "points": 6,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "LWWWW",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -252,7 +249,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Santiago Mouriño",
      "matches": 5,
@@ -269,7 +266,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Ayoze Pérez",
      "matches": 4,
@@ -302,7 +299,6 @@
     "points": 3,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LWLLL",
    "last_matches": [
     {
      "date": "2026-09-10",
@@ -345,7 +341,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Joy-Lance Mickels",
      "matches": 5,
@@ -362,7 +358,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Ivan Lepinjica",
      "matches": 5,
@@ -400,7 +396,6 @@
     "points": 3,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LWWLW",
    "last_matches": [
     {
      "date": "2026-11-04",
@@ -443,7 +438,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Stavros Pilios",
      "matches": 5,
@@ -460,7 +455,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Stavros Pilios",
      "matches": 5,
@@ -493,7 +488,6 @@
     "points": 9,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "WWWDW",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -536,7 +530,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Alexey Batrakov",
      "matches": 5,
@@ -553,7 +547,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Davinson Sánchez",
      "matches": 5,
@@ -591,7 +585,6 @@
     "points": 5,
     "place_means": "Eliminated"
    },
-   "form_last_five": "WWDWL",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -634,7 +627,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Donyell Malen",
      "matches": 5,
@@ -651,7 +644,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Matìas Soulè",
      "matches": 5,
@@ -684,7 +677,6 @@
     "points": 10,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "WWDLW",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -727,7 +719,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Luis Suárez",
      "matches": 5,
@@ -744,7 +736,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Silas Andersen",
      "matches": 4,
@@ -777,7 +769,6 @@
     "points": 9,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "DLDWD",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -820,7 +811,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Nicolas Jackson",
      "matches": 5,
@@ -837,7 +828,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Pau Torres",
      "matches": 4,
@@ -870,7 +861,6 @@
     "points": 13,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "WWDWW",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -913,7 +903,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Fabián Ruiz",
      "matches": 5,
@@ -930,7 +920,7 @@
      "goals": 3
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Maghnes Akliouche",
      "matches": 5,
@@ -994,7 +984,6 @@
     "points": 12,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "WWWWW",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -1037,7 +1026,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Raphinha",
      "matches": 4,
@@ -1054,7 +1043,7 @@
      "goals": 3
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Lamine Yamal",
      "matches": 4,
@@ -1087,7 +1076,6 @@
     "points": 10,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "DDDWD",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -1130,7 +1118,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Erling Haaland",
      "matches": 4,
@@ -1147,7 +1135,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Iliman Ndiaye",
      "matches": 4,
@@ -1202,7 +1190,6 @@
     "points": 8,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "DLDWW",
    "last_matches": [
     {
      "date": "2026-11-20",
@@ -1245,7 +1232,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Harry Kane",
      "matches": 4,
@@ -1262,7 +1249,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Harry Kane",
      "matches": 4,
@@ -1295,7 +1282,6 @@
     "points": 1,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LLDLL",
    "last_matches": [
     {
      "date": "2026-09-10",
@@ -1338,7 +1324,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Danijel Sturm",
      "matches": 4,
@@ -1355,7 +1341,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Emmanuel Dennis Ayaosi",
      "matches": 5,
@@ -1410,7 +1396,6 @@
     "points": 7,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "LDLLW",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -1453,7 +1438,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Bruno Fernandes",
      "matches": 5,
@@ -1470,7 +1455,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Amad Diallo",
      "matches": 4,
@@ -1503,7 +1488,6 @@
     "points": 6,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "WWDWL",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -1546,7 +1530,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Antonio Nusa",
      "matches": 5,
@@ -1563,7 +1547,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Christopher Nkunku",
      "matches": 5,
@@ -1608,7 +1592,6 @@
     "points": 4,
     "place_means": "Eliminated"
    },
-   "form_last_five": "DWDDL",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -1651,7 +1634,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Scott McTominay",
      "matches": 4,
@@ -1668,7 +1651,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Leonardo Spinazzola",
      "matches": 3,
@@ -1701,7 +1684,6 @@
     "points": 9,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "WDWLL",
    "last_matches": [
     {
      "date": "2026-11-04",
@@ -1744,7 +1726,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Nicolo Tresoldi",
      "matches": 5,
@@ -1761,7 +1743,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Joaquin Seys",
      "matches": 5,
@@ -1806,7 +1788,6 @@
     "points": 12,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "DWLWW",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -1849,7 +1830,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Cucho Hernández",
      "matches": 2,
@@ -1866,7 +1847,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Isco",
      "matches": 5,
@@ -1899,7 +1880,6 @@
     "points": 12,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "WWWLL",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -1942,7 +1922,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Tasos Douvikas",
      "matches": 5,
@@ -1959,7 +1939,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Nico Paz",
      "matches": 5,
@@ -2009,7 +1989,6 @@
     "points": 0,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LLLLL",
    "last_matches": [
     {
      "date": "2026-09-09",
@@ -2052,14 +2031,14 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Suleiman Camara",
      "matches": 4,
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Tigran Barseghyan",
      "matches": 5,
@@ -2082,7 +2061,6 @@
     "points": 4,
     "place_means": "Eliminated"
    },
-   "form_last_five": "DWLLL",
    "last_matches": [
     {
      "date": "2026-10-02",
@@ -2125,7 +2103,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Gleiker Mendoza",
      "matches": 4,
@@ -2142,7 +2120,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Isaque",
      "matches": 5,
@@ -2182,7 +2160,6 @@
     "goals_for": 11,
     "goals_against": 9
    },
-   "form_last_five": "LLWLD",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -2226,7 +2203,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Sergio Camello",
      "matches": 14,
@@ -2243,7 +2220,7 @@
      "goals": 4
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Unai López",
      "matches": 15,
@@ -2283,7 +2260,6 @@
     "goals_for": 8,
     "goals_against": 9
    },
-   "form_last_five": "DLWWD",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -2326,7 +2302,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Álex Berenguer",
      "matches": 15,
@@ -2343,7 +2319,7 @@
      "goals": 3
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Álex Berenguer",
      "matches": 15,
@@ -2418,7 +2394,6 @@
     "points": 11,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "DDDDD",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -2461,7 +2436,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Viktor Gyökeres",
      "matches": 5,
@@ -2478,7 +2453,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Noni Madueke",
      "matches": 5,
@@ -2511,7 +2486,6 @@
     "points": 15,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "WWLWD",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -2554,7 +2528,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Kylian Mbappé",
      "matches": 5,
@@ -2571,7 +2545,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Brahim Díaz",
      "matches": 4,
@@ -2640,7 +2614,6 @@
     "points": 10,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "WDLLW",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -2683,7 +2656,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Serhou Guirassy",
      "matches": 5,
@@ -2700,7 +2673,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Fábio Silva",
      "matches": 5,
@@ -2733,7 +2706,6 @@
     "points": 9,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "DWWWD",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -2776,7 +2748,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Lautaro Martínez",
      "matches": 3,
@@ -2793,7 +2765,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Federico Dimarco",
      "matches": 4,
@@ -2846,7 +2818,6 @@
     "points": 6,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "WWLDW",
    "last_matches": [
     {
      "date": "2026-11-07",
@@ -2889,7 +2860,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Kasper Jørgensen",
      "matches": 5,
@@ -2906,7 +2877,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Yvan Dibango",
      "matches": 4,
@@ -2939,7 +2910,6 @@
     "points": 8,
     "place_means": "Knockout phase playoffs - seeded"
    },
-   "form_last_five": "WDWWD",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -2982,7 +2952,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Archie Brown",
      "matches": 5,
@@ -2999,7 +2969,7 @@
      "goals": 2
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Archie Brown",
      "matches": 5,
@@ -3037,7 +3007,6 @@
     "points": 3,
     "place_means": "Eliminated"
    },
-   "form_last_five": "LDLWL",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -3080,7 +3049,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Ruben Aguilar",
      "matches": 4,
@@ -3097,7 +3066,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Florian Thauvin",
      "matches": 5,
@@ -3125,7 +3094,6 @@
     "points": 7,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "WWWWW",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -3168,7 +3136,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Fredrik Sjøvold",
      "matches": 5,
@@ -3185,7 +3153,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Sondre Brunstad Fet",
      "matches": 5,
@@ -3218,7 +3186,6 @@
     "points": 12,
     "place_means": "Qualifies for round of 16"
    },
-   "form_last_five": "WWDWL",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -3261,7 +3228,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Bradley Barcola",
      "matches": 5,
@@ -3278,7 +3245,7 @@
      "goals": 3
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Rio Ngumoha",
      "matches": 5,
@@ -3311,7 +3278,6 @@
     "points": 6,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "WWWWD",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -3355,7 +3321,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Gabri Veiga",
      "matches": 5,
@@ -3372,7 +3338,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Pepê",
      "matches": 5,
@@ -3427,7 +3393,6 @@
     "points": 4,
     "place_means": "Eliminated"
    },
-   "form_last_five": "WWLWW",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -3470,7 +3435,7 @@
      "result": "won"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Sergiño Dest",
      "matches": 5,
@@ -3487,7 +3452,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Armando Obispo",
      "matches": 5,
@@ -3515,7 +3480,6 @@
     "points": 7,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "WWWLL",
    "last_matches": [
     {
      "date": "2026-11-22",
@@ -3558,7 +3522,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Julián Álvarez",
      "matches": 5,
@@ -3575,7 +3539,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Alejandro Grimaldo",
      "matches": 5,
@@ -3633,7 +3597,6 @@
     "points": 7,
     "place_means": "Knockout phase playoffs - unseeded"
    },
-   "form_last_five": "DLDWL",
    "last_matches": [
     {
      "date": "2026-11-21",
@@ -3676,7 +3639,7 @@
      "result": "lost"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Ermedin Demirovic",
      "matches": 5,
@@ -3693,7 +3656,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Deniz Undav",
      "matches": 5,
@@ -3726,7 +3689,6 @@
     "points": 4,
     "place_means": "Eliminated"
    },
-   "form_last_five": "WLWLD",
    "last_matches": [
     {
      "date": "2026-11-08",
@@ -3769,7 +3731,7 @@
      "result": "drew"
     }
    ],
-   "top_scorers_this_season": [
+   "top_scorers_in_this_competition": [
     {
      "name": "Soriba Diaoune",
      "matches": 4,
@@ -3786,7 +3748,7 @@
      "goals": 1
     }
    ],
-   "most_assists_this_season": [
+   "most_assists_in_this_competition": [
     {
      "name": "Nathan Ngoy",
      "matches": 5,
