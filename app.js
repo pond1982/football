@@ -7,8 +7,8 @@ const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
 const BASE = new URL('.', import.meta.url);
-// A league page (or the today page) names its own scope; the home page opens on the first league.
-const DEFAULT = document.documentElement.dataset.scope || 'eng.1';
+// A league page names its own scope; the home page opens on today's matches.
+const DEFAULT = document.documentElement.dataset.scope || 'today';
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;

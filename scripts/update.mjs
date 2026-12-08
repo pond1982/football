@@ -476,9 +476,10 @@ async function build(data) {
       put('news', renderNews(newsFor(data.news, 'all', lang), { lang, now }));
       title = 'โปรแกรมบอลวันนี้ เวลาไทย ทุกลีก พร้อมช่องถ่ายทอดสด | เปิดบอล';
       desc = 'โปรแกรมบอลวันนี้ถึงเช้าพรุ่งนี้ เวลาไทย รวมทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมช่องถ่ายทอดสด';
-      url = `${SITE}today/`;
+      url = SITE; // the home page shows the same thing, so it is the canonical address
     }
     html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
+    html = html.replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replace(/#\/[^/"]+\//g, `#/${scope}/`));
     if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
     // A page one folder down: its own title and address, and every relative link stepped up a level.
     html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}">`)
@@ -487,13 +488,11 @@ async function build(data) {
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
-      .replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replaceAll('#/eng.1/', `#/${scope}/`))
       .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, '$1="../$2"');
     return html;
   };
 
-  const first = data.leagues[0];
-  await writeFile(INDEX_FILE, page(first.id, false));
+  await writeFile(INDEX_FILE, page('today', false));
   const dirs = [];
   for (const scope of ['today', ...data.leagues.map((l) => l.id)]) {
     const dir = scope === 'today' ? 'today' : data.leagues.find((l) => l.id === scope).slug;
@@ -504,7 +503,7 @@ async function build(data) {
   // The list of page folders (the deploy step copies them) and a sitemap for search engines.
   await writeFile(path.join(ROOT, 'pages.txt'), dirs.join('\n') + '\n');
   const day = data.updated.slice(0, 10);
-  const urls = [SITE, ...dirs.map((d) => `${SITE}${d}/`)];
+  const urls = [SITE, ...dirs.filter((d) => d !== 'today').map((d) => `${SITE}${d}/`)];
   await writeFile(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 }
