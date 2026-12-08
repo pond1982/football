@@ -34,6 +34,15 @@ h1:lang(th), h2:lang(th), h3:lang(th) { line-height: 1.3; }
 .mine-link:hover { background: var(--color-ink-2); }
 .mine-link[aria-current="page"] { background: var(--color-accent); color: var(--color-accent-ink); }
 .mine-link svg, .star svg, .fav-mark svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linejoin: round; }
+.theme { flex: none; display: inline-grid; place-items: center; width: 2.25rem; height: 2rem; padding: 0; border: 0; border-radius: var(--radius-card); background: none; color: inherit; cursor: pointer; transition: background-color var(--m-out) var(--ease), transform var(--m-press) var(--ease); }
+.theme:hover { background: var(--color-ink-2); }
+.theme:active { transform: scale(0.92); }
+.theme svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.theme .i-sun, [data-theme="dark"] .theme .i-moon { display: none; }
+[data-theme="dark"] .theme .i-sun { display: block; }
+/* Dark crests and logos get a faint light edge so they stay readable on the slate ground. */
+[data-theme="dark"] :is(.crest, .league-logo) { filter: drop-shadow(0 0 1px var(--color-ink)) drop-shadow(0 0 1px var(--color-ink)); }
+[data-theme="dark"] .crest-none { filter: none; }
 .lang { display: flex; border: var(--rule-hair) solid var(--color-on-ink-muted); border-radius: var(--radius-card); flex: none; }
 .lang button { min-width: 2.75rem; height: 2rem; padding: 0 var(--space-xs); border: 0; background: none; color: inherit; font-size: var(--text-sm); font-weight: 500; cursor: pointer; border-radius: calc(var(--radius-card) - 1px); }
 .lang button:hover { background: var(--color-ink-2); }
@@ -216,6 +225,8 @@ a.watch-name:hover { text-decoration-color: var(--color-accent-deep); }
   .q-list { left: var(--gutter); right: var(--gutter); width: auto; top: 100%; }
   .mine-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .mine-link { width: 2.25rem; justify-content: center; padding: 0; }
+  .lang button { min-width: 2.25rem; }
+  .theme { width: 2rem; }
   .page-head h1 { font-size: var(--text-2xl); }
   .league-tab { height: 2.75rem; }
 }

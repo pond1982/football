@@ -50,6 +50,8 @@ function render() {
   $('q').placeholder = S.search;
   $('q').setAttribute('aria-label', S.search);
   $('mine').setAttribute('aria-label', S.mine);
+  $('theme').setAttribute('aria-label', S.dark);
+  syncTheme();
   if (scope === 'mine') $('mine').setAttribute('aria-current', 'page'); else $('mine').removeAttribute('aria-current');
   document.querySelector('.skip').textContent = lang === 'th' ? 'ข้ามไปที่โปรแกรม' : 'Skip to matches';
 
@@ -259,6 +261,18 @@ async function load() {
   liveTick();
 }
 
+// Light or dark: the head script picks the saved choice (else the device's setting) before first paint.
+function syncTheme() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('theme').setAttribute('aria-pressed', String(dark));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#15232a' : '#1f3038');
+}
+$('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('theme', next); } catch { /* storage blocked */ }
+  syncTheme();
+});
 $('retry').addEventListener('click', load);
 document.querySelector('.lang').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-lang]');

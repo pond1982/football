@@ -24,3 +24,16 @@
   --m-in: 150ms; --m-out: 120ms; --m-press: 90ms; --m-panel: 200ms; --m-roll: 700ms; --m-enter: 700ms;
   --ease: cubic-bezier(.2, .8, .2, 1); --m-ease-enter: cubic-bezier(.22, 1, .36, 1); --side-col: 27rem; --row-h: 3rem;
 }
+
+/* Dark theme: the palette's inverse ground (slate), with a light teal accent so fills still read. */
+:root[data-theme="dark"], [data-theme="dark"] .q-list {
+  color-scheme: dark;
+  --color-paper: #1f3038; --color-paper-2: #283a43; --color-paper-3: #354852;
+  --color-ink: #eef2f4; --color-ink-2: #d3dadd; --color-muted: #9ea7ab;
+  --color-rule: #3d4f58; --color-rule-2: #9ea7ab;
+  --color-accent: #5cc4ce; --color-accent-ink: #10222a; --color-accent-deep: #5cc4ce;
+  --color-focus: #5cc4ce; --color-slot: #5d6b72;
+  --color-error: #f08a7b; --color-success: #7fd1a0;
+}
+/* The top band stays the darkest surface in both themes. */
+[data-theme="dark"] .top { --color-ink: #15232a; --color-ink-2: #283a43; --color-paper: #eef2f4; }

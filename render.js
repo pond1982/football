@@ -3,7 +3,7 @@
 
 export const STR = {
   th: {
-    all: 'ทุกลีก', mine: 'ทีมของฉัน', search: 'ค้นหาทีม', noResults: 'ไม่พบทีมนี้', follow: 'ติดตาม', following: 'ติดตามแล้ว',
+    all: 'ทุกลีก', mine: 'ทีมของฉัน', dark: 'โหมดมืด', search: 'ค้นหาทีม', noResults: 'ไม่พบทีมนี้', follow: 'ติดตาม', following: 'ติดตามแล้ว',
     noFavs: 'ยังไม่ได้ติดตามทีมใด กดรูปดาวข้างชื่อทีมในตารางคะแนน หรือค้นหาทีมด้านบน แล้วโปรแกรมของทีมนั้นจะมารวมอยู่ที่นี่',
     form: 'ฟอร์ม', fW: 'ช', fD: 'ส', fL: 'พ', scorers: 'ดาวซัลโว', assists: 'แอสซิสต์',
     cal: 'เพิ่มลงปฏิทิน', calSub: 'ติดตามปฏิทินอัตโนมัติ', details: 'รายละเอียด', lineups: 'ผู้เล่นตัวจริง', venue: 'สนาม',
@@ -21,7 +21,7 @@ export const STR = {
     sources: 'ข้อมูลโปรแกรมจาก ESPN และ TheSportsDB หัวข้อข่าวลิงก์ไปยังต้นทาง',
   },
   en: {
-    all: 'All leagues', mine: 'My teams', search: 'Find a team', noResults: 'No team found', follow: 'Follow', following: 'Following',
+    all: 'All leagues', mine: 'My teams', dark: 'Dark mode', search: 'Find a team', noResults: 'No team found', follow: 'Follow', following: 'Following',
     noFavs: 'You are not following a team yet. Tap the star beside a team in a table, or find a team above, and its matches will gather here.',
     form: 'Form', fW: 'W', fD: 'D', fL: 'L', scorers: 'Top scorers', assists: 'Assists',
     cal: 'Add to calendar', calSub: 'Subscribe to calendar', details: 'Details', lineups: 'Starting line-ups', venue: 'Venue',
