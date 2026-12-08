@@ -1,6 +1,6 @@
 // Share picked matches as phone-sized images (for LINE, Facebook, stories) and as plain text.
 // Images are drawn on a canvas, 1080 px wide, at most PER matches each, in the site's own colours.
-import { STR, teamKey } from './render.js?v=8bf6e7ff';
+import { STR, teamKey, roundName } from './render.js?v=e02bc311';
 
 const W = 1080, PAD = 56, PER = 8;
 const SITE = 'pond1982.github.io/football';
@@ -140,6 +140,11 @@ async function drawPage(groups, { lang, tz, title, page, pages }) {
       y += ROW + GAP;
     }
   }
+  await drawFoot(ctx, H, c, display, S);
+  return cv;
+}
+
+async function drawFoot(ctx, H, c, display, S) {
   const qr = await qrImg(), qx = W - PAD - QR, qy = H - PAD - QR + 16;
   if (qr) {
     ctx.fillStyle = '#ffffff'; roundRect(ctx, qx - 8, qy - 8, QR + 16, QR + 16, 12); ctx.fill(); // a QR needs a light quiet zone in both themes
@@ -151,7 +156,6 @@ async function drawPage(groups, { lang, tz, title, page, pages }) {
   ctx.fillStyle = c.ink; ctx.font = `600 40px ${display}`;
   ctx.fillText(fit(ctx, SITE, tw), PAD, H - 68);
   if (qr) { ctx.fillStyle = c.muted; ctx.font = `400 26px ${display}`; ctx.fillText(S.scanQr, PAD, H - 28); }
-  return cv;
 }
 
 // One image per PER matches; days carry over between images.
@@ -174,6 +178,146 @@ export async function shareImages(matches, { lang, tz }) {
   const out = [];
   for (const [i, p] of pagesOf.entries()) out.push(await drawPage(p, { lang, tz, title, page: i + 1, pages: pagesOf.length }));
   return out;
+}
+
+// One match in full, as on its open row: the score, who scored, the statistics and the line-ups,
+// or for a match still to come, the kick-off, where to watch, form and previous meetings.
+const big = (src) => (src ? src.replace(/([?&])h=\d+&w=\d+/, '$1h=200&w=200') : src);
+export async function matchImage(m, sum, { lang, tz }) {
+  await Promise.all([`600 40px ${fontStack('--font-display')}`, `500 40px ${fontStack('--font-outlier')}`].map((f) => document.fonts.load(f, 'กขabc').catch(() => {})));
+  const S = STR[lang];
+  const c = {
+    canvas: token('--color-canvas'), paper: token('--color-paper'), ink: token('--color-ink'), muted: token('--color-muted'),
+    rule: token('--color-rule'), accent: token('--color-accent'), band: token('--color-band'), band2: token('--color-band-2'), line: token('--color-pitch-line'),
+  };
+  const display = fontStack('--font-display'), mono = fontStack('--font-outlier');
+  const done = played(m), mid = W / 2, colW = (W - PAD * 2 - 48) / 2;
+  const [hc, ac] = await Promise.all([loadCrest(big(m.home.logo)), loadCrest(big(m.away.logo))]);
+  const blocks = [];
+  const card = (h, draw) => blocks.push({ h, draw });
+  const head = (ctx, y, text) => { ctx.fillStyle = c.ink; ctx.font = `600 36px ${display}`; ctx.fillText(text, PAD + 36, y + 58); ctx.fillStyle = c.ink; ctx.fillRect(PAD + 36, y + 84, W - PAD * 2 - 72, 3); };
+
+  // Goals and red cards, home on the left and away on the right.
+  const ev = done ? (m.ev || []) : [];
+  if (ev.length) {
+    const hs = ev.filter((e) => e.s === 'h'), as = ev.filter((e) => e.s !== 'h');
+    const n = Math.max(hs.length, as.length);
+    card(176 + (n - 1) * 54, (ctx, y) => {
+      head(ctx, y, lang === 'th' ? 'ประตูและใบแดง' : 'Goals and red cards');
+      const note = { pen: S.pen, og: S.og, rc: S.rc };
+      for (const [list, x] of [[hs, PAD + 36], [as, mid + 24]]) list.forEach((e, i) => {
+        const yy = y + 150 + i * 54;
+        ctx.fillStyle = c.muted; ctx.font = `500 32px ${mono}`; ctx.fillText(e.t, x, yy);
+        ctx.fillStyle = e.k === 'rc' ? token('--color-error') || c.ink : c.ink; ctx.font = `500 32px ${display}`;
+        ctx.fillText(fit(ctx, `${e.who}${note[e.k] ? ` (${note[e.k]})` : ''}`, colW - 130), x + 100, yy);
+      });
+    });
+  }
+  // Statistics as paired bars.
+  if (done && sum?.stats?.length) {
+    card(120 + sum.stats.length * 92, (ctx, y) => {
+      head(ctx, y, lang === 'th' ? 'สถิติ' : 'Statistics');
+      sum.stats.forEach((r, i) => {
+        const yy = y + 140 + i * 92, hv = parseFloat(r.h) || 0, av = parseFloat(r.a) || 0, tot = hv + av || 1;
+        ctx.font = `600 34px ${mono}`; ctx.fillStyle = c.ink;
+        ctx.fillText(r.h, PAD + 36, yy); ctx.textAlign = 'right'; ctx.fillText(r.a, W - PAD - 36, yy);
+        ctx.textAlign = 'center'; ctx.fillStyle = c.muted; ctx.font = `400 30px ${display}`; ctx.fillText(S[r.k] || r.k, mid, yy); ctx.textAlign = 'left';
+        const bw = W - PAD * 2 - 72, bx = PAD + 36, split = bw * (hv / tot);
+        ctx.fillStyle = c.accent; roundRect(ctx, bx, yy + 18, Math.max(split - 3, 0), 12, 6); ctx.fill();
+        ctx.fillStyle = c.rule; roundRect(ctx, bx + split + 3, yy + 18, Math.max(bw - split - 3, 0), 12, 6); ctx.fill();
+      });
+    });
+  }
+  // Starting line-ups.
+  if (sum?.h || sum?.a) {
+    const n = Math.max(sum.h?.players.length || 0, sum.a?.players.length || 0);
+    card(170 + n * 48, (ctx, y) => {
+      head(ctx, y, S.lineups);
+      for (const [x, xi] of [[PAD + 36, sum.h], [mid + 24, sum.a]]) {
+        if (!xi) continue;
+        ctx.fillStyle = c.muted; ctx.font = `600 30px ${mono}`; ctx.fillText(xi.formation, x, y + 140);
+        xi.players.forEach((p, i) => {
+          const yy = y + 196 + i * 48;
+          ctx.fillStyle = c.muted; ctx.font = `400 28px ${mono}`; ctx.fillText(p.j, x, yy);
+          ctx.fillStyle = c.ink; ctx.font = `400 30px ${display}`; ctx.fillText(fit(ctx, p.n, colW - 70), x + 64, yy);
+        });
+      }
+    });
+  }
+  // Before the match: where to watch, form and the last meetings.
+  if (!done) {
+    const lines = [];
+    if (m.watch) lines.push([S.watch, m.watch]);
+    if (m.venue) lines.push([S.venue, m.venue]);
+    const form = (f) => [...String(f || '').toUpperCase().replace(/[^WDL]/g, '').slice(-5)];
+    const hf = form(m.home.form), af = form(m.away.form);
+    const h2h = (m.h2h || []).slice(0, 5);
+    card(60 + lines.length * 64 + (hf.length || af.length ? 190 : 0) + (h2h.length ? 110 + h2h.length * 52 : 0), (ctx, y) => {
+      let yy = y + 30;
+      for (const [k, v] of lines) { yy += 64; ctx.fillStyle = c.muted; ctx.font = `400 30px ${display}`; ctx.fillText(k, PAD + 36, yy); ctx.fillStyle = k === S.watch ? c.accent : c.ink; ctx.font = `600 34px ${display}`; ctx.fillText(fit(ctx, v, W - PAD * 2 - 300), PAD + 260, yy); }
+      if (hf.length || af.length) {
+        yy += 70; ctx.fillStyle = c.muted; ctx.font = `400 30px ${display}`; ctx.fillText(`${S.form} (${S.last5})`, PAD + 36, yy);
+        for (const [f, x] of [[hf, PAD + 36], [af, mid + 24]]) f.forEach((r, i) => {
+          const bx = x + i * 66, by = yy + 26;
+          ctx.fillStyle = r === 'W' ? c.accent : r === 'L' ? c.ink : c.rule; roundRect(ctx, bx, by, 54, 54, 8); ctx.fill();
+          ctx.fillStyle = r === 'D' ? c.ink : c.paper; ctx.font = `600 30px ${display}`; ctx.textAlign = 'center'; ctx.fillText(S['f' + r], bx + 27, by + 38); ctx.textAlign = 'left';
+        });
+        yy += 120;
+      }
+      if (h2h.length) {
+        head(ctx, yy - 10, S.h2h); yy += 110;
+        for (const [d, hs, as, flip] of h2h) {
+          const a = flip ? m.away : m.home, b = flip ? m.home : m.away;
+          ctx.fillStyle = c.muted; ctx.font = `400 28px ${mono}`; ctx.fillText(d.slice(0, 4), PAD + 36, yy);
+          ctx.fillStyle = c.ink; ctx.font = `400 30px ${display}`; ctx.textAlign = 'right'; ctx.fillText(fit(ctx, a.name, 300), mid - 70, yy);
+          ctx.textAlign = 'center'; ctx.font = `600 32px ${mono}`; ctx.fillText(`${hs}-${as}`, mid, yy);
+          ctx.textAlign = 'left'; ctx.font = `400 30px ${display}`; ctx.fillText(fit(ctx, b.name, 300), mid + 70, yy);
+          yy += 52;
+        }
+      }
+    });
+  }
+
+  const TOP = 560, GAPB = 24;
+  const H = TOP + blocks.reduce((n, b) => n + b.h + GAPB, 0) + FOOT + 20;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  ctx.fillStyle = c.canvas; ctx.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 192) { ctx.fillStyle = c.band; ctx.fillRect(x, 0, 96, TOP - 40); ctx.fillStyle = c.band2; ctx.fillRect(x + 96, 0, 96, TOP - 40); }
+  ctx.strokeStyle = c.line; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(mid, 0); ctx.lineTo(mid, TOP - 40); ctx.stroke();
+  ctx.beginPath(); ctx.arc(mid, (TOP - 40) / 2 + 20, 150, 0, Math.PI * 2); ctx.stroke();
+  const onBand = '#f7f9fa', onBandMuted = '#bcd5d9';
+  ctx.fillStyle = onBandMuted; ctx.font = `500 32px ${display}`;
+  ctx.fillText('เปิดบอล', PAD, 80);
+  ctx.textAlign = 'right';
+  ctx.fillText(fit(ctx, [m.league, m.rd ? roundName(m.rd, lang) : ''].filter(Boolean).join(', '), W - PAD * 2 - 200), W - PAD, 80);
+  ctx.textAlign = 'center';
+  // Crests and names either side, the score (or kick-off time) in the middle.
+  for (const [side, img, x] of [[m.home, hc, 230], [m.away, ac, W - 230]]) {
+    if (img) ctx.drawImage(img, x - 80, 140, 160, 160);
+    else { ctx.fillStyle = c.line; ctx.beginPath(); ctx.arc(x, 220, 70, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = onBand; ctx.font = `600 42px ${display}`;
+    ctx.fillText(fit(ctx, side.name, 380), x, 370);
+  }
+  ctx.fillStyle = onBand;
+  if (done) { ctx.font = `600 120px ${mono}`; ctx.fillText(`${m.home.score}-${m.away.score}`, mid, 265); }
+  else { ctx.font = `500 88px ${mono}`; ctx.fillText(timeLabel(m.date, tz), mid, 255); }
+  ctx.fillStyle = onBandMuted; ctx.font = `400 32px ${display}`;
+  const status = m.status === 'live' ? (m.clock || S.live) : done ? (m.detail ? S[m.detail] : S.ft) : '';
+  ctx.fillText([status, dayLabel(m.date, lang, tz)].filter(Boolean).join(', '), mid, 440);
+  ctx.textAlign = 'left';
+
+  let y = TOP;
+  for (const b of blocks) {
+    ctx.fillStyle = c.paper; roundRect(ctx, PAD, y, W - PAD * 2, b.h, 16); ctx.fill();
+    ctx.strokeStyle = c.rule; ctx.lineWidth = 2; ctx.stroke();
+    b.draw(ctx, y);
+    y += b.h + GAPB;
+  }
+  await drawFoot(ctx, H, c, display, S);
+  return cv;
 }
 
 export const toBlob = (cv) => new Promise((res) => cv.toBlob(res, 'image/png'));

@@ -1,13 +1,13 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=8bf6e7ff';
-import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=8bf6e7ff';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js?v=e02bc311';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js?v=e02bc311';
 
 const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
 // The site's own folder, so the same script works from the home page and from a league page one level down.
-import { analyticsOn, track, pageView } from './analytics.js?v=8bf6e7ff';
-import { shareImages, shareText, shareTitle, toBlob, fileName } from './share.js?v=8bf6e7ff';
+import { analyticsOn, track, pageView } from './analytics.js?v=e02bc311';
+import { shareImages, matchImage, shareText, shareTitle, toBlob, fileName } from './share.js?v=e02bc311';
 const BASE = new URL('.', import.meta.url);
 // A league page names its own scope; the home page opens on today's matches.
 const DEFAULT = document.documentElement.dataset.scope || 'today';
@@ -216,7 +216,7 @@ function togglePick(id) {
 
 // The share sheet: phone-sized images of the picked matches, plus the same list as text.
 let sheetFiles = [], sheetText = '', sheetUrls = [];
-async function openSheet(list, url) {
+async function openSheet(list, url, detail) {
   const S = STR[lang], dlg = $('sharesheet');
   $('share-head').textContent = S.shareHead;
   $('ss-close').textContent = S.close;
@@ -231,7 +231,8 @@ async function openSheet(list, url) {
   if (!dlg.open) dlg.showModal();
   track('share', { content_type: list.length > 1 ? 'matches' : 'match', item_id: list.map((m) => m.id).join(',').slice(0, 100) });
   try {
-    const canvases = await shareImages(list, { lang, tz });
+    // One match shared from its open row goes out in full; a list goes out as rows.
+    const canvases = detail ? [await matchImage(list[0], detail.sum, { lang, tz })] : await shareImages(list, { lang, tz });
     const blobs = await Promise.all(canvases.map(toBlob));
     sheetFiles = blobs.map((b, i) => new File([b], fileName(i, blobs.length), { type: 'image/png' }));
     sheetUrls = blobs.map((b) => URL.createObjectURL(b));
@@ -559,7 +560,7 @@ document.addEventListener('click', (e) => {
   if (share) {
     const m = shown.get(share.dataset.share);
     if (!m) return;
-    openSheet([m], `${BASE.href}#/m/${encodeURIComponent(m.id)}`);
+    openSheet([m], `${BASE.href}#/m/${encodeURIComponent(m.id)}`, { sum: sums.get(m.id)?.sum });
     return;
   }
   const openBtn = e.target.closest('.m-open');
