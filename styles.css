@@ -203,6 +203,10 @@ h1:lang(th), h2:lang(th), h3:lang(th) { line-height: 1.3; }
 #rounds:empty, #table:empty, #squad:empty { display: none; }
 
 /* Match details: previous meetings and the share row */
+.d-preview p { max-width: 62ch; }
+.d-preview p + p { margin-top: var(--space-xs); }
+.d-note { font-size: var(--text-xs); color: var(--color-muted); }
+.m-pv { color: var(--color-ink-2); }
 .d-h2h { list-style: none; margin: 0; padding: 0; }
 .d-h2h li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: var(--space-sm); padding-block: var(--space-3xs); border-top: var(--rule-hair) solid var(--color-rule); }
 .d-h2h time { color: var(--color-muted); }

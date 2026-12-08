@@ -2,12 +2,14 @@
 // then pre-renders the default league into index.html so the page reads without scripts.
 // Run: node scripts/update.mjs            (fetch + build)
 //      node scripts/update.mjs --build    (build only, from the existing data file)
+//      node scripts/update.mjs --previews (build, plus the pre-match previews for the existing data)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, teamKey, toICS, newsFor, esc, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
+import { addPreviews } from './preview.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'data.json');
@@ -508,7 +510,7 @@ async function build(data) {
   await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 }
 
-const buildOnly = process.argv.includes('--build');
+const buildOnly = process.argv.includes('--build') || process.argv.includes('--previews');
 let prev = null;
 try { prev = JSON.parse(await readFile(DATA_FILE, 'utf8')); } catch { /* first run */ }
 let data = prev;
@@ -521,6 +523,9 @@ if (!data) throw new Error('no data to build from');
 // watch.json is edited by hand; fold it into the data file on every run so the page gets it.
 try { const w = JSON.parse(await readFile(path.join(ROOT, 'watch.json'), 'utf8')); data.watch = { checked: w.checked, leagues: w.leagues }; }
 catch (e) { log(`  watch.json: ${e.message}`); }
+// Pre-match previews: new ones are written on a full run, saved ones are attached on every run.
+try { const n = await addPreviews(data, { root: ROOT, get, log, fetchNew: !process.argv.includes('--build') }); log(`previews: ${n} attached`); }
+catch (e) { log(`previews skipped: ${e.message}`); }
 await writeFile(DATA_FILE, JSON.stringify(data));
 // One calendar file per league, so a phone calendar can subscribe to it.
 await mkdir(path.join(ROOT, 'cal'), { recursive: true });

@@ -17,7 +17,7 @@ export const STR = {
     noTable: 'เลือกลีกด้านบนเพื่อดูตารางคะแนน', noNews: 'ยังไม่มีข่าวใหม่ของลีกนี้',
     updated: 'อัปเดตล่าสุด', thaiTime: 'เวลาไทย', localTime: 'เวลาตามเครื่องของคุณ',
     loadError: 'โหลดข้อมูลล่าสุดไม่ได้', retry: 'ลองใหม่', leagues: 'เลือกลีก', views: 'มุมมอง',
-    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', h2h: 'พบกันล่าสุด', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
+    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', h2h: 'พบกันล่าสุด', preview: 'วิเคราะห์ก่อนเกม', previewNote: 'เขียนโดย AI จากตารางคะแนนและผลการแข่งขันล่าสุด ไม่ใช่การทำนายผล', hasPreview: 'มีบทวิเคราะห์', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
     tAll: 'รวม', tHome: 'เหย้า', tAway: 'เยือน', agg: 'รวม', squad: 'ผู้เล่น', teamScorers: 'ดาวซัลโวของทีม', posG: 'ผู้รักษาประตู', posD: 'กองหลัง', posM: 'กองกลาง', posF: 'กองหน้า', posX: 'อื่น ๆ',
     player: 'ผู้เล่น', age: 'อายุ', apps: 'ลงเล่น', goals: 'ประตู', noSquad: 'ยังไม่มีรายชื่อผู้เล่นของทีมนี้', loadingSquad: 'กำลังโหลดรายชื่อผู้เล่น',
     alerts: 'แจ้งเตือนประตู', goal: 'ประตู', install: 'ติดตั้งเป็นแอป', offline: 'ออฟไลน์อยู่ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด',
@@ -39,7 +39,7 @@ export const STR = {
     noTable: 'Pick a league above to see its table.', noNews: 'No recent news for this league.',
     updated: 'Last updated', thaiTime: 'Thai time', localTime: 'your local time',
     loadError: 'Could not load the latest data', retry: 'Try again', leagues: 'Leagues', views: 'Views',
-    todayTitle: "Today's matches", noToday: 'No matches today.', h2h: 'Previous meetings', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
+    todayTitle: "Today's matches", noToday: 'No matches today.', h2h: 'Previous meetings', preview: 'Pre-match preview', previewNote: 'Written by AI from the table and recent results. Not a prediction.', hasPreview: 'Preview', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
     tAll: 'All', tHome: 'Home', tAway: 'Away', agg: 'agg', squad: 'Squad', teamScorers: 'Team top scorers', posG: 'Goalkeepers', posD: 'Defenders', posM: 'Midfielders', posF: 'Forwards', posX: 'Others',
     player: 'Player', age: 'Age', apps: 'Apps', goals: 'Goals', noSquad: 'No squad list for this team yet.', loadingSquad: 'Loading the squad',
     alerts: 'Goal alerts', goal: 'Goal', install: 'Install as an app', offline: 'You are offline. Showing the last saved data.',
@@ -135,7 +135,7 @@ function matchRow(m, { lang, tz, now, showLeague, favs }) {
     ? `<div class="m-score"><span class="num">${esc(hs)}</span><span class="m-sep">-</span><span class="num">${esc(as)}</span></div>`
     : '<div class="m-score m-score-none"><span class="m-sep">v</span></div>';
   const where = [showLeague && m.league ? m.league : '', m.rd ? roundName(m.rd, lang) : ''].filter(Boolean).join(', ');
-  const bits = [where ? `<span class="m-league">${esc(where)}</span>` : '', !done && status !== 'canceled' && m.watch ? `<span class="m-watch">${esc(m.watch)}</span>` : ''].join('');
+  const bits = [where ? `<span class="m-league">${esc(where)}</span>` : '', !done && status !== 'canceled' && m.watch ? `<span class="m-watch">${esc(m.watch)}</span>` : '', !scored && m.pv ? `<span class="m-pv">${esc(S.hasPreview)}</span>` : ''].join('');
   const meta = bits ? `<span class="m-meta">${bits}</span>` : '';
   return `<li class="match-item" data-id="${esc(m.id)}"><div class="match is-${status}">
 <div class="m-when"><time datetime="${esc(m.date)}">${timeOf(m.date, tz)}</time>${label ? `<span class="m-status">${esc(label)}</span>` : ''}</div>
@@ -165,7 +165,9 @@ export function renderDetail(m, { lang, favs, sum, state }) {
   const h2h = m.h2h?.length ? `<p class="d-sub">${esc(S.h2h)}</p><ol class="d-h2h">${m.h2h.map(([d, hs, as, flip]) => `<li><time datetime="${esc(d)}">${esc(day(d))}</time><span>${esc((flip ? m.away : m.home).name)} <span class="num">${esc(hs)}-${esc(as)}</span> ${esc((flip ? m.home : m.away).name)}</span></li>`).join('')}</ol>` : '';
   const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${teamKey(m.home)} ${teamKey(m.away)} highlights`)}`;
   const actions = `<div class="d-actions"><button type="button" class="tool" data-share="${esc(m.id)}">${esc(S.share)}</button>${m.status === 'ft' ? `<a class="tool" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${esc(S.highlights)}</a>` : ''}</div>`;
-  const body = evs + lines + extra + h2h;
+  // The preview is written ahead of the match from the daily data; once the match starts it gives way to the score.
+  const pv = !done && m.pv?.[lang] ? `<div class="d-preview"><p class="d-sub">${esc(S.preview)}</p>${m.pv[lang].split(/\n\s*\n/).map((t) => `<p>${esc(t.trim())}</p>`).join('')}<p class="d-note">${esc(S.previewNote)}</p></div>` : '';
+  const body = evs + lines + pv + extra + h2h;
   return `<div class="m-detail"><div class="d-teams">${teamCell(m.home)}${teamCell(m.away)}</div>${body || `<p class="d-line d-muted">${esc(S.noDetail)}</p>`}${actions}</div>`;
 }
 

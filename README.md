@@ -61,3 +61,13 @@ Club crests are loaded from the data providers' servers, not stored in this repo
 - **In the browser:** squads and team scorers come straight from ESPN when a team page opens. Goal alerts (sound, a message, and a notification when the tab is in the background) work only while the site is open; there is no server to push them.
 - **Offline:** `sw.js` keeps the last-loaded pages and data. Online visits always fetch fresh files first.
 - **Watch guide:** new competitions need an entry in `watch.json` before a channel shows for them.
+
+## Pre-match previews
+
+For matches kicking off in the next 48 hours (top five leagues, Champions League, Thai League and the Thai national team), the daily run builds a fact sheet per match and asks Claude to write a short preview in Thai and English from that sheet only. The preview appears in the match details until kick-off.
+
+- **Switching it on:** create an API key at https://platform.claude.com/ and add it to the repository as an Actions secret named `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). Without the secret the site works as before and no previews are written.
+- **What the writer is given:** `data/factsheets.json` holds the latest fact sheets: table position, home and away record, each side's last five matches, top scorers, previous meetings and recent headlines naming either team. Thai League sheets have the table, form and previous meetings only.
+- **Guardrails:** the instructions forbid anything not in the sheet (injuries, line-ups, tactics), score predictions and betting language. After writing, every score and every number above ten in the text is checked against the sheet, and a preview that fails is dropped. Each preview is labelled as written by AI.
+- **Cost:** each preview is written once and saved in `data/previews.json`. `PREVIEW_MAX` (default 40) caps how many are written per run. The model is set by `MODEL` in `scripts/preview.mjs` (or a `PREVIEW_MODEL` variable in the workflow).
+- **Trying it locally:** `npm install`, then `ANTHROPIC_API_KEY=... node scripts/update.mjs --previews`.

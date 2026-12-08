@@ -32,8 +32,15 @@ jobs:
         with:
           node-version: 22
 
+      - name: Install the library that writes the previews
+        if: github.event_name != 'push'
+        run: npm ci --no-audit --no-fund
+
       - name: Fetch fixtures, tables and news
         if: github.event_name != 'push'
+        env:
+          # Optional. With this secret set, pre-match previews are written; without it that step is skipped.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/update.mjs
 
       - name: Commit the new data
