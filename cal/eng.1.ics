@@ -1,10 +1,11 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//football//fixtures//EN
+PRODID:-//PerdBall//fixtures//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Premier Lea
- gue (พรีเมียร์ลีก)
+X-WR-CALNAME:เปิดบอล: พร
+ ีเมียร์ลีก (Premier Leag
+ ue)
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT

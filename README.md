@@ -1,4 +1,4 @@
-# Football
+# เปิดบอล (PerdBall)
 
 Fixtures, results, tables and news for Thai football fans: Premier League, La Liga, Bundesliga, Serie A, Ligue 1, Champions League, Europa League, Thai League and J1 League. A static page, rebuilt once a day by GitHub Actions.
 

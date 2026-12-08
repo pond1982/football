@@ -330,7 +330,7 @@ await mkdir(path.join(ROOT, 'cal'), { recursive: true });
 for (const lg of data.leagues) {
   const from = Date.now() - 2 * 86400e3, label = data.watch?.leagues?.[lg.id]?.label;
   const list = lg.matches.filter((m) => new Date(m.date).getTime() > from).map((m) => ({ ...m, league: lg.name, watch: label }));
-  await writeFile(path.join(ROOT, 'cal', `${lg.id}.ics`), toICS(list, `${lg.name} (${lg.th})`, new Date(data.updated).getTime()));
+  await writeFile(path.join(ROOT, 'cal', `${lg.id}.ics`), toICS(list, `เปิดบอล: ${lg.th} (${lg.name})`, new Date(data.updated).getTime()));
 }
 await build(data);
 log(`done: ${data.leagues.reduce((n, l) => n + l.matches.length, 0)} matches, ${data.news.length} headlines`);

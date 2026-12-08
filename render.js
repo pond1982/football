@@ -191,7 +191,7 @@ export function toICS(matches, name, now = Date.now()) {
   const z = (d) => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const t = (v) => String(v ?? '').replace(/[\;,]/g, (c) => `\\${c}`).replace(/\r?\n/g, '\\n');
   const fold = (line) => { const n = /^[\x20-\x7e]*$/.test(line) ? 74 : 24; const out = []; for (let i = 0; i < line.length; i += n) out.push((i ? ' ' : '') + line.slice(i, i + n)); return out.join('\r\n'); };
-  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//football//fixtures//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${t(name)}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'];
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PerdBall//fixtures//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', `X-WR-CALNAME:${t(name)}`, 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H'];
   for (const m of matches) {
     if (m.status === 'canceled' || m.status === 'postponed') continue;
     const start = new Date(m.date).getTime();

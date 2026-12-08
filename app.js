@@ -3,6 +3,7 @@ import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeaders, renderDetail, renderTools, renderFavChips } from './render.js';
 import { ESPN, espnEvent, parseSummary } from './espn.js';
 
+const BRAND = 'เปิดบอล';
 const VIEWS = ['matches', 'watch', 'table', 'news'];
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
@@ -83,7 +84,7 @@ function render() {
 
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang);
   $('title').textContent = title;
-  document.title = `${title}: ${S.fixtures}, ${S.results}, ${S.table}`;
+  document.title = `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
   const upcoming = matches.some((m) => new Date(m.date).getTime() > now);
   const base = `${location.host}${location.pathname.replace(/[^/]*$/, '')}`;
   $('tools').innerHTML = renderTools({
@@ -282,7 +283,7 @@ document.addEventListener('click', (e) => {
     const from = Date.now() - 86400e3;
     const list = [...shown.values()].filter((m) => new Date(m.date).getTime() > from);
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([toICS(list, $('title').textContent)], { type: 'text/calendar' }));
+    a.href = URL.createObjectURL(new Blob([toICS(list, `${BRAND}: ${$('title').textContent}`)], { type: 'text/calendar' }));
     a.download = 'football.ics';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);

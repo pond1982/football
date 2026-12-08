@@ -1,10 +1,11 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//football//fixtures//EN
+PRODID:-//PerdBall//fixtures//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Champions L
- eague (แชมเปียนส์ลีก)
+X-WR-CALNAME:เปิดบอล: แช
+ มเปียนส์ลีก (Champions L
+ eague)
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
