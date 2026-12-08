@@ -6,8 +6,8 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, toICS, newsFor, STR } from '../render.js';
-import { ESPN, iso, httpUrl, espnLogo, espnEvent } from '../espn.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, teamKey, toICS, newsFor, esc, STR } from '../render.js';
+import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'data.json');
@@ -15,38 +15,54 @@ const INDEX_FILE = path.join(ROOT, 'index.html');
 const UA = 'football-fixtures-static-site (GitHub Actions daily update)';
 const DAYS_BACK = 7;
 const DAYS_AHEAD = 21;
+// Where the site lives. Used for canonical links and the sitemap; change it if the address changes.
+const SITE = (process.env.SITE_URL || 'https://pond1982.github.io/football/').replace(/\/*$/, '/');
 const NEWS_MAX_AGE_DAYS = 10;
 
 // Order here is the order of the league switcher. The first one is the default.
+// slug: the folder of the league's own page. kind 'cup' adds the knockout rounds.
+// back / ahead: how many days of results and fixtures to keep (cups and the national team play less often).
 const LEAGUES = [
-  { id: 'eng.1', src: 'espn', name: 'Premier League', th: 'พรีเมียร์ลีก', short: 'EPL',
+  { id: 'eng.1', slug: 'premier-league', src: 'espn', name: 'Premier League', th: 'พรีเมียร์ลีก', short: 'EPL',
     kw: /premier league|\bman(chester)? (utd|united|city)\b|liverpool|arsenal|chelsea|tottenham|spurs|newcastle|aston villa|everton|west ham|พรีเมียร์ลีก|แมนยู|แมนฯ|แมนเชสเตอร์|ผีแดง|ลิเวอร์พูล|หงส์แดง|อาร์เซน่อล|อาร์เซนอล|ปืนใหญ่|เชลซี|สิงห์บลูส์|แมนซิตี้|เรือใบ|สเปอร์ส|ท็อตแน่ม|นิวคาสเซิล|สาลิกา|แอสตัน วิลล่า|เอฟเวอร์ตัน|เวสต์แฮม/i },
-  { id: 'esp.1', src: 'espn', name: 'La Liga', th: 'ลาลีกา', short: 'La Liga',
+  { id: 'esp.1', slug: 'la-liga', src: 'espn', name: 'La Liga', th: 'ลาลีกา', short: 'La Liga',
     kw: /la ?liga|real madrid|barcelona|atl[eé]tico|ลาลีกา|ลา ลีกา|เรอัล มาดริด|บาร์เซโลน่า|บาร์เซโลนา|บาร์ซ่า|แอตเลติโก/i },
-  { id: 'ger.1', src: 'espn', name: 'Bundesliga', th: 'บุนเดสลีกา', short: 'Bundesliga',
+  { id: 'ger.1', slug: 'bundesliga', src: 'espn', name: 'Bundesliga', th: 'บุนเดสลีกา', short: 'Bundesliga',
     kw: /bundesliga|bayern|dortmund|leverkusen|leipzig|บุนเดสลีก|บาเยิร์น|ดอร์ทมุนด์|เลเวอร์คูเซ่น|ไลป์ซิก/i },
-  { id: 'ita.1', src: 'espn', name: 'Serie A', th: 'เซเรีย อา', short: 'Serie A',
+  { id: 'ita.1', slug: 'serie-a', src: 'espn', name: 'Serie A', th: 'เซเรีย อา', short: 'Serie A',
     kw: /serie a|juventus|ac milan|inter milan|napoli|\broma\b|เซเรีย|กัลโช่|ยูเวนตุส|เอซี มิลาน|อินเตอร์ มิลาน|นาโปลี|โรม่า/i },
-  { id: 'fra.1', src: 'espn', name: 'Ligue 1', th: 'ลีกเอิง', short: 'Ligue 1',
+  { id: 'fra.1', slug: 'ligue-1', src: 'espn', name: 'Ligue 1', th: 'ลีกเอิง', short: 'Ligue 1',
     kw: /ligue 1|\bpsg\b|paris saint|marseille|monaco|\blyon\b|ลีกเอิง|เปแอสเช|ปารีส แซงต์|มาร์กเซย|โมนาโก/i },
-  { id: 'uefa.champions', src: 'espn', name: 'Champions League', th: 'แชมเปียนส์ลีก', short: 'UCL',
-    kw: /champions league|\bucl\b|แชมเปี้ยนส์ลีก|แชมเปียนส์ลีก|ยูซีแอล/i },
-  { id: 'uefa.europa', src: 'espn', name: 'Europa League', th: 'ยูโรปาลีก', short: 'UEL',
+  { id: 'uefa.champions', slug: 'champions-league', src: 'espn', kind: 'cup', name: 'Champions League', th: 'แชมเปียนส์ลีก', short: 'UCL',
+    kw: /(?<!afc )champions league|\bucl\b|ยูฟ่า แชมเปี้ยนส์ลีก|ยูฟ่า แชมเปียนส์ลีก|ยูซีแอล/i },
+  { id: 'uefa.europa', slug: 'europa-league', src: 'espn', kind: 'cup', name: 'Europa League', th: 'ยูโรปาลีก', short: 'UEL',
     kw: /europa league|ยูโรปาลีก|ยูโรป้าลีก|ยูโรปา ลีก/i },
-  { id: 'tha.1', src: 'sportsdb', sdbId: 4743, name: 'Thai League', th: 'ไทยลีก', short: 'Thai',
-    kw: /thai league|buriram|bangkok united|bg pathum|muangthong|\bthailand\b|ไทยลีก|บุรีรัมย์|การท่าเรือ|บีจี ปทุม|แบงค็อก ยูไนเต็ด|เมืองทอง|ชลบุรี เอฟซี|ราชบุรี|ช้างศึก|ทีมชาติไทย/i },
-  { id: 'jpn.1', src: 'espn', name: 'J1 League', th: 'เจลีก', short: 'J1',
+  { id: 'eng.fa', slug: 'fa-cup', src: 'espn', kind: 'cup', ahead: 45, name: 'FA Cup', th: 'เอฟเอ คัพ', short: 'FA Cup',
+    kw: /\bfa cup\b|เอฟเอ คัพ|เอฟเอคัพ/i },
+  { id: 'eng.league_cup', slug: 'carabao-cup', src: 'espn', kind: 'cup', ahead: 45, name: 'Carabao Cup', th: 'คาราบาว คัพ', short: 'EFL Cup',
+    kw: /carabao cup|league cup|efl cup|คาราบาว คัพ|คาราบาวคัพ|ลีกคัพ/i },
+  { id: 'tha.1', slug: 'thai-league', src: 'sportsdb', sdbId: 4743, name: 'Thai League', th: 'ไทยลีก', short: 'Thai',
+    kw: /thai league|buriram|bangkok united|bg pathum|muangthong|ไทยลีก|บุรีรัมย์|การท่าเรือ|บีจี ปทุม|แบงค็อก ยูไนเต็ด|เมืองทอง|ชลบุรี เอฟซี|ราชบุรี/i },
+  // The national team has no league of its own: its matches are gathered from these competitions.
+  { id: 'tha.nt', slug: 'thailand', src: 'espn', team: 'Thailand', from: ['afc.asian.cup', 'fifa.friendly', 'aff.championship', 'fifa.worldq.afc', 'afc.cupq'], tableFrom: 'afc.asian.cup',
+    back: 150, ahead: 150, name: 'Thailand', th: 'ทีมชาติไทย', short: 'Thailand',
+    kw: /\bthailand\b|war elephants|ช้างศึก|ทีมชาติไทย/i },
+  { id: 'afc.champions', slug: 'afc-champions-league', src: 'espn', kind: 'cup', name: 'AFC Champions League Elite', th: 'เอเอฟซี แชมเปียนส์ลีก', short: 'ACL',
+    kw: /afc champions league|\bacl elite\b|เอเอฟซี แชมเปี้ยนส์ลีก|เอเอฟซี แชมเปียนส์ลีก|เอซีแอล/i },
+  { id: 'afc.asian.cup', slug: 'asian-cup', src: 'espn', kind: 'cup', ahead: 60, name: 'AFC Asian Cup', th: 'เอเชียน คัพ', short: 'Asian Cup',
+    kw: /asian cup|เอเชียน คัพ|เอเชียนคัพ/i },
+  { id: 'jpn.1', slug: 'j1-league', src: 'espn', name: 'J1 League', th: 'เจลีก', short: 'J1',
     kw: /j\.? ?league|\bj1\b|เจลีก|เจ\.ลีก|เจ ลีก/i },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
 
-async function get(url, { as = 'json', tries = 4 } = {}) {
+async function get(url, { as = 'json', tries = 4, timeout = 25000 } = {}) {
   let lastErr;
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(25000) });
+      const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, signal: AbortSignal.timeout(timeout) });
       if (res.status === 429) { await sleep(20000 * (i + 1)); throw new Error('429 rate limited'); }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return as === 'json' ? await res.json() : await res.text();
@@ -65,33 +81,124 @@ async function pool(items, size, fn) {
 }
 
 /* ---------- ESPN (unofficial public JSON; the parsers live in espn.js) ---------- */
-async function espnMatches(lg, days) {
-  const lists = await pool(days, 8, async (d) => {
-    const j = await get(`${ESPN}/${lg.id}/scoreboard?dates=${d}&limit=100`);
-    const logos = j.leagues?.[0]?.logos || [];
-    const logo = espnLogo((logos.find((x) => x.rel?.includes('default')) || logos[0])?.href);
-    if (logo) lg.logo = logo;
-    return j.events || [];
-  });
-  const seen = new Map();
-  for (const ev of lists.flat()) { const m = espnEvent(ev); if (m) seen.set(m.id, m); }
-  return [...seen.values()];
+// One request per calendar year returns every match of that year, so three requests cover the
+// season in progress plus the meetings before it. Returns the matches with their season and round.
+const seasons = new Map();
+async function espnSeason(slug, lg) {
+  if (!seasons.has(slug)) {
+    const y = new Date().getUTCFullYear(), evs = new Map();
+    for (const yr of [y - 1, y, y + 1]) {
+      let j;
+      try { j = await get(`${ESPN}/${slug}/scoreboard?dates=${yr}&limit=1000`, { timeout: 90000, tries: yr === y ? 4 : 2 }); }
+      catch (e) { if (yr === y) throw e; continue; }
+      for (const ev of j.events || []) evs.set(ev.id, ev);
+      if (yr === y) {
+        const logos = j.leagues?.[0]?.logos || [];
+        seasons.set(`${slug}|logo`, espnLogo((logos.find((x) => x.rel?.includes('default')) || logos[0])?.href));
+      }
+    }
+    const list = [...evs.values()].map((ev) => { const m = espnEvent(ev); return m ? { m, ...espnMeta(ev) } : null; }).filter(Boolean)
+      .sort((a, b) => a.m.date.localeCompare(b.m.date));
+    // The season in progress is the one of the match nearest to now.
+    const now = Date.now();
+    let cur = null, best = Infinity;
+    for (const x of list) { const d = Math.abs(new Date(x.m.date).getTime() - now); if (d < best && x.sy !== null) { best = d; cur = x.sy; } }
+    seasons.set(slug, { list, cur });
+  }
+  if (lg && !lg.logo && !lg.team) lg.logo = seasons.get(`${slug}|logo`) || '';
+  return seasons.get(slug);
+}
+
+// Home and away tables, worked out from the season's results. Rows are [team id, P, W, D, L, GF, GA, Pts].
+function splitTables(list, cur) {
+  const mk = () => new Map();
+  const home = mk(), away = mk();
+  const row = (map, id) => { if (!map.has(id)) map.set(id, [id, 0, 0, 0, 0, 0, 0, 0]); return map.get(id); };
+  for (const { m, sy } of list) {
+    if (sy !== cur || m.status !== 'ft' || !m.home.tid || !m.away.tid || m.home.score === null) continue;
+    const h = row(home, m.home.tid), a = row(away, m.away.tid), hs = m.home.score, as = m.away.score;
+    h[1]++; a[1]++; h[5] += hs; h[6] += as; a[5] += as; a[6] += hs;
+    if (hs > as) { h[2]++; a[4]++; h[7] += 3; } else if (hs < as) { a[2]++; h[4]++; a[7] += 3; } else { h[3]++; a[3]++; h[7]++; a[7]++; }
+  }
+  const sort = (map) => [...map.values()].sort((x, y) => y[7] - x[7] || (y[5] - y[6]) - (x[5] - x[6]) || y[5] - x[5]);
+  return home.size ? { home: sort(home), away: sort(away) } : null;
+}
+
+// Knockout rounds of a cup: each tie with its legs, in the order the first leg was played.
+function buildRounds(list, cur) {
+  const by = new Map();
+  for (const x of list) {
+    if (x.sy !== cur || !x.rd || /league|group|friendly/.test(x.rd)) continue;
+    if (!by.has(x.rd)) by.set(x.rd, []);
+    by.get(x.rd).push(x);
+  }
+  const rounds = [];
+  for (const [slug, xs] of by) {
+    const ties = new Map();
+    for (const x of xs) {
+      const a = x.m.home.tid || x.m.home.name, b = x.m.away.tid || x.m.away.name;
+      const k = [a, b].sort().join('|');
+      const pick = (t) => ({ name: t.name, logo: t.logo });
+      if (!ties.has(k)) ties.set(k, { key: a, h: pick(x.m.home), a: pick(x.m.away), legs: [], w: '' });
+      const t = ties.get(k), flip = t.key !== a, done = x.m.status === 'ft';
+      t.legs.push([x.m.date, done ? (flip ? x.m.away.score : x.m.home.score) : null, done ? (flip ? x.m.home.score : x.m.away.score) : null, x.m.detail || '']);
+      if (x.adv) t.w = (x.adv === 'h') !== flip ? 'h' : 'a';
+    }
+    const out = [...ties.values()].map(({ key, ...t }) => t);
+    if (out.length <= 32) rounds.push({ slug, start: xs[0].m.date, ties: out });
+  }
+  return rounds.sort((a, b) => a.start.localeCompare(b.start));
+}
+
+// Every finished meeting between two teams, across all competitions fetched, for the head-to-head lines.
+const meetings = new Map();
+const sideKey = (t) => t.tid || `n:${t.name}`;
+function noteMeeting(m) {
+  if (m.status !== 'ft' || m.home.score === null || m.away.score === null) return;
+  const a = sideKey(m.home), b = sideKey(m.away), k = [a, b].sort().join('|');
+  if (!meetings.has(k)) meetings.set(k, new Map());
+  meetings.get(k).set(m.id, { d: m.date, home: a, hs: m.home.score, as: m.away.score });
+}
+// Last five meetings before this match, newest first: [date, home goals, away goals, 1 when the sides were swapped].
+function h2hFor(m) {
+  const a = sideKey(m.home), b = sideKey(m.away), all = meetings.get([a, b].sort().join('|'));
+  if (!all) return null;
+  const list = [...all.entries()].filter(([id, x]) => id !== m.id && x.d < m.date).map(([, x]) => x).sort((x, y) => y.d.localeCompare(x.d)).slice(0, 5);
+  return list.length ? list.map((x) => [x.d.slice(0, 10), x.hs, x.as, x.home === a ? 0 : 1]) : null;
 }
 
 async function espnTable(lg) {
   const j = await get(`https://site.api.espn.com/apis/v2/sports/soccer/${lg.id}/standings`);
+  // Zones: what a place in the table leads to. The feed describes them; they become a class and a key.
+  const zones = [];
+  const zone = (note) => {
+    const t = String(note?.description || '').trim();
+    if (!t) return '';
+    let z = zones.find((x) => x.t === t);
+    if (!z) {
+      // zr: going down or out. zp: a play-off to stay up. z1 to z4: the places above, best first.
+      const used = zones.filter((x) => /^z\d$/.test(x.c)).length;
+      z = { c: /relegat/i.test(t) && /play-?off/i.test(t) ? 'zp' : /relegat|eliminat/i.test(t) ? 'zr' : `z${Math.min(used + 1, 4)}`, t };
+      zones.push(z);
+    }
+    return z.c;
+  };
   const groups = (j.children?.length ? j.children : [j]).map((ch) => {
     const rows = (ch.standings?.entries || []).map((e) => {
       const s = Object.fromEntries((e.stats || []).map((x) => [x.name, x.value]));
-      return { name: e.team?.shortDisplayName || e.team?.displayName || '?', full: e.team?.displayName || '', logo: espnLogo(e.team?.logos?.[0]?.href),
+      const r = { name: e.team?.shortDisplayName || e.team?.displayName || '?', full: e.team?.displayName || '', logo: espnLogo(e.team?.logos?.[0]?.href),
         rank: s.rank ?? 0, p: s.gamesPlayed ?? 0, w: s.wins ?? 0, d: s.ties ?? 0, l: s.losses ?? 0,
         gf: s.pointsFor ?? 0, ga: s.pointsAgainst ?? 0, gd: s.pointDifferential ?? 0, pts: s.points ?? 0 };
+      if (e.team?.id) r.tid = String(e.team.id);
+      const z = zone(e.note);
+      if (z) r.z = z;
+      return r;
     }).sort((a, b) => (a.rank || 99) - (b.rank || 99));
     rows.forEach((r, i) => { if (!r.rank) r.rank = i + 1; });
     return { name: ch.name || '', rows };
   }).filter((g) => g.rows.length);
   if (groups.length === 1) groups[0].name = '';
-  return groups;
+  return { groups, zones };
 }
 
 async function espnLeaders(lg) {
@@ -191,7 +298,11 @@ async function sportsdbLeague(lg) {
       return mine > theirs ? 'W' : mine < theirs ? 'L' : 'D';
     }).join('');
   }
-  return { matches, table: [{ name: '', rows }] };
+  // Thai League 1: sixteen clubs, the bottom three go down.
+  const zones = [];
+  if (rows.length === 16) { rows.slice(-3).forEach((r) => { r.z = 'zr'; }); zones.push({ c: 'zr', t: 'Relegation' }); }
+  for (const m of matches) noteMeeting(m);
+  return { matches, table: [{ name: '', rows }], zones };
 }
 
 /* ---------- News feeds (headline, link, source and time only) ---------- */
@@ -222,17 +333,7 @@ async function feedNews(feed) {
 }
 
 /* ---------- Fetch everything ---------- */
-function dayList() {
-  const out = [];
-  for (let i = -DAYS_BACK - 1; i <= DAYS_AHEAD + 1; i++) {
-    out.push(new Date(Date.now() + i * 86400e3).toISOString().slice(0, 10).replace(/-/g, ''));
-  }
-  return out;
-}
-
 async function fetchAll(prev) {
-  const days = dayList();
-  const from = Date.now() - (DAYS_BACK + 1) * 86400e3, to = Date.now() + (DAYS_AHEAD + 1) * 86400e3;
   const prevLeague = (id) => prev?.leagues?.find((l) => l.id === id);
   const leagues = [];
   let news = [];
@@ -240,35 +341,69 @@ async function fetchAll(prev) {
 
   for (const lg of LEAGUES) {
     const old = prevLeague(lg.id);
-    const out = { id: lg.id, name: lg.name, th: lg.th, short: lg.short, matches: old?.matches || [], table: old?.table || [], leaders: old?.leaders || null, stale: false };
-    let formOf = new Map();
+    const out = { id: lg.id, slug: lg.slug, name: lg.name, th: lg.th, short: lg.short, kind: lg.kind || 'league', matches: old?.matches || [], table: old?.table || [],
+      zones: old?.zones || [], split: old?.split || null, rounds: old?.rounds || [], leaders: old?.leaders || null, stale: false };
+    if (lg.team) out.agg = true;
     try {
-      if (lg.src === 'espn') {
-        out.matches = await espnMatches(lg, days);
-        formOf = new Map();
-        const sorted = [...out.matches].sort((a, b) => a.date.localeCompare(b.date));
+      if (lg.src === 'espn' && lg.team) {
+        // The national team: its matches from every competition it plays in.
+        const got = [];
+        for (const slug of lg.from) {
+          try {
+            const { list } = await espnSeason(slug);
+            for (const x of list) if (teamKey(x.m.home) === lg.team || teamKey(x.m.away) === lg.team) got.push({ ...x.m, lg: slug });
+          } catch (e) { log(`  ${lg.id} from ${slug}: ${e.message}`); }
+        }
+        if (!got.length) throw new Error('no matches found');
+        out.matches = got;
+        const crest = got.map((m) => (teamKey(m.home) === lg.team ? m.home : m.away)).find((t) => t.logo);
+        if (crest) lg.logo = crest.logo;
+        try {
+          const t = await espnTable({ id: lg.tableFrom });
+          out.table = t.groups.filter((g) => g.rows.some((r) => teamKey(r) === lg.team));
+          out.zones = out.table.length ? t.zones : [];
+        } catch (e) { log(`  table ${lg.id}: ${e.message}`); }
+      } else if (lg.src === 'espn') {
+        const { list, cur } = await espnSeason(lg.id, lg);
+        const knockout = (x) => lg.kind === 'cup' && x.rd && !/league|group|friendly/.test(x.rd);
+        out.matches = list.map((x) => (knockout(x) ? { ...x.m, rd: x.rd } : x.m));
+        const formOf = new Map();
         const nowT = Date.now(), next = new Set();
-        for (const m of sorted) for (const t of [m.home, m.away]) {
+        for (const m of out.matches) for (const t of [m.home, m.away]) {
           if (!t.form) continue;
           // The form on a team's next fixture is the current one; otherwise use its latest played match.
           if (new Date(m.date).getTime() < nowT) formOf.set(t.full, t.form);
           else if (!next.has(t.full)) { next.add(t.full); formOf.set(t.full, t.form); }
         }
-        try { out.table = await espnTable(lg); } catch (e) { log(`  table ${lg.id}: ${e.message}`); }
+        try { const t = await espnTable(lg); out.table = t.groups; out.zones = t.zones; } catch (e) { log(`  table ${lg.id}: ${e.message}`); }
         for (const g of out.table) for (const r of g.rows) { const f = formOf.get(r.full); if (f) r.form = f; }
+        out.split = lg.kind !== 'cup' && out.table.length === 1 ? splitTables(list, cur) : null;
+        out.rounds = lg.kind === 'cup' ? buildRounds(list, cur) : [];
         try { news.push(...await espnNews(lg)); } catch (e) { log(`  news ${lg.id}: ${e.message}`); }
         try { const ld = await espnLeaders(lg); if (ld.goals.length) out.leaders = ld; } catch (e) { log(`  leaders ${lg.id}: ${e.message}`); }
       } else {
         const r = await sportsdbLeague(lg);
-        out.matches = r.matches; out.table = r.table;
+        out.matches = r.matches; out.table = r.table; out.zones = r.zones;
       }
     } catch (e) { failures++; out.stale = true; log(`FAILED ${lg.id}: ${e.message} (keeping the last good data)`); }
+    const from = Date.now() - ((lg.back ?? DAYS_BACK) + 1) * 86400e3, to = Date.now() + ((lg.ahead ?? DAYS_AHEAD) + 1) * 86400e3;
     out.matches = out.matches
       .filter((m) => { const t = new Date(m.date).getTime(); return t >= from && t <= to; })
       .sort((a, b) => a.date.localeCompare(b.date) || a.home.name.localeCompare(b.home.name));
     out.logo = lg.logo || old?.logo || '';
-    log(`${lg.id}: ${out.matches.length} matches, ${out.table.reduce((n, g) => n + g.rows.length, 0)} table rows`);
+    log(`${lg.id}: ${out.matches.length} matches, ${out.table.reduce((n, g) => n + g.rows.length, 0)} table rows, ${out.rounds.length} rounds`);
     leagues.push(out);
+  }
+
+  // Head-to-head: every season fetched above feeds one index, then each match that is still to come
+  // (or was played in the last few days) carries its last five meetings.
+  for (const [slug, v] of seasons) if (v?.list) for (const x of v.list) noteMeeting(x.m);
+  const recent = Date.now() - 3 * 86400e3;
+  for (const l of leagues) if (!l.stale) for (const m of l.matches) {
+    delete m.h2h;
+    if (new Date(m.date).getTime() < recent) continue;
+    const h = h2hFor(m);
+    if (h) m.h2h = h;
   }
 
   for (const f of FEEDS) {
@@ -286,34 +421,92 @@ async function fetchAll(prev) {
   if (!news.length && prev?.news?.length) news = prev.news;
 
   if (failures === LEAGUES.length) throw new Error('every league failed; leaving the site as it is');
+  if (failures) log(`${failures} of ${LEAGUES.length} leagues kept their previous data`);
   return { updated: new Date().toISOString(), leagues, news };
 }
 
-/* ---------- Build: pre-render the default league into index.html ---------- */
+/* ---------- Build: pre-render the home page, one page per league and the today page ---------- */
+// The home page is index.html itself (the first league). Every other page is the same document with
+// its own league filled in, written to <slug>/index.html so search engines have a real address for it.
 async function build(data) {
-  let html = await readFile(INDEX_FILE, 'utf8');
+  const template = await readFile(INDEX_FILE, 'utf8');
   const lang = 'th', tz = 'Asia/Bangkok', now = new Date(data.updated).getTime();
-  const lg = data.leagues[0];
-  const put = (name, content) => {
-    const re = new RegExp(`(<!--build:${name}-->)[\\s\\S]*?(<!--/build:${name}-->)`);
-    if (!re.test(html)) throw new Error(`index.html is missing the ${name} marker`);
-    html = html.replace(re, (_, a, b) => `${a}${content}${b}`);
-  };
-  put('leagues', renderLeagueTabs(data.leagues, lg.id, lang));
-  put('title', lg.th);
-  const label = data.watch?.leagues?.[lg.id]?.label;
-  put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label })), { lang, tz, now }));
-  put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics` }));
-  put('leaders', renderLeaders(lg.leaders, lang));
-  put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
-  put('table', renderTable(lg.table, lang));
-  put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
-  put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${STR[lang].thaiTime})`);
+  const S = STR[lang];
   const ver = createHash('sha1');
   for (const f of ['styles.css', 'tokens.css', 'base.css', 'app.js', 'render.js', 'espn.js']) ver.update(await readFile(path.join(ROOT, f)));
   const v = ver.digest('hex').slice(0, 8);
-  html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
-  await writeFile(INDEX_FILE, html);
+  const label = (id) => data.watch?.leagues?.[id]?.label;
+  const tabHref = (id) => (id === 'all' ? '#/all/matches' : id === 'today' ? 'today/' : `${data.leagues.find((l) => l.id === id)?.slug || ''}/`);
+
+  // scope: a league id or 'today'. sub: true for a page one folder down.
+  const page = (scope, sub) => {
+    let html = template;
+    const put = (name, content) => {
+      const re = new RegExp(`(<!--build:${name}-->)[\\s\\S]*?(<!--/build:${name}-->)`);
+      if (!re.test(html)) throw new Error(`index.html is missing the ${name} marker`);
+      html = html.replace(re, (_, a, b) => `${a}${content}${b}`);
+    };
+    const lg = data.leagues.find((l) => l.id === scope);
+    put('leagues', renderLeagueTabs(data.leagues, scope, lang, tabHref));
+    put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${S.thaiTime})`);
+    let title, desc, url;
+    if (lg) {
+      put('title', lg.th);
+      put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label(lg.id) })), { lang, tz, now }));
+      put('tools', renderTools({ lang, calFile: `cal/${lg.id}.ics` }));
+      put('leaders', renderLeaders(lg.leaders, lang));
+      put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
+      put('table', lg.table.length || !lg.rounds?.length ? renderTable(lg.table, lang, { zones: lg.zones, split: lg.split }) : '');
+      put('rounds', renderRounds(lg.rounds, lang, tz));
+      put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
+      title = `${lg.th} (${lg.name}): โปรแกรม ผลบอล ตารางคะแนน ดูช่องไหน | เปิดบอล`;
+      desc = `โปรแกรม${lg.th}เรียงตามวัน เวลาไทย พร้อมผลบอล ตารางคะแนน ดาวซัลโว และช่องถ่ายทอดสด อัปเดตทุกวัน`;
+      url = `${SITE}${lg.slug}/`;
+    } else {
+      const seen = new Set(data.leagues.filter((l) => !l.agg).flatMap((l) => l.matches.map((m) => m.id)));
+      const every = data.leagues.flatMap((l) => l.matches.filter((m) => !l.agg || !seen.has(m.id)).map((m) => ({ ...m, league: l.th, watch: label(l.id) })))
+        .sort((a, b) => a.date.localeCompare(b.date));
+      put('title', S.todayTitle);
+      put('matches', renderMatches(todayMatches(every, now, tz), { lang, tz, now, showLeague: true, emptyText: S.noToday }));
+      put('tools', '');
+      put('leaders', '');
+      put('watch', renderWatch(data.watch, 'all', data.leagues, lang));
+      put('table', renderTable([], lang));
+      put('rounds', '');
+      put('news', renderNews(newsFor(data.news, 'all', lang), { lang, now }));
+      title = 'โปรแกรมบอลวันนี้ เวลาไทย ทุกลีก พร้อมช่องถ่ายทอดสด | เปิดบอล';
+      desc = 'โปรแกรมบอลวันนี้ถึงเช้าพรุ่งนี้ เวลาไทย รวมทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมช่องถ่ายทอดสด';
+      url = `${SITE}today/`;
+    }
+    html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
+    if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
+    // A page one folder down: its own title and address, and every relative link stepped up a level.
+    html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}">`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+      .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
+      .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
+      .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`)
+      .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
+      .replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replaceAll('#/eng.1/', `#/${scope}/`))
+      .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, '$1="../$2"');
+    return html;
+  };
+
+  const first = data.leagues[0];
+  await writeFile(INDEX_FILE, page(first.id, false));
+  const dirs = [];
+  for (const scope of ['today', ...data.leagues.map((l) => l.id)]) {
+    const dir = scope === 'today' ? 'today' : data.leagues.find((l) => l.id === scope).slug;
+    await mkdir(path.join(ROOT, dir), { recursive: true });
+    await writeFile(path.join(ROOT, dir, 'index.html'), page(scope, true));
+    dirs.push(dir);
+  }
+  // The list of page folders (the deploy step copies them) and a sitemap for search engines.
+  await writeFile(path.join(ROOT, 'pages.txt'), dirs.join('\n') + '\n');
+  const day = data.updated.slice(0, 10);
+  const urls = [SITE, ...dirs.map((d) => `${SITE}${d}/`)];
+  await writeFile(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${day}</lastmod><changefreq>daily</changefreq></url>`).join('\n')}\n</urlset>\n`);
+  await writeFile(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 }
 
 const buildOnly = process.argv.includes('--build');

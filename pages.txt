@@ -1,0 +1,15 @@
+today
+premier-league
+la-liga
+bundesliga
+serie-a
+ligue-1
+champions-league
+europa-league
+fa-cup
+carabao-cup
+thai-league
+thailand
+afc-champions-league
+asian-cup
+j1-league

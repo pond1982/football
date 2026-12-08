@@ -50,3 +50,14 @@ Club crests are loaded from the data providers' servers, not stored in this repo
 - **Calendars**: `cal/<league>.ics` is rebuilt by the daily job; team and "my teams" calendars are generated in the browser.
 
 `espn.js` holds the ESPN parsers shared by the build and the page.
+
+## Pages, cups and extras
+
+- **Competitions:** the list lives in `LEAGUES` at the top of `scripts/update.mjs`. Each entry has a `slug` (its page folder), and `kind: 'cup'` adds the knockout rounds. The Thai national team (`tha.nt`) has no league of its own: its matches are gathered from the competitions named in `from`.
+- **Real pages:** every build writes one page per competition (`premier-league/`, `fa-cup/`, `thailand/` and so on) plus `today/`, each with its own title and description, and a `sitemap.xml`. The folder list is in `pages.txt`, which the deploy step reads. Submit `sitemap.xml` in Google Search Console to get the pages indexed.
+- **Site address:** `SITE` in `scripts/update.mjs` (or the `SITE_URL` environment variable) sets the address used in canonical links and the sitemap. Change it, and the `og:image` and canonical lines in `index.html`, if the site moves.
+- **Today:** the football day runs 06:00 to 06:00 in the reader's time zone, so late-night European kick-offs sit with the evening before.
+- **Tables:** zone colours come from ESPN's notes on each place; home and away tables and head-to-head records are worked out from the season's results during the build.
+- **In the browser:** squads and team scorers come straight from ESPN when a team page opens. Goal alerts (sound, a message, and a notification when the tab is in the background) work only while the site is open; there is no server to push them.
+- **Offline:** `sw.js` keeps the last-loaded pages and data. Online visits always fetch fresh files first.
+- **Watch guide:** new competitions need an entry in `watch.json` before a channel shows for them.

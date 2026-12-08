@@ -23,6 +23,8 @@
   /* Motion, taste-skill's numbers: hover in 150ms and out 120ms, press 90ms, a panel 200ms, one ease-out, a softer one for entrances */
   --m-in: 150ms; --m-out: 120ms; --m-press: 90ms; --m-panel: 200ms; --m-roll: 700ms; --m-enter: 700ms;
   --ease: cubic-bezier(.2, .8, .2, 1); --m-ease-enter: cubic-bezier(.22, 1, .36, 1); --side-col: 27rem; --row-h: 3rem;
+  /* Table zones: what a place leads to (top competition, second, third, and going down) */
+  --zone-1: #0d7480; --zone-2: #4a7fb0; --zone-3: #5f8f3a; --zone-4: #7a6aa8; --zone-warn: #b9791f; --zone-out: #c2452f;
 }
 
 /* Dark theme: the palette's inverse ground (slate), with a light teal accent so fills still read. */
@@ -34,6 +36,7 @@
   --color-accent: #5cc4ce; --color-accent-ink: #10222a; --color-accent-deep: #5cc4ce;
   --color-focus: #5cc4ce; --color-slot: #5d6b72;
   --color-error: #f08a7b; --color-success: #7fd1a0;
+  --zone-1: #5cc4ce; --zone-2: #8fb4dc; --zone-3: #9fcf7a; --zone-4: #b3a6e0; --zone-warn: #e0a85c; --zone-out: #f08a7b;
 }
 /* The top band stays the darkest surface in both themes. */
 [data-theme="dark"] .top { --color-ink: #15232a; --color-ink-2: #283a43; --color-paper: #eef2f4; }

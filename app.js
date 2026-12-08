@@ -1,10 +1,14 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips } from './render.js';
-import { ESPN, espnEvent, parseSummary } from './espn.js';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches } from './render.js';
+import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js';
 
 const BRAND = 'เปิดบอล';
-const VIEWS = ['matches', 'watch', 'table', 'news'];
+const VIEWS = ['matches', 'watch', 'table', 'squad', 'news'];
+// The site's own folder, so the same script works from the home page and from a league page one level down.
+const BASE = new URL('.', import.meta.url);
+// A league page (or the today page) names its own scope; the home page opens on the first league.
+const DEFAULT = document.documentElement.dataset.scope || 'eng.1';
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -15,6 +19,11 @@ try { const saved = localStorage.getItem('lang'); if (saved === 'en' || saved ==
 let favs = new Set();
 try { const f = JSON.parse(localStorage.getItem('favs') || '[]'); if (Array.isArray(f)) favs = new Set(f.filter((x) => typeof x === 'string')); } catch { /* storage blocked */ }
 const saveFavs = () => { try { localStorage.setItem('favs', JSON.stringify([...favs])); } catch { /* storage blocked */ } };
+
+let alertsOn = false;
+try { alertsOn = localStorage.getItem('alerts') === 'on'; } catch { /* storage blocked */ }
+let tableMode = 'all';    // 'all', 'home' or 'away'
+const squads = new Map(); // 'league|team id' -> { state, list }
 
 const open = new Set();   // match ids whose details are open
 const sums = new Map();   // match id -> { state: 'loading' | 'done', sum }
@@ -29,20 +38,43 @@ function route() {
     try { team = decodeURIComponent(p[2]); } catch { /* bad escape */ }
     if (team) return { scope: 'team', team, key: `team/${encodeURIComponent(team)}`, view: view(p[3]) };
   }
+  // A shared match link, #/m/<match id>, opens that match inside its own league.
+  if (p[1] === 'm' && p[2] && data) {
+    const has = (l) => l.matches.some((m) => m.id === p[2]);
+    const l = data.leagues.find((x) => !x.agg && has(x)) || data.leagues.find(has);
+    if (l) return { scope: l.id, team: null, key: l.id, view: 'matches', focus: p[2] };
+  }
   const ids = data ? data.leagues.map((l) => l.id) : null;
   const s = p[1];
-  const scope = s === 'all' || s === 'mine' ? s : (s && (!ids || ids.includes(s)) ? s : 'eng.1');
+  const scope = s === 'all' || s === 'mine' || s === 'today' ? s : (s && (!ids || ids.includes(s)) ? s : DEFAULT);
   return { scope, team: null, key: scope, view: view(p[2]) };
 }
 
 const plays = (m, name) => teamKey(m.home) === name || teamKey(m.away) === name;
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+// Which ESPN league and team id a team's squad comes from, or null when there is none (Thai League).
+function squadOf(team, side) {
+  if (!side) return null;
+  for (const m of side.matches) for (const t of [m.home, m.away]) {
+    if (teamKey(t) === team && t.tid && m.id.startsWith('e')) return { slug: m.lg || side.id, tid: t.tid, key: `${m.lg || side.id}|${t.tid}` };
+  }
+  return null;
+}
+async function loadSquad(sq) {
+  squads.set(sq.key, { state: 'loading' });
+  try {
+    const res = await fetch(`${ESPN}/${encodeURIComponent(sq.slug)}/teams/${encodeURIComponent(sq.tid)}/roster`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    squads.set(sq.key, { state: 'done', list: parseRoster(await res.json()) });
+  } catch { squads.set(sq.key, { state: 'done', list: [] }); }
+  render();
+}
+
 function render() {
   const S = STR[lang];
-  const { scope, team, key, view } = route();
+  const { scope, team, key, view: asked } = route();
   document.documentElement.lang = lang;
-  document.body.dataset.view = view;
   document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = S[el.dataset.i18n]; });
   $('leagues-nav').setAttribute('aria-label', S.leagues);
@@ -55,53 +87,68 @@ function render() {
   if (scope === 'mine') $('mine').setAttribute('aria-current', 'page'); else $('mine').removeAttribute('aria-current');
   document.querySelector('.skip').textContent = lang === 'th' ? 'ข้ามไปที่โปรแกรม' : 'Skip to matches';
 
+  const now = Date.now();
+  const name = (l) => (lang === 'th' ? l.th : l.name);
+  const label = (id) => data?.watch?.leagues?.[id]?.label;
+  const lg = data?.leagues.find((l) => l.id === scope);
+
+  // The side panels follow one league: the one picked, or a team's own league.
+  let side = lg;
+  if (data && scope === 'team') {
+    const inTable = (l) => l.table.some((g) => g.rows.some((r) => teamKey(r) === team));
+    side = data.leagues.filter((l) => l.kind !== 'cup' && !l.agg).find(inTable) || data.leagues.filter((l) => l.agg).find(inTable) || data.leagues.find(inTable)
+      || data.leagues.find((l) => l.matches.some((m) => plays(m, team)));
+  }
+  const sq = scope === 'team' ? squadOf(team, side) : null;
+  const view = asked === 'squad' && !sq ? 'matches' : asked;
+  document.body.dataset.view = view;
+  $('panel-squad').hidden = !sq;
   $('views').querySelectorAll('a').forEach((a) => {
     a.href = viewHref(key, a.dataset.view);
     a.textContent = S[a.dataset.view];
+    if (a.dataset.view === 'squad') a.hidden = !sq;
     if (a.dataset.view === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   if (!data) return;
 
-  const now = Date.now();
-  const name = (l) => (lang === 'th' ? l.th : l.name);
-  const label = (id) => data.watch?.leagues?.[id]?.label;
-  const lg = data.leagues.find((l) => l.id === scope);
-  const every = data.leagues
-    .flatMap((l) => l.matches.map((m) => ({ ...m, lid: l.id, league: name(l), watch: label(l.id) })))
+  // The national team's matches also sit in their own competitions; list each match once.
+  const real = new Set(data.leagues.filter((l) => !l.agg).flatMap((l) => l.matches.map((m) => m.id)));
+  const tag = (l) => (m) => ({ ...m, lid: l.id, league: name(l), watch: label(l.id) });
+  const every = data.leagues.flatMap((l) => l.matches.filter((m) => !l.agg || !real.has(m.id)).map(tag(l)))
     .sort((a, b) => a.date.localeCompare(b.date));
-  const matches = lg ? every.filter((m) => m.lid === lg.id)
+  const matches = lg ? lg.matches.map(tag(lg))
     : scope === 'mine' ? every.filter((m) => favs.has(teamKey(m.home)) || favs.has(teamKey(m.away)))
     : scope === 'team' ? every.filter((m) => plays(m, team))
+    : scope === 'today' ? todayMatches(every, now, tz)
     : every;
   shown = new Map(matches.map((m) => [m.id, m]));
-
-  // The side panels follow one league: the one picked, or a team's own league.
-  let side = lg;
-  if (scope === 'team') {
-    const inTable = (l) => l.table.some((g) => g.rows.some((r) => teamKey(r) === team));
-    side = data.leagues.filter((l) => !l.id.startsWith('uefa.')).find(inTable) || data.leagues.find(inTable)
-      || data.leagues.find((l) => l.matches.some((m) => plays(m, team)));
-  }
-  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : S.all;
+  const title = lg ? name(lg) : scope === 'mine' ? S.mine : scope === 'team' ? team : scope === 'today' ? S.todayTitle : S.all;
 
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang);
   $('title').textContent = title;
-  document.title = `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
+  document.title = scope === 'today' ? `${title} | ${BRAND}` : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
   const upcoming = matches.some((m) => new Date(m.date).getTime() > now);
-  const base = `${location.host}${location.pathname.replace(/[^/]*$/, '')}`;
   $('tools').innerHTML = renderTools({
     lang, favs, team,
-    calFile: lg ? `cal/${lg.id}.ics` : '',
-    subUrl: lg && location.protocol === 'https:' ? `webcal://${base}cal/${lg.id}.ics` : '',
+    calFile: lg ? `${BASE.pathname}cal/${lg.id}.ics` : '',
+    subUrl: lg && BASE.protocol === 'https:' ? `webcal://${BASE.host}${BASE.pathname}cal/${lg.id}.ics` : '',
     blob: !lg && upcoming,
+    alerts: scope === 'mine' || scope === 'team' ? alertsOn : undefined,
   });
 
   $('matches').innerHTML = (scope === 'mine' ? renderFavChips(favs, lang) : '')
     + (scope === 'mine' && !favs.size ? `<div class="empty"><p>${esc(S.noFavs)}</p></div>`
-      : renderMatches(matches, { lang, tz, now, showLeague: !lg, favs }));
+      : renderMatches(matches, { lang, tz, now, showLeague: !lg, favs, emptyText: scope === 'today' ? S.noToday : '' }));
   $('watch').innerHTML = renderWatch(data.watch, side ? side.id : 'all', data.leagues, lang);
-  $('table').innerHTML = renderTable(side ? side.table : [], lang, { favs, hl: team });
+  $('table').innerHTML = side && !side.table.length && side.rounds?.length ? ''
+    : renderTable(side ? side.table : [], lang, { favs, hl: team, zones: side?.zones, split: side?.split, mode: tableMode });
+  $('rounds').innerHTML = side ? renderRounds(side.rounds, lang, tz) : '';
   $('leaders').innerHTML = side ? renderLeaders(side.leaders, lang) : '';
+  if (sq) {
+    const got = squads.get(sq.key);
+    if (!got) loadSquad(sq);
+    $('squad').innerHTML = renderSquad(got?.list, lang, got ? got.state : 'loading');
+  } else $('squad').innerHTML = '';
 
   let news = newsFor(data.news, side ? side.id : 'all', lang);
   const names = scope === 'team' ? [team] : scope === 'mine' ? [...favs] : [];
@@ -127,6 +174,31 @@ function render() {
     const strip = $('leagues'), a = cur.getBoundingClientRect(), b = strip.getBoundingClientRect();
     if (a.left < b.left + 16 || a.right > b.right - 16) strip.scrollLeft += a.left - b.left - (b.width - a.width) / 2;
   }
+}
+
+// Copy with the clipboard API, or the older selection way where that is not allowed.
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall through */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.className = 'visually-hidden';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { /* not allowed */ }
+  ta.remove();
+  return ok;
+}
+
+// A shared match link lands on its match: open the details and bring the row into view.
+function focusMatch() {
+  const { focus } = route();
+  if (!focus) return;
+  const li = $('matches').querySelector(`[data-id="${CSS.escape(focus)}"]`);
+  if (!li) return;
+  if (!open.has(focus)) toggleDetail(li);
+  li.scrollIntoView({ block: 'center' });
 }
 
 /* ---------- Match details ---------- */
@@ -156,7 +228,7 @@ async function toggleDetail(li) {
     sums.set(id, { state: 'loading' });
     showDetail(li, true);
     try {
-      const res = await fetch(`${ESPN}/${encodeURIComponent(m.lid)}/summary?event=${encodeURIComponent(id.slice(1))}`);
+      const res = await fetch(`${ESPN}/${encodeURIComponent(m.lg || m.lid)}/summary?event=${encodeURIComponent(id.slice(1))}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       sums.set(id, { state: 'done', sum: parseSummary(await res.json()) });
     } catch { sums.set(id, { state: 'done', sum: null }); }
@@ -170,36 +242,47 @@ async function toggleDetail(li) {
 /* ---------- Live scores: ask ESPN for matches that have kicked off since the daily update ---------- */
 const gaveUp = new Set();
 const bumped = new Set();
+const told = new Set();
 let ticking = false;
 async function liveTick() {
-  if (!data || document.hidden || ticking) return;
-  const now = Date.now(), want = new Map();
+  // With goal alerts on, keep checking while the tab is in the background.
+  if (!data || ticking || (document.hidden && !alertsOn)) return;
+  const now = Date.now(), want = new Set();
   for (const l of data.leagues) for (const m of l.matches) {
     if (!m.id.startsWith('e') || m.status === 'ft' || m.status === 'postponed' || m.status === 'canceled') continue;
     const t = new Date(m.date).getTime();
     if (t > now + 5 * 60e3 || t < now - 30 * 3600e3) continue;
-    const k = `${l.id}|${m.date.slice(0, 10).replace(/-/g, '')}`;
-    if (!gaveUp.has(k)) want.set(k, l);
+    const k = `${m.lg || l.id}|${m.date.slice(0, 10).replace(/-/g, '')}`;
+    if (!gaveUp.has(k)) want.add(k);
   }
   if (!want.size) return;
   ticking = true;
   let changed = false;
-  await Promise.all([...want].map(async ([k, l]) => {
+  const goals = [];
+  await Promise.all([...want].map(async (k) => {
     try {
-      const res = await fetch(`${ESPN}/${l.id}/scoreboard?dates=${k.split('|')[1]}&limit=100`);
+      const [slug, day] = k.split('|');
+      const res = await fetch(`${ESPN}/${slug}/scoreboard?dates=${day}&limit=100`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const fresh = new Map(((await res.json()).events || []).map(espnEvent).filter(Boolean).map((m) => [m.id, m]));
       let stillOpen = false;
-      l.matches = l.matches.map((m) => {
-        const f = fresh.get(m.id);
-        if (!f) return m;
-        if (f.status === 'live') stillOpen = true;
-        if (f.status === 'sched' && Date.now() - new Date(f.date).getTime() < 3 * 3600e3) stillOpen = true;
-        changed = true;
-        if (f.home.score !== m.home.score) bumped.add(`${m.id}|0`);
-        if (f.away.score !== m.away.score) bumped.add(`${m.id}|1`);
-        return { ...f, fresh: true };
-      });
+      for (const l of data.leagues) {
+        l.matches = l.matches.map((m) => {
+          const f = fresh.get(m.id);
+          if (!f) return m;
+          if (f.status === 'live') stillOpen = true;
+          if (f.status === 'sched' && Date.now() - new Date(f.date).getTime() < 3 * 3600e3) stillOpen = true;
+          changed = true;
+          if (f.home.score !== m.home.score) bumped.add(`${m.id}|0`);
+          if (f.away.score !== m.away.score) bumped.add(`${m.id}|1`);
+          // A goal is a score that went up since the last check; the first check only sets the baseline.
+          const up = (f.home.score ?? 0) > (m.home.score ?? 0) || (f.away.score ?? 0) > (m.away.score ?? 0);
+          if (up && (m.fresh || now - new Date(m.date).getTime() < 4 * 60e3)) goals.push(f);
+          const keep = {};
+          for (const key of ['lg', 'rd', 'h2h']) if (m[key] !== undefined) keep[key] = m[key];
+          return { ...f, ...keep, fresh: true };
+        });
+      }
       if (!stillOpen) gaveUp.add(k); // everything that day is settled, or will not be
     } catch { /* try again on the next tick */ }
   }));
@@ -213,6 +296,49 @@ async function liveTick() {
     }
     bumped.clear();
   }
+  for (const f of goals) goalAlert(f);
+}
+
+/* ---------- Goal alerts for followed teams, while the page is open ---------- */
+let toastTimer = 0;
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, 5000);
+}
+let audio = null;
+function beep() {
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime;
+    [880, 1175].forEach((hz, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), at = t + i * 0.18;
+      o.frequency.value = hz;
+      g.gain.setValueAtTime(0.0001, at);
+      g.gain.exponentialRampToValueAtTime(0.2, at + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
+      o.connect(g).connect(audio.destination);
+      o.start(at); o.stop(at + 0.18);
+    });
+  } catch { /* no sound on this device */ }
+}
+function goalAlert(f) {
+  if (!favs.has(teamKey(f.home)) && !favs.has(teamKey(f.away))) return;
+  const key = `${f.id}|${f.home.score}-${f.away.score}`;
+  if (told.has(key)) return;
+  told.add(key);
+  const line = `${STR[lang].goal}: ${f.home.name} ${f.home.score}-${f.away.score} ${f.away.name}`;
+  toast(line);
+  if (!alertsOn) return;
+  beep();
+  if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const opts = { body: f.clock || '', icon: new URL('brand/icon-192.png', BASE).href, tag: f.id };
+  // Phones only allow notifications through the service worker; desktops take either.
+  if (navigator.serviceWorker?.controller) navigator.serviceWorker.ready.then((r) => r.showNotification(line, opts)).catch(() => {});
+  else try { new Notification(line, opts); } catch { /* not allowed here */ }
 }
 
 /* ---------- Team search ---------- */
@@ -220,7 +346,7 @@ function buildTeams() {
   const map = new Map();
   const add = (t, l) => { const k = teamKey(t); if (k && !map.has(k)) map.set(k, { k, name: t.name, logo: t.logo, lid: l.id }); };
   for (const l of data.leagues) {
-    if (l.id.startsWith('uefa.')) continue;
+    if (l.kind === 'cup' || l.agg) continue;
     for (const g of l.table) for (const r of g.rows) add(r, l);
   }
   for (const l of data.leagues) for (const m of l.matches) { add(m.home, l); add(m.away, l); }
@@ -245,7 +371,7 @@ async function load() {
   const notice = $('notice');
   if (!$('matches').children.length) $('matches').innerHTML = '<div class="skeleton"></div>'.repeat(8);
   try {
-    const res = await fetch(`data/data.json?d=${new Date().toISOString().slice(0, 13)}`);
+    const res = await fetch(new URL(`data/data.json?d=${new Date().toISOString().slice(0, 13)}`, BASE));
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     data = await res.json();
     buildTeams();
@@ -258,7 +384,9 @@ async function load() {
     if ($('matches').querySelector('.skeleton')) $('matches').innerHTML = '';
   }
   render();
+  focusMatch();
   liveTick();
+  if (data && navigator.onLine === false) toast(STR[lang].offline);
 }
 
 // Light or dark: the head script picks the saved choice (else the device's setting) before first paint.
@@ -291,6 +419,30 @@ document.addEventListener('click', (e) => {
     if (favs.has(n)) document.querySelectorAll('.star[data-fav]').forEach((b) => { if (b.dataset.fav === n) b.classList.add('pop'); });
     return;
   }
+  const mode = e.target.closest('[data-tmode]');
+  if (mode) { tableMode = mode.dataset.tmode; render(); return; }
+  if (e.target.closest('[data-alerts]')) {
+    alertsOn = !alertsOn;
+    try { localStorage.setItem('alerts', alertsOn ? 'on' : 'off'); } catch { /* storage blocked */ }
+    if (alertsOn) {
+      beep(); // the click unlocks sound, and lets the user hear what an alert is
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+      liveTick();
+    }
+    render();
+    return;
+  }
+  const share = e.target.closest('[data-share]');
+  if (share) {
+    const m = shown.get(share.dataset.share);
+    if (!m) return;
+    const url = `${BASE.href}#/m/${encodeURIComponent(m.id)}`;
+    const when = new Intl.DateTimeFormat(lang === 'th' ? 'th-TH-u-ca-gregory' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(m.date));
+    const text = `${m.home.name} v ${m.away.name}, ${when}${m.watch && m.status !== 'ft' ? `, ${m.watch}` : ''}`;
+    if (navigator.share) navigator.share({ title: `${m.home.name} v ${m.away.name}`, text, url }).catch(() => {});
+    else copyText(`${text} ${url}`).then((ok) => toast(ok ? STR[lang].copied : url));
+    return;
+  }
   const openBtn = e.target.closest('.m-open');
   if (openBtn) { toggleDetail(openBtn.closest('.match-item')); return; }
   if (e.target.closest('[data-cal]')) {
@@ -311,7 +463,7 @@ $('q').addEventListener('keydown', (e) => {
 });
 $('search').addEventListener('focusout', () => setTimeout(() => { if (!$('search').contains(document.activeElement)) closeSearch(false); }, 150));
 window.addEventListener('hashchange', () => {
-  closeSearch(true); open.clear(); render(); window.scrollTo({ top: 0 });
+  closeSearch(true); open.clear(); render(); window.scrollTo({ top: 0 }); focusMatch();
   const main = $('matches'); main.classList.remove('swap'); void main.offsetWidth; main.classList.add('swap');
 });
 // The load entrance plays once; after it, re-renders stay still.
@@ -330,6 +482,21 @@ document.addEventListener('error', (e) => {
     img.replaceWith(s);
   }
 }, true);
+
+// Install as an app: the browser says when it is possible; the footer then offers it.
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; $('install').hidden = false; });
+$('install').addEventListener('click', async () => {
+  if (!installEvt) return;
+  installEvt.prompt();
+  await installEvt.userChoice.catch(() => {});
+  installEvt = null;
+  $('install').hidden = true;
+});
+// The service worker keeps the last-loaded pages and data for when there is no signal.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register(new URL('sw.js', BASE)).catch(() => {});
+}
 
 render();
 load();

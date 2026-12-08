@@ -27,6 +27,7 @@ export function espnEvent(ev) {
     if (!t) return null;
     const score = t.score === undefined || t.score === null || t.score === '' ? null : Number(t.score);
     const out = { name: t.team?.shortDisplayName || t.team?.displayName || '?', full: t.team?.displayName || '', logo: espnLogo(t.team?.logo), score: Number.isFinite(score) ? score : null };
+    if (t.team?.id) out.tid = String(t.team.id);
     // ESPN lists form newest first; the site keeps it oldest first.
     if (typeof t.form === 'string' && t.form) out.form = [...t.form.slice(0, 5)].reverse().join('');
     return out;
@@ -66,4 +67,29 @@ export function parseSummary(j) {
   };
   const out = { stats, h: xi('home'), a: xi('away') };
   return out.stats.length || out.h || out.a ? out : null;
+}
+
+// What the season view needs beyond the match itself: the season, the round, and who went through.
+export function espnMeta(ev) {
+  const c = ev.competitions?.[0] || {};
+  const side = (ha) => c.competitors?.find((x) => x.homeAway === ha) || {};
+  const h = side('home'), a = side('away');
+  const single = !c.leg && (c.series?.totalCompetitions || 1) === 1;
+  const adv = h.advance === true ? 'h' : a.advance === true ? 'a' : single && h.winner === true ? 'h' : single && a.winner === true ? 'a' : '';
+  return { sy: ev.season?.year ?? null, rd: String(ev.season?.slug || ''), adv };
+}
+
+// A club's squad with this season's appearances and goals, grouped later by position.
+export function parseRoster(j) {
+  const stat = (a) => {
+    const o = {};
+    for (const c of a.statistics?.splits?.categories || []) for (const x of c.stats || []) o[x.name] = x.value;
+    return o;
+  };
+  const num = (v) => (Number.isFinite(Number(v)) ? Number(v) : null);
+  return (j?.athletes || []).map((a) => {
+    const s = stat(a);
+    return { n: String(a.displayName || '').slice(0, 60), j: String(a.jersey || '').slice(0, 3), age: num(a.age),
+      pos: /^[GDMF]$/.test(a.position?.abbreviation || '') ? a.position.abbreviation : '', apps: num(s.appearances), goals: num(s.totalGoals), assists: num(s.goalAssists) };
+  }).filter((p) => p.n);
 }

@@ -17,6 +17,10 @@ export const STR = {
     noTable: 'เลือกลีกด้านบนเพื่อดูตารางคะแนน', noNews: 'ยังไม่มีข่าวใหม่ของลีกนี้',
     updated: 'อัปเดตล่าสุด', thaiTime: 'เวลาไทย', localTime: 'เวลาตามเครื่องของคุณ',
     loadError: 'โหลดข้อมูลล่าสุดไม่ได้', retry: 'ลองใหม่', leagues: 'เลือกลีก', views: 'มุมมอง',
+    todayTitle: 'โปรแกรมบอลวันนี้', noToday: 'วันนี้ยังไม่มีโปรแกรมการแข่งขัน', h2h: 'พบกันล่าสุด', share: 'แชร์คู่นี้', copied: 'คัดลอกลิงก์แล้ว', highlights: 'หาไฮไลต์ใน YouTube',
+    tAll: 'รวม', tHome: 'เหย้า', tAway: 'เยือน', agg: 'รวม', squad: 'ผู้เล่น', teamScorers: 'ดาวซัลโวของทีม', posG: 'ผู้รักษาประตู', posD: 'กองหลัง', posM: 'กองกลาง', posF: 'กองหน้า', posX: 'อื่น ๆ',
+    player: 'ผู้เล่น', age: 'อายุ', apps: 'ลงเล่น', goals: 'ประตู', noSquad: 'ยังไม่มีรายชื่อผู้เล่นของทีมนี้', loadingSquad: 'กำลังโหลดรายชื่อผู้เล่น',
+    alerts: 'แจ้งเตือนประตู', goal: 'ประตู', install: 'ติดตั้งเป็นแอป', offline: 'ออฟไลน์อยู่ กำลังแสดงข้อมูลที่บันทึกไว้ล่าสุด',
     crestNote: 'ตราสโมสรและชื่อลีกเป็นเครื่องหมายการค้าของเจ้าของ ใช้เพื่อระบุทีมเท่านั้น เว็บนี้ไม่ได้เป็นส่วนหนึ่งของลีกหรือสโมสรใด',
     sources: 'ข้อมูลโปรแกรมจาก ESPN และ TheSportsDB หัวข้อข่าวลิงก์ไปยังต้นทาง',
   },
@@ -35,6 +39,10 @@ export const STR = {
     noTable: 'Pick a league above to see its table.', noNews: 'No recent news for this league.',
     updated: 'Last updated', thaiTime: 'Thai time', localTime: 'your local time',
     loadError: 'Could not load the latest data', retry: 'Try again', leagues: 'Leagues', views: 'Views',
+    todayTitle: "Today's matches", noToday: 'No matches today.', h2h: 'Previous meetings', share: 'Share this match', copied: 'Link copied', highlights: 'Find highlights on YouTube',
+    tAll: 'All', tHome: 'Home', tAway: 'Away', agg: 'agg', squad: 'Squad', teamScorers: 'Team top scorers', posG: 'Goalkeepers', posD: 'Defenders', posM: 'Midfielders', posF: 'Forwards', posX: 'Others',
+    player: 'Player', age: 'Age', apps: 'Apps', goals: 'Goals', noSquad: 'No squad list for this team yet.', loadingSquad: 'Loading the squad',
+    alerts: 'Goal alerts', goal: 'Goal', install: 'Install as an app', offline: 'You are offline. Showing the last saved data.',
     crestNote: 'Club crests and league names are trademarks of their owners, shown only to identify teams. This site is not affiliated with any league or club.',
     sources: 'Fixture data from ESPN and TheSportsDB. Headlines link to the original publisher.',
   },
@@ -59,9 +67,36 @@ const timeOf = (date, tz) => fmt('en', tz, { hour: '2-digit', minute: '2-digit',
 
 export const viewHref = (league, view) => `#/${league}/${view}`;
 
-export function renderLeagueTabs(leagues, current, lang) {
-  const tab = (id, label, logo) => `<a class="league-tab" href="${viewHref(id, 'matches')}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
-  return tab('all', STR[lang].all) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+// href: where a tab leads. The page uses hash links; the build passes real page addresses for search engines.
+export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
+  const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
+  return tab('all', STR[lang].all) + tab('today', STR[lang].today) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+}
+
+// The football day runs from 06:00 to 06:00, so a 02:00 kick-off sits with the evening before it.
+export function todayMatches(matches, now, tz) {
+  const hour = (d) => Number(timeOf(d, tz).slice(0, 2));
+  const day = hour(now) >= 6 ? dayKey(now, tz) : dayKey(now - 86400e3, tz);
+  const next = new Date(Date.parse(`${day}T12:00:00Z`) + 86400e3).toISOString().slice(0, 10);
+  return matches.filter((m) => { const k = dayKey(m.date, tz), h = hour(m.date); return (k === day && h >= 6) || (k === next && h < 6); });
+}
+
+const ROUNDS = {
+  th: { 'first-round': 'รอบแรก', 'second-round': 'รอบสอง', 'third-round': 'รอบสาม', 'fourth-round': 'รอบสี่', 'fifth-round': 'รอบห้า', 'round-of-32': 'รอบ 32 ทีม', 'round-of-16': 'รอบ 16 ทีม',
+    'knockout-round-playoffs': 'รอบเพลย์ออฟ', quarterfinals: 'รอบ 8 ทีม', semifinals: 'รอบรองชนะเลิศ', final: 'รอบชิงชนะเลิศ', 'third-place': 'ชิงอันดับสาม' },
+  en: { quarterfinals: 'Quarter-finals', semifinals: 'Semi-finals', 'knockout-round-playoffs': 'Knockout play-offs', 'third-place': 'Third place' },
+};
+export function roundName(slug, lang) {
+  const t = String(slug || '').replace(/-/g, ' ');
+  return ROUNDS[lang][slug] || t.charAt(0).toUpperCase() + t.slice(1);
+}
+// What a place in the table leads to, in Thai. The feed's own English wording is the fallback.
+export function zoneName(t, lang) {
+  if (lang !== 'th') return t;
+  const map = [[/champions league/i, 'ไปแชมเปียนส์ลีก'], [/europa league/i, 'ไปยูโรปาลีก'], [/conference/i, 'ไปคอนเฟอเรนซ์ลีก'], [/relegation play-?off/i, 'เพลย์ออฟหนีตกชั้น'], [/relegat/i, 'ตกชั้น'],
+    [/eliminat/i, 'ตกรอบ'], [/third-placed/i, 'อันดับสามที่ดีที่สุดเข้ารอบ 16 ทีม'], [/round of 16/i, 'เข้ารอบ 16 ทีม'], [/unseeded/i, 'เพลย์ออฟ (ไม่ใช่ทีมวาง)'], [/seeded/i, 'เพลย์ออฟ (ทีมวาง)'],
+    [/play-?off/i, 'เพลย์ออฟ'], [/promot/i, 'เลื่อนชั้น'], [/quarter/i, 'เข้ารอบ 8 ทีม'], [/qualif|advance/i, 'เข้ารอบต่อไป']];
+  return (map.find(([re]) => re.test(t)) || [0, t])[1];
 }
 
 export function crest(side) {
@@ -99,7 +134,8 @@ function matchRow(m, { lang, tz, now, showLeague, favs }) {
   const score = scored && hs !== null && as !== null
     ? `<div class="m-score"><span class="num">${esc(hs)}</span><span class="m-sep">-</span><span class="num">${esc(as)}</span></div>`
     : '<div class="m-score m-score-none"><span class="m-sep">v</span></div>';
-  const bits = [showLeague && m.league ? `<span class="m-league">${esc(m.league)}</span>` : '', !done && status !== 'canceled' && m.watch ? `<span class="m-watch">${esc(m.watch)}</span>` : ''].join('');
+  const where = [showLeague && m.league ? m.league : '', m.rd ? roundName(m.rd, lang) : ''].filter(Boolean).join(', ');
+  const bits = [where ? `<span class="m-league">${esc(where)}</span>` : '', !done && status !== 'canceled' && m.watch ? `<span class="m-watch">${esc(m.watch)}</span>` : ''].join('');
   const meta = bits ? `<span class="m-meta">${bits}</span>` : '';
   return `<li class="match-item" data-id="${esc(m.id)}"><div class="match is-${status}">
 <div class="m-when"><time datetime="${esc(m.date)}">${timeOf(m.date, tz)}</time>${label ? `<span class="m-status">${esc(label)}</span>` : ''}</div>
@@ -124,13 +160,18 @@ export function renderDetail(m, { lang, favs, sum, state }) {
       extra += `<p class="d-sub">${esc(S.lineups)}</p><div class="d-teams">${xi(sum.h)}${xi(sum.a)}</div>`;
     }
   } else if (state === 'loading') extra = `<p class="d-line d-muted">${esc(S.loading)}</p>`;
-  const body = evs + lines + extra;
-  return `<div class="m-detail"><div class="d-teams">${teamCell(m.home)}${teamCell(m.away)}</div>${body || `<p class="d-line d-muted">${esc(S.noDetail)}</p>`}</div>`;
+  // Previous meetings come with the daily data; a 1 in the last slot means the sides were the other way round.
+  const day = (d) => fmt(lang, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${d}T12:00:00Z`));
+  const h2h = m.h2h?.length ? `<p class="d-sub">${esc(S.h2h)}</p><ol class="d-h2h">${m.h2h.map(([d, hs, as, flip]) => `<li><time datetime="${esc(d)}">${esc(day(d))}</time><span>${esc((flip ? m.away : m.home).name)} <span class="num">${esc(hs)}-${esc(as)}</span> ${esc((flip ? m.home : m.away).name)}</span></li>`).join('')}</ol>` : '';
+  const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${teamKey(m.home)} ${teamKey(m.away)} highlights`)}`;
+  const actions = `<div class="d-actions"><button type="button" class="tool" data-share="${esc(m.id)}">${esc(S.share)}</button>${m.status === 'ft' ? `<a class="tool" href="${esc(yt)}" target="_blank" rel="noopener noreferrer">${esc(S.highlights)}</a>` : ''}</div>`;
+  const body = evs + lines + extra + h2h;
+  return `<div class="m-detail"><div class="d-teams">${teamCell(m.home)}${teamCell(m.away)}</div>${body || `<p class="d-line d-muted">${esc(S.noDetail)}</p>`}${actions}</div>`;
 }
 
 // One sheet: what is coming up first (from today, soonest first), then what has been played
 // (newest first). A finished match shows its score, an upcoming one its kick-off time.
-export function renderMatches(matches, { lang, tz, now, showLeague = false, favs }) {
+export function renderMatches(matches, { lang, tz, now, showLeague = false, favs, emptyText }) {
   const S = STR[lang];
   const today = dayKey(now, tz), tomorrow = dayKey(now + 86400e3, tz), yesterday = dayKey(now - 86400e3, tz);
   const days = new Map();
@@ -140,7 +181,7 @@ export function renderMatches(matches, { lang, tz, now, showLeague = false, favs
     days.get(k).push(m);
   }
   const keys = [...days.keys()].sort();
-  if (!keys.length) return `<div class="empty"><p>${esc(S.noMatches)}</p></div>`;
+  if (!keys.length) return `<div class="empty"><p>${esc(emptyText || S.noMatches)}</p></div>`;
   const day = (k) => {
     const list = days.get(k);
     const rel = k === today ? S.today : k === tomorrow ? S.tomorrow : k === yesterday ? S.yesterday : '';
@@ -155,15 +196,64 @@ export function renderMatches(matches, { lang, tz, now, showLeague = false, favs
     + (past.length ? `<section class="sheet sheet-past"><h2 class="sheet-head">${esc(S.recent)}</h2>${past.map(day).join('')}</section>` : '');
 }
 
-export function renderTable(groups, lang, { favs, hl } = {}) {
+// zones: [{ c, t }] the key to the coloured places. split: home and away tables as rows of
+// [team id, P, W, D, L, GF, GA, Pts]. mode: 'all', 'home' or 'away'.
+export function renderTable(groups, lang, { favs, hl, zones, split, mode = 'all' } = {}) {
   const S = STR[lang];
   if (!groups?.length) return `<div class="empty"><p>${esc(S.noTable)}</p></div>`;
   const signed = (n) => (n > 0 ? `+${n}` : String(n));
-  const hasForm = groups.some((g) => g.rows.some((r) => r.form));
-  return groups.map((g) => `${g.name ? `<h3 class="group-name">${esc(g.name)}</h3>` : ''}<table class="standings${hasForm ? ' has-form' : ''}">
+  const canSplit = groups.length === 1 && split?.home?.length;
+  if (!canSplit) mode = 'all';
+  let shown = groups;
+  if (mode !== 'all') {
+    const base = new Map(groups[0].rows.map((r) => [r.tid, r]));
+    shown = [{ name: '', rows: split[mode].filter((x) => base.has(x[0])).map((x, i) => {
+      const b = base.get(x[0]);
+      return { name: b.name, full: b.full, logo: b.logo, rank: i + 1, p: x[1], w: x[2], d: x[3], l: x[4], gf: x[5], ga: x[6], gd: x[5] - x[6], pts: x[7] };
+    }) }];
+  }
+  const hasForm = shown.some((g) => g.rows.some((r) => r.form));
+  const seg = canSplit ? `<div class="seg" role="group" aria-label="${esc(S.table)}">${[['all', S.tAll], ['home', S.tHome], ['away', S.tAway]].map(([k, t]) => `<button type="button" data-tmode="${k}" aria-pressed="${mode === k}">${esc(t)}</button>`).join('')}</div>` : '';
+  const used = new Set(shown.flatMap((g) => g.rows.map((r) => r.z).filter(Boolean)));
+  const key = used.size && zones?.length ? `<ul class="zones">${zones.filter((z) => used.has(z.c)).map((z) => `<li><span class="zone-key ${esc(z.c)}" aria-hidden="true"></span>${esc(zoneName(z.t, lang))}</li>`).join('')}</ul>` : '';
+  return seg + shown.map((g) => `${g.name ? `<h3 class="group-name">${esc(g.name)}</h3>` : ''}<table class="standings${hasForm ? ' has-form' : ''}">
 <thead><tr><th class="num" scope="col"><span class="visually-hidden">#</span></th><th scope="col">${esc(S.team)}</th><th class="num" scope="col">${esc(S.p)}</th><th class="num wdl" scope="col">${esc(S.w)}</th><th class="num wdl" scope="col">${esc(S.d)}</th><th class="num wdl" scope="col">${esc(S.l)}</th><th class="num" scope="col">${esc(S.gd)}</th><th class="num" scope="col">${esc(S.pts)}</th>${hasForm ? `<th class="form-col" scope="col">${esc(S.form)}</th>` : ''}<th class="fav-col" scope="col"><span class="visually-hidden">${esc(S.follow)}</span></th></tr></thead>
-<tbody>${g.rows.map((r) => { const k = teamKey(r); return `<tr${hl === k ? ' class="is-hl"' : ''}><td class="num rank">${esc(r.rank)}</td><th scope="row"><span class="t-team">${crest(r)}<a class="m-name" href="${teamHref(k)}" title="${esc(k)}">${esc(r.name)}</a></span></th><td class="num">${esc(r.p)}</td><td class="num wdl">${esc(r.w)}</td><td class="num wdl">${esc(r.d)}</td><td class="num wdl">${esc(r.l)}</td><td class="num">${esc(signed(r.gd))}</td><td class="num pts">${esc(r.pts)}</td>${hasForm ? `<td class="form-col">${formMarks(r.form, lang)}</td>` : ''}<td class="fav-col">${starBtn(k, favs, lang)}</td></tr>`; }).join('')}</tbody>
-</table>`).join('');
+<tbody>${g.rows.map((r) => { const k = teamKey(r); return `<tr${hl === k ? ' class="is-hl"' : ''}><td class="num rank${r.z ? ` ${esc(r.z)}` : ''}">${esc(r.rank)}</td><th scope="row"><span class="t-team">${crest(r)}<a class="m-name" href="${teamHref(k)}" title="${esc(k)}">${esc(r.name)}</a></span></th><td class="num">${esc(r.p)}</td><td class="num wdl">${esc(r.w)}</td><td class="num wdl">${esc(r.d)}</td><td class="num wdl">${esc(r.l)}</td><td class="num">${esc(signed(r.gd))}</td><td class="num pts">${esc(r.pts)}</td>${hasForm ? `<td class="form-col">${formMarks(r.form, lang)}</td>` : ''}<td class="fav-col">${starBtn(k, favs, lang)}</td></tr>`; }).join('')}</tbody>
+</table>`).join('') + key;
+}
+
+// The knockout rounds of a cup, latest round first. Each tie shows its legs and who went through.
+export function renderRounds(rounds, lang, tz) {
+  const S = STR[lang];
+  if (!rounds?.length) return '';
+  const day = (d) => fmt(lang, tz, { day: 'numeric', month: 'short' }).format(new Date(d));
+  const tie = (t) => {
+    const played = t.legs.filter((l) => l[1] !== null);
+    const sh = played.reduce((n, l) => n + l[1], 0), sa = played.reduce((n, l) => n + l[2], 0);
+    const settled = played.length === t.legs.length;
+    const w = t.w || (settled && sh !== sa ? (sh > sa ? 'h' : 'a') : '');
+    const legs = t.legs.map((l) => (l[1] === null ? day(l[0]) : `${l[1]}-${l[2]}`)).join(', ');
+    const agg = settled && t.legs.length > 1 ? ` (${S.agg} ${sh}-${sa})` : '';
+    const side = (x, cls) => `<span class="tie-team tie-${cls}${w && w !== cls ? ' is-lost' : ''}">${cls === 'a' ? crest(x) : ''}<span class="m-name" title="${esc(x.name)}">${esc(x.name)}</span>${cls === 'h' ? crest(x) : ''}</span>`;
+    return `<li>${side(t.h, 'h')}<span class="tie-score">${esc(legs + agg)}</span>${side(t.a, 'a')}</li>`;
+  };
+  return [...rounds].reverse().map((r) => `<h3 class="group-name">${esc(roundName(r.slug, lang))}</h3><ul class="ties">${r.ties.map(tie).join('')}</ul>`).join('');
+}
+
+// A club's squad by position, with this season's appearances and goals, and its top scorers first.
+export function renderSquad(list, lang, state) {
+  const S = STR[lang];
+  if (state === 'loading') return `<p class="d-muted">${esc(S.loadingSquad)}</p>`;
+  if (!list?.length) return `<div class="empty"><p>${esc(S.noSquad)}</p></div>`;
+  const top = list.filter((p) => p.goals > 0).sort((a, b) => b.goals - a.goals || (a.apps ?? 99) - (b.apps ?? 99)).slice(0, 5);
+  const scorers = top.length ? `<h3 class="group-name">${esc(S.teamScorers)}</h3><ol class="leaders">${top.map((p, i) => `<li><span class="l-rank">${i + 1}</span><span class="l-name">${esc(p.n)}</span><span class="l-val">${esc(p.goals)}</span></li>`).join('')}</ol>` : '';
+  const v = (x) => (x === null || x === undefined ? '' : esc(x));
+  const body = ['G', 'D', 'M', 'F', ''].map((pos) => {
+    const rows = list.filter((p) => p.pos === pos);
+    if (!rows.length) return '';
+    return `<tbody><tr class="pos-row"><th colspan="5" scope="rowgroup">${esc(S[`pos${pos || 'X'}`])}</th></tr>${rows.map((p) => `<tr><td class="num">${v(p.j)}</td><th scope="row">${esc(p.n)}</th><td class="num">${v(p.age)}</td><td class="num">${v(p.apps)}</td><td class="num">${v(p.goals)}</td></tr>`).join('')}</tbody>`;
+  }).join('');
+  return `${scorers}<table class="squad"><thead><tr><th class="num" scope="col"><span class="visually-hidden">#</span></th><th scope="col">${esc(S.player)}</th><th class="num" scope="col">${esc(S.age)}</th><th class="num" scope="col">${esc(S.apps)}</th><th class="num" scope="col">${esc(S.goals)}</th></tr></thead>${body}</table>`;
 }
 
 export function renderLeaders(leaders, lang) {
@@ -173,12 +263,13 @@ export function renderLeaders(leaders, lang) {
 }
 
 // Page-head tools: follow a team, and take the fixtures into a calendar.
-export function renderTools({ lang, calFile, subUrl, blob, team, favs }) {
+export function renderTools({ lang, calFile, subUrl, blob, team, favs, alerts }) {
   const S = STR[lang], out = [];
   if (team) out.push(`<button type="button" class="btn btn-follow" data-fav="${esc(team)}" aria-pressed="${!!favs?.has(team)}">${esc(favs?.has(team) ? S.following : S.follow)}</button>`);
   if (calFile) out.push(`<a class="tool" href="${esc(calFile)}" download>${esc(S.cal)}</a>`);
   if (subUrl) out.push(`<a class="tool" href="${esc(subUrl)}">${esc(S.calSub)}</a>`);
   if (blob) out.push(`<button type="button" class="tool" data-cal>${esc(S.cal)}</button>`);
+  if (alerts !== undefined) out.push(`<button type="button" class="btn btn-follow" data-alerts aria-pressed="${!!alerts}">${esc(S.alerts)}</button>`);
   return out.join('');
 }
 

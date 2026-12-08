@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data index.html cal
+          git add -A data index.html cal sitemap.xml robots.txt pages.txt $(cat pages.txt)
           git diff --cached --quiet || git commit -m "Daily data update"
           git push
 
@@ -50,7 +50,9 @@ jobs:
           mkdir -p _site/data
           cp index.html styles.css tokens.css base.css app.js render.js espn.js _site/
           cp -r cal brand _site/
-          cp manifest.webmanifest _site/
+          cp manifest.webmanifest sw.js sitemap.xml robots.txt _site/
+          # One folder per league page, plus the today page (the list is written by the build)
+          for d in $(cat pages.txt); do cp -r "$d" _site/; done
           cp data/data.json _site/data/
 
       - uses: actions/configure-pages@v5
