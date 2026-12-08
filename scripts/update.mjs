@@ -5,7 +5,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, newsFor, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, newsFor, STR } from '../render.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_FILE = path.join(ROOT, 'data', 'data.json');
@@ -300,7 +300,9 @@ async function build(data) {
   };
   put('leagues', renderLeagueTabs(data.leagues, lg.id, lang));
   put('title', lg.th);
-  put('matches', renderMatches(lg.matches, { lang, tz, now }));
+  const label = data.watch?.leagues?.[lg.id]?.label;
+  put('matches', renderMatches(lg.matches.map((m) => ({ ...m, watch: label })), { lang, tz, now }));
+  put('watch', renderWatch(data.watch, lg.id, data.leagues, lang));
   put('table', renderTable(lg.table, lang));
   put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
   put('updated', renderUpdated(data.updated, { lang, tz }) + ` (${STR[lang].thaiTime})`);
@@ -317,5 +319,9 @@ if (!buildOnly) {
   await writeFile(DATA_FILE, JSON.stringify(data));
 }
 if (!data) throw new Error('no data to build from');
+// watch.json is edited by hand; fold it into the data file on every run so the page gets it.
+try { const w = JSON.parse(await readFile(path.join(ROOT, 'watch.json'), 'utf8')); data.watch = { checked: w.checked, leagues: w.leagues }; }
+catch (e) { log(`  watch.json: ${e.message}`); }
+await writeFile(DATA_FILE, JSON.stringify(data));
 await build(data);
 log(`done: ${data.leagues.reduce((n, l) => n + l.matches.length, 0)} matches, ${data.news.length} headlines`);

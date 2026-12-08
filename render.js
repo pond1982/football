@@ -3,7 +3,7 @@
 
 export const STR = {
   th: {
-    all: 'ทุกลีก', matches: 'โปรแกรมและผล', recent: 'ผลที่ผ่านมา', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
+    all: 'ทุกลีก', matches: 'โปรแกรมและผล', watch: 'ดูที่ไหน', paid: 'ต้องสมัครสมาชิก', free: 'ดูฟรี', someFree: 'ฟรีบางคู่', checked: 'ตรวจสอบล่าสุด', watchCaveat: 'ช่องและแพ็กเกจเปลี่ยนได้ ตรวจกับผู้ให้บริการก่อนสมัคร', noWatch: 'ยังไม่มีข้อมูลช่องถ่ายทอดของลีกนี้', recent: 'ผลที่ผ่านมา', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
     today: 'วันนี้', tomorrow: 'พรุ่งนี้', yesterday: 'เมื่อวาน',
     ft: 'จบ', aet: 'ต่อเวลา', pens: 'จุดโทษ', postponed: 'เลื่อน', canceled: 'ยกเลิก', live: 'กำลังแข่ง', awaiting: 'รอผล',
     team: 'ทีม', p: 'แข่ง', w: 'ชนะ', d: 'เสมอ', l: 'แพ้', gd: 'ได้เสีย', pts: 'แต้ม',
@@ -16,7 +16,7 @@ export const STR = {
     sources: 'ข้อมูลโปรแกรมจาก ESPN และ TheSportsDB หัวข้อข่าวลิงก์ไปยังต้นทาง',
   },
   en: {
-    all: 'All leagues', matches: 'Matches', recent: 'Recent results', fixtures: 'Fixtures', results: 'Results', table: 'Table', news: 'News',
+    all: 'All leagues', matches: 'Matches', watch: 'Where to watch', paid: 'Subscription', free: 'Free', someFree: 'Some free', checked: 'Last checked', watchCaveat: 'Channels and packages change. Check with the provider before subscribing.', noWatch: 'No broadcast information for this league yet.', recent: 'Recent results', fixtures: 'Fixtures', results: 'Results', table: 'Table', news: 'News',
     today: 'Today', tomorrow: 'Tomorrow', yesterday: 'Yesterday',
     ft: 'FT', aet: 'AET', pens: 'Pens', postponed: 'Postponed', canceled: 'Cancelled', live: 'Live', awaiting: 'Awaiting result',
     team: 'Team', p: 'P', w: 'W', d: 'D', l: 'L', gd: 'GD', pts: 'Pts',
@@ -72,9 +72,11 @@ function matchRow(m, { lang, tz, now, showLeague }) {
   const score = done
     ? `<div class="m-score"><span class="num">${esc(hs)}</span><span class="m-sep">-</span><span class="num">${esc(as)}</span></div>`
     : '<div class="m-score m-score-none"><span class="m-sep">v</span></div>';
+  const bits = [showLeague && m.league ? `<span class="m-league">${esc(m.league)}</span>` : '', !done && status !== 'canceled' && m.watch ? `<span class="m-watch">${esc(m.watch)}</span>` : ''].join('');
+  const meta = bits ? `<span class="m-meta">${bits}</span>` : '';
   return `<li class="match is-${status}">
 <div class="m-when"><time datetime="${esc(m.date)}">${timeOf(m.date, tz)}</time>${label ? `<span class="m-status">${esc(label)}</span>` : ''}</div>
-${team(m.home, 'home')}${score}${team(m.away, 'away')}${showLeague ? `<span class="m-league">${esc(m.league || '')}</span>` : ''}
+${team(m.home, 'home')}${score}${team(m.away, 'away')}${meta}
 </li>`;
 }
 
@@ -137,4 +139,20 @@ export function renderNews(items, { lang, now }) {
 
 export function renderUpdated(ts, { lang, tz }) {
   return `${esc(STR[lang].updated)} <time datetime="${esc(ts)}">${esc(fmt(lang, tz, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(ts)))}</time>`;
+}
+
+// The "where to watch" guide. `watch` is the hand-maintained watch.json; `league` is one league's
+// entry, or null for the all-leagues view, which lists every league's broadcaster in short.
+export function renderWatch(watch, league, leagues, lang) {
+  const S = STR[lang];
+  if (!watch?.leagues) return `<div class="empty"><p>${esc(S.noWatch)}</p></div>`;
+  const tag = (k) => `<span class="watch-tag${k === 'paid' ? '' : ' is-free'}">${esc(k === 'free' ? S.free : k === 'some-free' ? S.someFree : S.paid)}</span>`;
+  const checked = `<p class="watch-checked">${esc(S.checked)} <time datetime="${esc(watch.checked)}">${esc(fmt(lang, 'UTC', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(watch.checked)))}</time>. ${esc(S.watchCaveat)}</p>`;
+  if (league === 'all') {
+    return `<ul class="watch">${leagues.filter((l) => watch.leagues[l.id]).map((l) => `<li><span class="watch-name">${esc(lang === 'th' ? l.th : l.name)}</span><span class="watch-where">${esc(watch.leagues[l.id].label)}</span></li>`).join('')}</ul>${checked}`;
+  }
+  const w = watch.leagues[league];
+  if (!w) return `<div class="empty"><p>${esc(S.noWatch)}</p></div>`;
+  const name = (x) => esc(lang === 'en' && x.en ? x.en : x.name);
+  return `<ul class="watch">${w.where.map((x) => `<li>${safeUrl(x.url) ? `<a class="watch-name" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${name(x)}</a>` : `<span class="watch-name">${name(x)}</span>`}${tag(x.kind)}</li>`).join('')}</ul><p class="watch-note">${esc(lang === 'th' ? w.th : w.en)}</p>${checked}`;
 }

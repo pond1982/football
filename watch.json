@@ -1,0 +1,69 @@
+{
+  "_readme": "Hand-maintained: where each league is shown in Thailand. Edit this file when rights change, set 'checked' to the date you verified it, then push. kind is 'paid', 'free' or 'some-free'.",
+  "checked": "2026-12-08",
+  "leagues": {
+    "eng.1": {
+      "label": "MONOMAX",
+      "where": [
+        { "name": "MONOMAX", "url": "https://www.monomax.me/", "kind": "paid" },
+        { "name": "MONOMAX SPORTS TV (ช่อง 29)", "en": "MONOMAX SPORTS TV (channel 29)", "kind": "some-free" }
+      ],
+      "th": "ทุกคู่ถ่ายทอดสดทาง MONOMAX ลูกค้า AIS สมัครแพ็กเกจผ่าน AIS PLAY ได้ บางคู่ถ่ายทางทีวีดิจิทัลช่อง 29 ด้วย",
+      "en": "Every match is live on MONOMAX. AIS customers can subscribe through AIS PLAY. Some matches are also on digital TV channel 29."
+    },
+    "esp.1": {
+      "label": "beIN SPORTS",
+      "where": [
+        { "name": "beIN SPORTS", "url": "https://now.truevisions.co.th/", "kind": "paid" },
+        { "name": "PPTV HD 36", "url": "https://www.pptvhd36.com/", "kind": "some-free" }
+      ],
+      "th": "ถ่ายทอดสดทาง beIN SPORTS (ดูผ่าน TrueVisions NOW) และ PPTV HD ช่อง 36 ถ่ายทอดสดให้ดูฟรีบางคู่",
+      "en": "Live on beIN SPORTS (through TrueVisions NOW). PPTV HD channel 36 shows selected matches free."
+    },
+    "ger.1": {
+      "label": "AIS PLAY",
+      "where": [{ "name": "AIS PLAY", "url": "https://www.ais.th/playall", "kind": "paid" }],
+      "th": "ถ่ายทอดสดครบทุกคู่ทาง AIS PLAY ด้วยแพ็กเกจ PLAY ALL",
+      "en": "Every match is live on AIS PLAY with the PLAY ALL package."
+    },
+    "ita.1": {
+      "label": "True Premier Football",
+      "where": [{ "name": "True Premier Football", "url": "https://now.truevisions.co.th/", "kind": "paid" }],
+      "th": "ถ่ายทอดสดทางช่อง True Premier Football ของ TrueVisions",
+      "en": "Live on TrueVisions' True Premier Football channels."
+    },
+    "fra.1": {
+      "label": "MONOMAX",
+      "where": [{ "name": "MONOMAX", "url": "https://www.monomax.me/", "kind": "paid" }],
+      "th": "ถ่ายทอดสดทาง MONOMAX",
+      "en": "Live on MONOMAX."
+    },
+    "uefa.champions": {
+      "label": "beIN SPORTS",
+      "where": [{ "name": "beIN SPORTS", "url": "https://now.truevisions.co.th/", "kind": "paid" }],
+      "th": "ถ่ายทอดสดทาง beIN SPORTS (ดูผ่าน TrueVisions NOW) ฤดูกาลหน้าจะย้ายไป AIS PLAY",
+      "en": "Live on beIN SPORTS (through TrueVisions NOW). Moves to AIS PLAY next season."
+    },
+    "uefa.europa": {
+      "label": "beIN SPORTS",
+      "where": [{ "name": "beIN SPORTS", "url": "https://now.truevisions.co.th/", "kind": "paid" }],
+      "th": "ถ่ายทอดสดทาง beIN SPORTS (ดูผ่าน TrueVisions NOW) ฤดูกาลหน้าจะย้ายไป AIS PLAY",
+      "en": "Live on beIN SPORTS (through TrueVisions NOW). Moves to AIS PLAY next season."
+    },
+    "tha.1": {
+      "label": "AIS PLAY, MONOMAX",
+      "where": [
+        { "name": "AIS PLAY", "url": "https://www.ais.th/playall", "kind": "paid" },
+        { "name": "MONOMAX", "url": "https://www.monomax.me/", "kind": "paid" }
+      ],
+      "th": "ถ่ายทอดสดทุกคู่ทาง AIS PLAY (แพ็กเกจ PLAY ALL) และ MONOMAX",
+      "en": "Every match is live on AIS PLAY (PLAY ALL package) and MONOMAX."
+    },
+    "jpn.1": {
+      "label": "BG SPORTS",
+      "where": [{ "name": "BG SPORTS (YouTube)", "url": "https://www.youtube.com/@bgsports-official", "kind": "paid" }],
+      "th": "ถ่ายทอดสดบางคู่ทางช่อง YouTube BG SPORTS สำหรับสมาชิกของช่อง",
+      "en": "Selected matches are live on the BG SPORTS YouTube channel for channel members."
+    }
+  }
+}

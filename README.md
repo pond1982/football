@@ -33,3 +33,7 @@ Add an entry to `LEAGUES` at the top of `scripts/update.mjs`. For ESPN the `id` 
 ## Crests and photos
 
 Club crests are loaded from the data providers' servers, not stored in this repository. They are trademarks of the clubs, shown only to identify teams. No player or match photos are used.
+
+## Where to watch
+
+`watch.json` lists who shows each league in Thailand. It is edited by hand: when rights change, update the league entry, set `checked` to the date you verified it, and push. The daily job folds it into `data/data.json`.

@@ -1,6 +1,6 @@
-import { STR, renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, newsFor, viewHref } from './render.js';
+import { STR, renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, newsFor, viewHref } from './render.js';
 
-const VIEWS = ['matches', 'table', 'news'];
+const VIEWS = ['matches', 'watch', 'table', 'news'];
 const $ = (id) => document.getElementById(id);
 const wide = window.matchMedia('(min-width: 64rem)');
 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -40,14 +40,16 @@ function render() {
   const now = Date.now();
   const lg = data.leagues.find((l) => l.id === league);
   const name = (l) => (lang === 'th' ? l.th : l.name);
-  const matches = lg ? lg.matches : data.leagues
-    .flatMap((l) => l.matches.map((m) => ({ ...m, league: name(l) })))
+  const label = (id) => data.watch?.leagues?.[id]?.label;
+  const matches = lg ? lg.matches.map((m) => ({ ...m, watch: label(lg.id) })) : data.leagues
+    .flatMap((l) => l.matches.map((m) => ({ ...m, league: name(l), watch: label(l.id) })))
     .sort((a, b) => a.date.localeCompare(b.date));
 
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, league, lang);
   $('title').textContent = lg ? name(lg) : S.all;
   document.title = `${lg ? name(lg) : S.all}: ${S.fixtures}, ${S.results}, ${S.table}`;
   $('matches').innerHTML = renderMatches(matches, { lang, tz, now, showLeague: !lg });
+  $('watch').innerHTML = renderWatch(data.watch, league, data.leagues, lang);
   $('table').innerHTML = renderTable(lg ? lg.table : [], lang);
   $('news').innerHTML = renderNews(newsFor(data.news, league, lang), { lang, now });
   $('updated').innerHTML = `${renderUpdated(data.updated, { lang })} (${tz === 'Asia/Bangkok' ? S.thaiTime : S.localTime})`;
