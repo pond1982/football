@@ -7,7 +7,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, teamKey, toICS, newsFor, esc, STR } from '../render.js';
+import { renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch, renderLeaders, renderTools, renderRounds, todayMatches, recentResults, pageWords, teamKey, toICS, newsFor, esc, STR } from '../render.js';
 import { ESPN, iso, httpUrl, espnLogo, espnEvent, espnMeta } from '../espn.js';
 import { addPreviews } from './preview.mjs';
 
@@ -463,8 +463,6 @@ async function build(data) {
       put('table', lg.table.length || !lg.rounds?.length ? renderTable(lg.table, lang, { zones: lg.zones, split: lg.split }) : '');
       put('rounds', renderRounds(lg.rounds, lang, tz));
       put('news', renderNews(newsFor(data.news, lg.id, lang), { lang, now }));
-      title = `${lg.th} (${lg.name}): โปรแกรม ผลบอล ตารางคะแนน ดูช่องไหน | เปิดบอล`;
-      desc = `โปรแกรม${lg.th}เรียงตามวัน เวลาไทย พร้อมผลบอล ตารางคะแนน ดาวซัลโว และช่องถ่ายทอดสด อัปเดตทุกวัน`;
       url = `${SITE}${lg.slug}/`;
     } else {
       const seen = new Set(data.leagues.filter((l) => !l.agg).flatMap((l) => l.matches.map((m) => m.id)));
@@ -481,15 +479,11 @@ async function build(data) {
       put('table', renderTable([], lang));
       put('rounds', '');
       put('news', renderNews(newsFor(data.news, 'all', lang), { lang, now }));
-      title = 'โปรแกรมบอลวันนี้ เวลาไทย ทุกลีก พร้อมช่องถ่ายทอดสด | เปิดบอล';
-      desc = 'โปรแกรมบอลวันนี้ถึงเช้าพรุ่งนี้ เวลาไทย รวมทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมช่องถ่ายทอดสด';
       url = SITE; // the home page shows the same thing, so it is the canonical address
-      if (res) {
-        title = 'ผลบอลเมื่อคืน ผลบอลล่าสุดทุกลีก เวลาไทย | เปิดบอล';
-        desc = 'ผลบอลเมื่อคืนและผลบอลล่าสุดทุกลีก พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย เวลาไทย อัปเดตทุกเช้า';
-        url = `${SITE}results/`;
-      }
+      if (res) url = `${SITE}results/`;
     }
+    ({ title, desc } = pageWords(scope, lg, lang));
+    put('lede', esc(pageWords(scope, lg, lang).lede));
     // Structured data: what the site is, where this page sits, and the matches still to be played,
     // so a search engine can read fixtures as events.
     const ld = [{ '@type': 'WebSite', '@id': `${SITE}#site`, name: 'เปิดบอล', alternateName: 'Perd Ball', url: SITE, inLanguage: 'th', description: 'โปรแกรมบอล ผลบอล ตารางคะแนน และช่องถ่ายทอดสด เวลาไทย' }];
@@ -504,13 +498,13 @@ async function build(data) {
     put('ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>`);
     html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
     html = html.replace(/<nav class="views"[\s\S]*?<\/nav>/, (nav) => nav.replace(/#\/[^/"]+\//g, `#/${scope}/`));
-    if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
-    // A page one folder down: its own title and address, and every relative link stepped up a level.
-    html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}">`)
-      .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
+    html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${esc(title)}"`)
       .replace(/(<meta name="description" content=")[^"]*"/, `$1${esc(desc)}"`)
-      .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`)
+      .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${esc(desc)}"`);
+    if (!sub) return html.replace(/<html lang="th"[^>]*>/, '<html lang="th">');
+    // A page one folder down: its own address, and every relative link stepped up a level.
+    html = html.replace(/<html lang="th"[^>]*>/, `<html lang="th" data-scope="${esc(scope)}">`)
       .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/(<meta property="og:url" content=")[^"]*"/, `$1${esc(url)}"`)
       .replace(/\b(href|src)="(?!https?:|#|data:|mailto:|webcal:|\/)([^"]*)"/g, '$1="../$2"');

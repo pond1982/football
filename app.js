@@ -1,6 +1,6 @@
 import { STR, esc, crest, teamKey, teamHref, viewHref, newsFor, toICS,
   renderLeagueTabs, renderMatches, renderTable, renderNews, renderUpdated, renderWatch,
-  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults } from './render.js';
+  renderLeaders, renderDetail, renderTools, renderFavChips, renderRounds, renderSquad, todayMatches, recentResults, pageWords } from './render.js';
 import { ESPN, espnEvent, parseSummary, parseRoster } from './espn.js';
 
 const BRAND = 'เปิดบอล';
@@ -129,7 +129,10 @@ function render() {
   // Tabs link to each league's real page (for search engines); a click still switches in place.
   $('leagues').innerHTML = renderLeagueTabs(data.leagues, scope, lang, (id) => new URL(id === 'today' ? '.' : id === 'results' ? 'results/' : `${data.leagues.find((l) => l.id === id)?.slug || '.'}/`, BASE).href);
   $('title').textContent = title;
-  document.title = scope === 'today' || scope === 'results' ? `${title} | ${BRAND}` : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
+  const words = pageWords(scope, lg, lang, BRAND);
+  document.title = words ? words.title : `${title}: ${S.fixtures}, ${S.results}, ${S.table} | ${BRAND}`;
+  $('lede').textContent = words ? words.lede : '';
+  $('lede').hidden = !words;
   pageView(document.title);
   const upcoming = matches.some((m) => new Date(m.date).getTime() > now);
   $('tools').innerHTML = renderTools({

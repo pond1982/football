@@ -8,7 +8,7 @@ export const STR = {
     form: 'ฟอร์ม', fW: 'ช', fD: 'ส', fL: 'พ', scorers: 'ดาวซัลโว', assists: 'แอสซิสต์',
     cal: 'เพิ่มลงปฏิทิน', calSub: 'ติดตามปฏิทินอัตโนมัติ', details: 'รายละเอียด', lineups: 'ผู้เล่นตัวจริง', venue: 'สนาม',
     pen: 'จุดโทษ', og: 'เข้าประตูตัวเอง', rc: 'ใบแดง', loading: 'กำลังโหลดรายละเอียด', noDetail: 'ยังไม่มีรายละเอียดของคู่นี้',
-    possessionPct: 'ครองบอล (%)', totalShots: 'ยิง', shotsOnTarget: 'ยิงตรงกรอบ', wonCorners: 'เตะมุม', foulsCommitted: 'ฟาวล์', yellowCards: 'ใบเหลือง', matches: 'โปรแกรมและผล', watch: 'ดูที่ไหน', paid: 'ต้องสมัครสมาชิก', free: 'ดูฟรี', someFree: 'ฟรีบางคู่', checked: 'ตรวจสอบล่าสุด', watchCaveat: 'ช่องและแพ็กเกจเปลี่ยนได้ ตรวจกับผู้ให้บริการก่อนสมัคร', noWatch: 'ยังไม่มีข้อมูลช่องถ่ายทอดของลีกนี้', recent: 'ผลที่ผ่านมา', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
+    possessionPct: 'ครองบอล (%)', totalShots: 'ยิง', shotsOnTarget: 'ยิงตรงกรอบ', wonCorners: 'เตะมุม', foulsCommitted: 'ฟาวล์', yellowCards: 'ใบเหลือง', matches: 'โปรแกรมและผล', watch: 'ดูช่องไหน', paid: 'ต้องสมัครสมาชิก', free: 'ดูฟรี', someFree: 'ฟรีบางคู่', checked: 'ตรวจสอบล่าสุด', watchCaveat: 'ช่องและแพ็กเกจเปลี่ยนได้ ตรวจกับผู้ให้บริการก่อนสมัคร', noWatch: 'ยังไม่มีข้อมูลช่องถ่ายทอดของลีกนี้', recent: 'ผลที่ผ่านมา', fixtures: 'โปรแกรม', results: 'ผลบอล', table: 'ตารางคะแนน', news: 'ข่าว',
     today: 'วันนี้', tomorrow: 'พรุ่งนี้', yesterday: 'เมื่อวาน',
     ft: 'จบ', aet: 'ต่อเวลา', pens: 'จุดโทษ', postponed: 'เลื่อน', canceled: 'ยกเลิก', live: 'กำลังแข่ง', awaiting: 'รอผล',
     team: 'ทีม', p: 'แข่ง', w: 'ชนะ', d: 'เสมอ', l: 'แพ้', gd: 'ได้เสีย', pts: 'แต้ม',
@@ -74,6 +74,43 @@ export const viewHref = (league, view) => `#/${league}/${view}`;
 export function renderLeagueTabs(leagues, current, lang, href = (id) => viewHref(id, 'matches')) {
   const tab = (id, label, logo) => `<a class="league-tab" href="${esc(href(id))}" data-route="${esc(viewHref(id, 'matches'))}"${id === current ? ' aria-current="page"' : ''}>${safeUrl(logo) ? `<img class="league-logo" src="${esc(logo)}" alt="" width="24" height="24" decoding="async">` : ''}${esc(label)}</a>`;
   return tab('today', STR[lang].today) + tab('results', STR[lang].lastNight) + leagues.map((l) => tab(l.id, lang === 'th' ? l.th : l.name, l.logo)).join('');
+}
+
+// Other names people search a competition by.
+const AKA = { 'eng.1': 'พรีเมียร์ลีกอังกฤษ', 'esp.1': 'ลาลีกา สเปน', 'ger.1': 'บุนเดสลีกา เยอรมัน', 'ita.1': 'กัลโช่ เซเรีย อา อิตาลี', 'fra.1': 'ลีกเอิง ฝรั่งเศส',
+  'uefa.champions': 'ยูฟ่า แชมเปียนส์ลีก ยูซีแอล', 'uefa.europa': 'ยูฟ่า ยูโรปาลีก', 'eng.fa': 'เอฟเอ คัพ อังกฤษ', 'eng.league_cup': 'คาราบาว คัพ ลีกคัพอังกฤษ',
+  'tha.1': 'ไทยลีก 1', 'tha.nt': 'ทีมชาติไทย ช้างศึก', 'afc.champions': 'เอเอฟซี แชมเปียนส์ลีก อีลิท ACL', 'afc.asian.cup': 'เอเชียน คัพ 2027', 'jpn.1': 'เจลีก ญี่ปุ่น J1' };
+
+// What a page says about itself: the browser title, the description for search results and the
+// line under the heading. The build and the page both use it, so a search engine reads the same
+// words either way. scope: 'today', 'results' or a league id (with lg). Other scopes return null.
+export function pageWords(scope, lg, lang, brand = 'เปิดบอล') {
+  const th = lang === 'th';
+  if (scope === 'today') return th
+    ? { title: `โปรแกรมบอลวันนี้ ตารางบอลวันนี้ ผลบอลสด ดูบอลช่องไหน | ${brand}`,
+      desc: 'โปรแกรมบอลวันนี้และตารางบอลคืนนี้ทุกลีก เวลาไทย พร้อมผลบอลสด ตารางคะแนน และช่องถ่ายทอดสด พรีเมียร์ลีก ลาลีกา แชมเปียนส์ลีก ไทยลีก ทีมชาติไทย ดูบอลช่องไหนเช็กได้ที่นี่',
+      lede: 'ตารางบอลวันนี้และโปรแกรมบอลคืนนี้ทุกลีก เวลาไทย พร้อมผลบอลสดและช่องถ่ายทอดสดว่าดูบอลช่องไหน' }
+    : { title: `Today's football fixtures, live scores and Thai TV channels | ${brand}`,
+      desc: "Today's football fixtures in Thai time for every league, with live scores, tables and where to watch in Thailand.",
+      lede: "Today's fixtures in every league, with live scores and where to watch in Thailand." };
+  if (scope === 'results') return th
+    ? { title: `ผลบอลเมื่อคืน ผลบอลล่าสุด ผลบอลวันนี้ทุกลีก | ${brand}`,
+      desc: 'ผลบอลเมื่อคืน ผลบอลล่าสุดและผลบอลวันนี้ทุกลีก พรีเมียร์ลีก ลาลีกา บุนเดสลีกา เซเรีย อา แชมเปียนส์ลีก ไทยลีก และทีมชาติไทย พร้อมสกอร์ ผู้ทำประตู และสถิติของแต่ละคู่',
+      lede: 'ผลบอลเมื่อคืนและผลบอลล่าสุดทุกลีก กดที่แต่ละคู่เพื่อดูผู้ทำประตูและสถิติ' }
+    : { title: `Last night's football results and latest scores | ${brand}`,
+      desc: "Last night's football results and the latest scores from every league, with scorers and match stats.",
+      lede: "Last night's results and the latest scores. Open a match for scorers and stats." };
+  if (!lg) return null;
+  const tbl = lg.table?.length ? (th ? 'ตารางคะแนน' : 'table') : (th ? 'สายการแข่งขัน' : 'draw');
+  const top = lg.leaders?.scorers?.length || lg.leaders?.goals?.length || (Array.isArray(lg.leaders) && lg.leaders.length);
+  const sc = top ? (th ? ' ดาวซัลโว' : ', top scorers') : '';
+  if (!th) return { title: `${lg.name}: fixtures, results, ${tbl} and Thai TV channels | ${brand}`,
+    desc: `${lg.name} fixtures in Thai time, with results, the ${tbl}${sc} and where to watch in Thailand.`,
+    lede: `${lg.name} fixtures, results, ${tbl}${sc} and where to watch in Thailand.` };
+  const aka = AKA[lg.id] || lg.th;
+  return { title: `${lg.th}: โปรแกรมบอล ผลบอล ${tbl} ถ่ายทอดสดช่องไหน | ${brand}`,
+    desc: `โปรแกรม${aka} (${lg.name}) เรียงตามวัน เวลาไทย พร้อมผลบอล${lg.th}ล่าสุด ${tbl}${sc} และช่องถ่ายทอดสดในไทย อัปเดตทุกวัน`,
+    lede: `โปรแกรม${aka} ผลบอลล่าสุด ${tbl}${sc} และช่องถ่ายทอดสด เวลาไทย` };
 }
 
 // The football day runs from 06:00 to 06:00, so a 02:00 kick-off sits with the evening before it.
