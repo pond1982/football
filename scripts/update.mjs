@@ -539,11 +539,13 @@ async function build(data) {
         ...(teamInfo.side ? { memberOf: { '@type': 'SportsOrganization', name: teamInfo.side.name } } : {}) });
     }
     if (lg) ld.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'เปิดบอล', item: SITE }, { '@type': 'ListItem', position: 2, name: lg.th, item: url }] });
-    for (const m of listed.filter((x) => x.status === 'sched' && new Date(x.date).getTime() > now).slice(0, 30)) {
+    // Google requires a location on every Event, so matches without a known venue are left out. The competition goes in
+    // the description, not in a nested superEvent: Google checks a nested event as an event of its own and rejects it.
+    for (const m of listed.filter((x) => x.status === 'sched' && x.venue && new Date(x.date).getTime() > now).slice(0, 30)) {
       const team = (t) => ({ '@type': 'SportsTeam', name: teamKey(t) });
       ld.push({ '@type': 'SportsEvent', name: `${teamKey(m.home)} v ${teamKey(m.away)}`, sport: 'Soccer', startDate: m.date, eventStatus: 'https://schema.org/EventScheduled',
         eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', homeTeam: team(m.home), awayTeam: team(m.away), competitor: [team(m.home), team(m.away)],
-        ...(m.venue ? { location: { '@type': 'Place', name: m.venue } } : {}), ...(m.league ? { superEvent: { '@type': 'SportsEvent', name: m.league } } : {}), url });
+        location: { '@type': 'Place', name: m.venue }, ...(m.league ? { description: `${teamKey(m.home)} v ${teamKey(m.away)}, ${m.league}` } : {}), url });
     }
     put('ld', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>`);
     html = html.replace(/href="styles\.css(\?v=\w+)?"/, `href="styles.css?v=${v}"`).replace(/src="app\.js(\?v=\w+)?"/, `src="app.js?v=${v}"`);
