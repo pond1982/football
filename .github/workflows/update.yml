@@ -2,9 +2,10 @@ name: Update data and deploy
 
 on:
   schedule:
-    # 23:30 UTC = 06:30 in Bangkok, after the European evening matches have finished.
-    # To update more often, add more cron lines (for example '30 5,11,17,23 * * *').
-    - cron: '30 23 * * *'
+    # Times are UTC. 23:30 UTC = 06:30 in Bangkok, after the European evening matches have finished.
+    # GitHub sometimes delays or skips scheduled runs, so later runs at 09:30, 13:30 and 19:30 Bangkok
+    # (02:30, 06:30, 12:30 UTC) act as backups and also pick up Asian and early European results.
+    - cron: '30 23,2,6,12 * * *'
   workflow_dispatch:
   push:
     branches: [main]
