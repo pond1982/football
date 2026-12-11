@@ -980,11 +980,6 @@
   },
   "headlines": [
    {
-    "title": "การท่าเรือ ไม่ยื่นประท้วงผู้ตัดสินปฏิเสธประตูขึ้นนำบุรีรัมย์ แต่โดนปรับแฟนตะโกนด่า",
-    "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
     "title": "Iraola: Difficult to accept Liverpool's loss to Porto",
     "source": "ESPN",
     "date": "2026-12-10"
@@ -1700,16 +1695,6 @@
   ],
   "headlines": [
    {
-    "title": "โปเช็ตติโน รับเสียดาย แมนยู แค่เจ๊า ไลป์ซิก – ตั้งเป้าลิ่วรอบน็อกเอาต์ยูซีแอล",
-    "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
-    "title": "บาร์เซโลนาขึ้นที่ 1 แชมเปียนส์ ลีก หลังเชือดแมนฯ ซิตี้ – แมนฯ ยูไนเต็ดเจ๊าไลป์ซิก",
-    "source": "ข่าวสด",
-    "date": "2026-12-08"
-   },
-   {
     "title": "RB Leipzig demand nine-figure offer to discuss Antonio Nusa exit - sources",
     "source": "ESPN",
     "date": "2026-12-10"
@@ -1939,13 +1924,6 @@
     "home": "Borussia Dortmund",
     "away": "FC Augsburg",
     "score": "0-1"
-   }
-  ],
-  "headlines": [
-   {
-    "title": "Beier scores stoppage-time winner as Dortmund beat Inter",
-    "source": "BBC Sport",
-    "date": "2026-12-09"
    }
   ]
  },
@@ -2603,6 +2581,13 @@
     "away": "Fulham",
     "score": "2-3"
    }
+  ],
+  "headlines": [
+   {
+    "title": "Fulham lose King and Sessegnon for several weeks",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
+   }
   ]
  },
  "e401878744": {
@@ -2818,6 +2803,11 @@
    }
   ],
   "headlines": [
+   {
+    "title": "Have Newcastle made a mistake letting Woltemade go?",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
+   },
    {
     "title": "Newcastle boss Matthias Jaissle admits side will find it hard to shrug off Sunderland defeat",
     "source": "ESPN",
@@ -3047,22 +3037,22 @@
   ],
   "headlines": [
    {
-    "title": "ลิเวอร์พูล สะดุ้ง \"อิราโอล่า\" เผยข่าวร้ายล่าสุด หลังแพ้ปอร์โต้คาบ้าน UCL นัดที่ 6",
-    "source": "ไทยรัฐ",
-    "date": "2026-12-10"
+    "title": "สแตน คอลลีมอร์ ตำนานลิเวอร์พูล พบแฟนบอลแบบใกล้ชิดในงาน TSCC New Year 2027",
+    "source": "มติชน",
+    "date": "2026-12-11"
    },
    {
-    "title": "เนวิลล์ สะอึก \"เดอ ลิกต์\" สวนปมจวกยับหลังแมนยู แพ้ลิเวอร์พูล ก่อนเริ่มคืนฟอร์มเก่ง",
-    "source": "ไทยรัฐ",
-    "date": "2026-12-10"
+    "title": "มาดริดลิ่ว 16 ทีม แชมเปียนส์ ลีก หลังบุกทุบอาร์เซนอล – ลิเวอร์พูลแพ้ปอร์โตคารัง",
+    "source": "ข่าวสด",
+    "date": "2026-12-09"
+   },
+   {
+    "title": "Ranking first-season Premier League managers: Chelsea's Alonso, Liverpool's Iraola",
+    "source": "ESPN",
+    "date": "2026-12-11"
    },
    {
     "title": "Virgil van Dijk injury update: Andoni Iraola didn't 'risk' Liverpool defender",
-    "source": "ESPN",
-    "date": "2026-12-10"
-   },
-   {
-    "title": "Iraola: Difficult to accept Liverpool's loss to Porto",
     "source": "ESPN",
     "date": "2026-12-10"
    }
@@ -3515,6 +3505,16 @@
    }
   ],
   "headlines": [
+   {
+    "title": "เบ๊กแฮม เผยจุดแข็งที่จะทำให้ เปแอสเช ซิวยูฟ่า แชมเปียนส์ ลีก 3 หนติด",
+    "source": "ข่าวสด",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "เวียดนามฉลองเปิดสนามความจุมากที่สุดในโลก จัดแมตช์อุ่นเครื่องแมนยู-เปแอสเช ปีหน้า",
+    "source": "มติชน",
+    "date": "2026-12-11"
+   },
    {
     "title": "David Beckham backs Paris Saint-Germain to win third Champions League in a row",
     "source": "ESPN",
@@ -3975,24 +3975,24 @@
   ],
   "headlines": [
    {
-    "title": "เคเอ็มไอ มีมติเอกฉันท์ 5-0 เสียง แมนฯ ซิตี้ ควรได้จุดโทษจังหวะแฮนด์บอล เยอเคเรส",
+    "title": "มาเรสกา ยันไม่เสียใจอำลากุนซือ เชลซี – ชี้ฉลองแน่หากคว้า 3 แต้มเหนือทีมเก่า",
     "source": "ข่าวสด",
-    "date": "2026-12-09"
+    "date": "2026-12-11"
    },
    {
-    "title": "พรีเมียร์ลีกระอุ 4 วันรวด! เรือเปิดศึกสิงห์บลูส์ หงส์-ปืน-ผี ลงสนามครบ จัดเต็ม 10 แมตซ์",
+    "title": "ฝ่ายค้านอังกฤษจี้นายกฯ เปิดเอกสารพบเจ้าของแมนซิตี้ เผยอาจมีประชุมลับถึง 14 ครั้ง",
     "source": "มติชน",
-    "date": "2026-12-09"
+    "date": "2026-12-11"
    },
    {
-    "title": "Chelsea in race for Nusa - Friday's gossip",
-    "source": "BBC Sport",
-    "date": "2026-12-10"
-   },
-   {
-    "title": "British PM Burnham under pressure to disclose dealings with Man City owners",
+    "title": "Enzo Maresca has 'no regrets' over Chelsea exit, still can't speak about how it ended",
     "source": "ESPN",
-    "date": "2026-12-10"
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Maresca 'cannot speak' about Chelsea past ahead of Man City tie",
+    "source": "ESPN",
+    "date": "2026-12-11"
    }
   ]
  },
@@ -4206,16 +4206,6 @@
    {
     "title": "ศาลฎีกาสเปน ยกฟ้อง ดานี อัลเวส อดีตกองหลังบาร์เซโลน่า คดีล่วงละเมิดทางเพศ",
     "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
-    "title": "มาเรสกา โอด แมนฯ ซิตี้ ไม่ควรพ่าย บาร์เซโลนา จากโอกาสจบสกอร์ที่มี",
-    "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
-    "title": "Barcelona strike late to beat Manchester City",
-    "source": "BBC Sport",
     "date": "2026-12-09"
    },
    {
@@ -5761,6 +5751,401 @@
      "assists": 1
     }
    ]
+  }
+ },
+ "s2544286": {
+  "competition": "Thai League",
+  "round": "Matchday 12",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 18:00",
+  "venue": "True BG Stadium",
+  "home": {
+   "name": "Bangkok United",
+   "thai_name": "ทรู แบงค็อก ยูไนเต็ด",
+   "table": {
+    "position": 1,
+    "of": 16,
+    "played": 11,
+    "won": 7,
+    "drawn": 2,
+    "lost": 2,
+    "goals_for": 19,
+    "goals_against": 7,
+    "goal_difference": 12,
+    "points": 23
+   }
+  },
+  "away": {
+   "name": "Chonburi",
+   "thai_name": "ชลบุรี เอฟซี",
+   "table": {
+    "position": 14,
+    "of": 16,
+    "played": 11,
+    "won": 3,
+    "drawn": 1,
+    "lost": 7,
+    "goals_for": 13,
+    "goals_against": 18,
+    "goal_difference": -5,
+    "points": 10,
+    "place_means": "Relegation"
+   }
+  }
+ },
+ "s2544287": {
+  "competition": "Thai League",
+  "round": "Matchday 12",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 18:00",
+  "venue": "Rainbow Stadium",
+  "home": {
+   "name": "Pattani",
+   "thai_name": "ปัตตานี เอฟซี",
+   "table": {
+    "position": 15,
+    "of": 16,
+    "played": 11,
+    "won": 2,
+    "drawn": 1,
+    "lost": 8,
+    "goals_for": 10,
+    "goals_against": 28,
+    "goal_difference": -18,
+    "points": 7,
+    "place_means": "Relegation"
+   }
+  },
+  "away": {
+   "name": "Rayong",
+   "thai_name": "ระยอง เอฟซี",
+   "table": {
+    "position": 7,
+    "of": 16,
+    "played": 11,
+    "won": 4,
+    "drawn": 3,
+    "lost": 4,
+    "goals_for": 17,
+    "goals_against": 21,
+    "goal_difference": -4,
+    "points": 15
+   }
+  }
+ },
+ "e401875007": {
+  "competition": "Serie A",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 18:30",
+  "venue": "Olimpico",
+  "home": {
+   "name": "Lazio",
+   "thai_name": "ลาซิโอ",
+   "table": {
+    "position": 1,
+    "of": 20,
+    "played": 14,
+    "won": 11,
+    "drawn": 3,
+    "lost": 0,
+    "goals_for": 32,
+    "goals_against": 12,
+    "goal_difference": 20,
+    "points": 36,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 7,
+    "won": 5,
+    "drawn": 2,
+    "lost": 0,
+    "goals_for": 15,
+    "goals_against": 7
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-01",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Cagliari",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-08",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Napoli",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Lecce",
+     "score": "3-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Torino",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Atalanta",
+     "score": "2-2",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Tijjani Noslin",
+     "matches": 13,
+     "goals": 6
+    },
+    {
+     "name": "Davide Frattesi",
+     "matches": 14,
+     "goals": 5
+    },
+    {
+     "name": "Gustav Isaksen",
+     "matches": 14,
+     "goals": 5
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Mattia Zaccagni",
+     "matches": 12,
+     "assists": 7
+    },
+    {
+     "name": "Tijjani Noslin",
+     "matches": 13,
+     "assists": 5
+    },
+    {
+     "name": "Nuno Tavares",
+     "matches": 11,
+     "assists": 3
+    }
+   ]
+  },
+  "away": {
+   "name": "AS Roma",
+   "thai_name": "โรมา",
+   "table": {
+    "position": 2,
+    "of": 20,
+    "played": 14,
+    "won": 10,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 40,
+    "goals_against": 12,
+    "goal_difference": 28,
+    "points": 33,
+    "place_means": "Champions League"
+   },
+   "away_record": {
+    "played": 7,
+    "won": 4,
+    "drawn": 2,
+    "lost": 1,
+    "goals_for": 19,
+    "goals_against": 7
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Parma",
+     "score": "5-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-25",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "Paris Saint-Germain",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Monza",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-04",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Bologna",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-08",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Sporting CP",
+     "score": "0-0",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Donyell Malen",
+     "matches": 13,
+     "goals": 13
+    },
+    {
+     "name": "Matìas Soulè",
+     "matches": 14,
+     "goals": 5
+    },
+    {
+     "name": "Rodrigo Mora",
+     "matches": 12,
+     "goals": 5
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Wesley",
+     "matches": 13,
+     "assists": 5
+    },
+    {
+     "name": "Paulo Dybala",
+     "matches": 9,
+     "assists": 4
+    },
+    {
+     "name": "Matìas Soulè",
+     "matches": 14,
+     "assists": 3
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-05-17",
+    "home": "AS Roma",
+    "away": "Lazio",
+    "score": "2-0"
+   },
+   {
+    "date": "2025-09-21",
+    "home": "Lazio",
+    "away": "AS Roma",
+    "score": "0-1"
+   },
+   {
+    "date": "2025-04-13",
+    "home": "Lazio",
+    "away": "AS Roma",
+    "score": "1-1"
+   },
+   {
+    "date": "2025-01-05",
+    "home": "AS Roma",
+    "away": "Lazio",
+    "score": "2-0"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "โป๊ปเรียกแข้งโรม่า-ลาซิโอเข้าเฝ้า ก่อนบู๊ดาร์บี้แมตช์กรุงโรม ขอใช้ฟุตบอลเชื่อมความสามัคคี",
+    "source": "มติชน",
+    "date": "2026-12-11"
+   }
+  ]
+ },
+ "s2544288": {
+  "competition": "Thai League",
+  "round": "Matchday 12",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 18:30",
+  "venue": "Uthai Thani Province Stadium",
+  "home": {
+   "name": "Uthai Thani",
+   "thai_name": "อุทัยธานี เอฟซี",
+   "table": {
+    "position": 6,
+    "of": 16,
+    "played": 11,
+    "won": 4,
+    "drawn": 4,
+    "lost": 3,
+    "goals_for": 21,
+    "goals_against": 18,
+    "goal_difference": 3,
+    "points": 16
+   }
+  },
+  "away": {
+   "name": "BG Pathum United",
+   "thai_name": "บีจี ปทุม ยูไนเต็ด",
+   "table": {
+    "position": 12,
+    "of": 16,
+    "played": 9,
+    "won": 3,
+    "drawn": 4,
+    "lost": 2,
+    "goals_for": 13,
+    "goals_against": 9,
+    "goal_difference": 4,
+    "points": 13
+   }
+  }
+ },
+ "s2544289": {
+  "competition": "Thai League",
+  "round": "Matchday 12",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 19:00",
+  "venue": "Sisaket Provincial Stadium",
+  "home": {
+   "name": "Rasisalai United",
+   "thai_name": "ราษีไศล ยูไนเต็ด",
+   "table": {
+    "position": 16,
+    "of": 16,
+    "played": 11,
+    "won": 0,
+    "drawn": 1,
+    "lost": 10,
+    "goals_for": 12,
+    "goals_against": 34,
+    "goal_difference": -22,
+    "points": 1,
+    "place_means": "Relegation"
+   }
+  },
+  "away": {
+   "name": "Sisaket United",
+   "thai_name": "ศรีสะเกษ ยูไนเต็ด",
+   "table": {
+    "position": 10,
+    "of": 16,
+    "played": 10,
+    "won": 4,
+    "drawn": 2,
+    "lost": 4,
+    "goals_for": 16,
+    "goals_against": 18,
+    "goal_difference": -2,
+    "points": 14
+   }
   }
  }
 }
