@@ -1,870 +1,4 @@
 {
- "e401884704": {
-  "competition": "Bundesliga",
-  "kick_off_bangkok_time": "Saturday, 12 December 2026 at 02:30",
-  "venue": "Volksparkstadion",
-  "home": {
-   "name": "Hamburg SV",
-   "thai_name": "ฮัมบูร์ก",
-   "table": {
-    "position": 11,
-    "of": 18,
-    "played": 12,
-    "won": 5,
-    "drawn": 1,
-    "lost": 6,
-    "goals_for": 12,
-    "goals_against": 25,
-    "goal_difference": -13,
-    "points": 16
-   },
-   "home_record": {
-    "played": 5,
-    "won": 3,
-    "drawn": 1,
-    "lost": 1,
-    "goals_for": 6,
-    "goals_against": 7
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-06",
-     "competition": "2026-27 German Bundesliga",
-     "played": "home",
-     "opponent": "Borussia Mönchengladbach",
-     "score": "3-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-11-15",
-     "competition": "2026 Club Friendly",
-     "played": "home",
-     "opponent": "Hajduk Split",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-22",
-     "competition": "2026-27 German Bundesliga",
-     "played": "away",
-     "opponent": "Werder Bremen",
-     "score": "0-4",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-28",
-     "competition": "2026-27 German Bundesliga",
-     "played": "home",
-     "opponent": "Bayern Munich",
-     "score": "0-0",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-05",
-     "competition": "2026-27 German Bundesliga",
-     "played": "away",
-     "opponent": "1. FC Union Berlin",
-     "score": "2-1",
-     "result": "won"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Miro Muheim",
-     "matches": 6,
-     "goals": 3
-    },
-    {
-     "name": "Terem Moffi",
-     "matches": 12,
-     "goals": 2
-    },
-    {
-     "name": "Nicolás Capaldo",
-     "matches": 8,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Albert Grønbaek",
-     "matches": 11,
-     "assists": 5
-    },
-    {
-     "name": "Zakaria El Ouahdi",
-     "matches": 10,
-     "assists": 1
-    },
-    {
-     "name": "Albert Sambi Lokonga",
-     "matches": 7,
-     "assists": 1
-    }
-   ]
-  },
-  "away": {
-   "name": "Schalke 04",
-   "thai_name": "ชาลเก",
-   "table": {
-    "position": 16,
-    "of": 18,
-    "played": 12,
-    "won": 1,
-    "drawn": 4,
-    "lost": 7,
-    "goals_for": 6,
-    "goals_against": 20,
-    "goal_difference": -14,
-    "points": 7,
-    "place_means": "Relegation playoff"
-   },
-   "away_record": {
-    "played": 6,
-    "won": 1,
-    "drawn": 1,
-    "lost": 4,
-    "goals_for": 6,
-    "goals_against": 16
-   },
-   "last_matches": [
-    {
-     "date": "2026-10-31",
-     "competition": "2026-27 German Bundesliga",
-     "played": "home",
-     "opponent": "RB Leipzig",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-08",
-     "competition": "2026-27 German Bundesliga",
-     "played": "away",
-     "opponent": "TSG Hoffenheim",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-21",
-     "competition": "2026-27 German Bundesliga",
-     "played": "home",
-     "opponent": "VfB Stuttgart",
-     "score": "0-0",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-28",
-     "competition": "2026-27 German Bundesliga",
-     "played": "away",
-     "opponent": "SC Paderborn 07",
-     "score": "1-8",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-06",
-     "competition": "2026-27 German Bundesliga",
-     "played": "home",
-     "opponent": "Borussia Dortmund",
-     "score": "0-1",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Adil Aouchiche",
-     "matches": 12,
-     "goals": 2
-    },
-    {
-     "name": "Kenan Karaman",
-     "matches": 10,
-     "goals": 1
-    },
-    {
-     "name": "Robin Gosens",
-     "matches": 10,
-     "goals": 1
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Kenan Karaman",
-     "matches": 10,
-     "assists": 1
-    },
-    {
-     "name": "Junior Adamu",
-     "matches": 10,
-     "assists": 1
-    },
-    {
-     "name": "Hwang Hee-Chan",
-     "matches": 10,
-     "assists": 1
-    }
-   ]
-  }
- },
- "e401874775": {
-  "competition": "Serie A",
-  "kick_off_bangkok_time": "Saturday, 12 December 2026 at 02:45",
-  "venue": "Stadio Friuli",
-  "home": {
-   "name": "Udinese",
-   "thai_name": "อูดิเนเซ",
-   "table": {
-    "position": 19,
-    "of": 20,
-    "played": 14,
-    "won": 2,
-    "drawn": 3,
-    "lost": 9,
-    "goals_for": 14,
-    "goals_against": 30,
-    "goal_difference": -16,
-    "points": 9,
-    "place_means": "Relegated"
-   },
-   "home_record": {
-    "played": 7,
-    "won": 1,
-    "drawn": 1,
-    "lost": 5,
-    "goals_for": 5,
-    "goals_against": 14
-   },
-   "last_matches": [
-    {
-     "date": "2026-10-31",
-     "competition": "2026-27 Italian Serie A",
-     "played": "home",
-     "opponent": "AS Roma",
-     "score": "2-5",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-06",
-     "competition": "2026-27 Italian Serie A",
-     "played": "away",
-     "opponent": "Venezia",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-22",
-     "competition": "2026-27 Italian Serie A",
-     "played": "away",
-     "opponent": "Bologna",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-29",
-     "competition": "2026-27 Italian Serie A",
-     "played": "home",
-     "opponent": "Fiorentina",
-     "score": "1-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-06",
-     "competition": "2026-27 Italian Serie A",
-     "played": "away",
-     "opponent": "Juventus",
-     "score": "0-4",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Jurgen Ekkelenkamp",
-     "matches": 14,
-     "goals": 3
-    },
-    {
-     "name": "Hassane Kamara",
-     "matches": 14,
-     "goals": 2
-    },
-    {
-     "name": "Nicolò Zaniolo",
-     "matches": 9,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Hassane Kamara",
-     "matches": 14,
-     "assists": 2
-    },
-    {
-     "name": "Keinan Davis",
-     "matches": 10,
-     "assists": 2
-    },
-    {
-     "name": "Jurgen Ekkelenkamp",
-     "matches": 14,
-     "assists": 1
-    }
-   ]
-  },
-  "away": {
-   "name": "Frosinone",
-   "thai_name": "โฟรซิโนเน",
-   "table": {
-    "position": 6,
-    "of": 20,
-    "played": 14,
-    "won": 7,
-    "drawn": 3,
-    "lost": 4,
-    "goals_for": 32,
-    "goals_against": 24,
-    "goal_difference": 8,
-    "points": 24,
-    "place_means": "Europa League"
-   },
-   "away_record": {
-    "played": 6,
-    "won": 1,
-    "drawn": 2,
-    "lost": 3,
-    "goals_for": 9,
-    "goals_against": 14
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-01",
-     "competition": "2026-27 Italian Serie A",
-     "played": "home",
-     "opponent": "Torino",
-     "score": "2-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-11-07",
-     "competition": "2026-27 Italian Serie A",
-     "played": "away",
-     "opponent": "Cagliari",
-     "score": "0-1",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-22",
-     "competition": "2026-27 Italian Serie A",
-     "played": "away",
-     "opponent": "AC Milan",
-     "score": "1-5",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-28",
-     "competition": "2026-27 Italian Serie A",
-     "played": "home",
-     "opponent": "Parma",
-     "score": "3-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-05",
-     "competition": "2026-27 Italian Serie A",
-     "played": "home",
-     "opponent": "Internazionale",
-     "score": "4-4",
-     "result": "drew"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Antonio Raimondo",
-     "matches": 11,
-     "goals": 8
-    },
-    {
-     "name": "Giacomo Calo",
-     "matches": 14,
-     "goals": 5
-    },
-    {
-     "name": "Tomas Bobcek",
-     "matches": 5,
-     "goals": 4
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Romano Schmid",
-     "matches": 14,
-     "assists": 4
-    },
-    {
-     "name": "Giorgi Kvernadze",
-     "matches": 13,
-     "assists": 4
-    },
-    {
-     "name": "Farès Ghedjemis",
-     "matches": 12,
-     "assists": 4
-    }
-   ]
-  }
- },
- "e401876375": {
-  "competition": "Ligue 1",
-  "kick_off_bangkok_time": "Saturday, 12 December 2026 at 02:45",
-  "venue": "Stade de l'Abbé-Deschamps",
-  "home": {
-   "name": "AJ Auxerre",
-   "thai_name": "โอแซร์",
-   "table": {
-    "position": 15,
-    "of": 18,
-    "played": 13,
-    "won": 3,
-    "drawn": 3,
-    "lost": 7,
-    "goals_for": 15,
-    "goals_against": 28,
-    "goal_difference": -13,
-    "points": 12
-   },
-   "home_record": {
-    "played": 6,
-    "won": 2,
-    "drawn": 1,
-    "lost": 3,
-    "goals_for": 5,
-    "goals_against": 8
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-01",
-     "competition": "2026-27 Ligue 1",
-     "played": "away",
-     "opponent": "Strasbourg",
-     "score": "1-5",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-07",
-     "competition": "2026-27 Ligue 1",
-     "played": "home",
-     "opponent": "Paris FC",
-     "score": "0-1",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-21",
-     "competition": "2026-27 Ligue 1",
-     "played": "away",
-     "opponent": "AS Monaco",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-29",
-     "competition": "2026-27 Ligue 1",
-     "played": "home",
-     "opponent": "Marseille",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-05",
-     "competition": "2026-27 Ligue 1",
-     "played": "away",
-     "opponent": "Lille",
-     "score": "1-1",
-     "result": "drew"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Cameron Archer",
-     "matches": 11,
-     "goals": 7
-    },
-    {
-     "name": "Danny Namaso",
-     "matches": 10,
-     "goals": 3
-    },
-    {
-     "name": "Romain Faivre",
-     "matches": 12,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Romain Faivre",
-     "matches": 12,
-     "assists": 3
-    },
-    {
-     "name": "Danny Namaso",
-     "matches": 10,
-     "assists": 2
-    },
-    {
-     "name": "Kévin Danois",
-     "matches": 12,
-     "assists": 1
-    }
-   ]
-  },
-  "away": {
-   "name": "Toulouse",
-   "thai_name": "ตูลูส",
-   "table": {
-    "position": 12,
-    "of": 18,
-    "played": 13,
-    "won": 4,
-    "drawn": 5,
-    "lost": 4,
-    "goals_for": 19,
-    "goals_against": 19,
-    "goal_difference": 0,
-    "points": 17
-   },
-   "away_record": {
-    "played": 6,
-    "won": 1,
-    "drawn": 4,
-    "lost": 1,
-    "goals_for": 10,
-    "goals_against": 9
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-01",
-     "competition": "2026-27 Ligue 1",
-     "played": "away",
-     "opponent": "Marseille",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-06",
-     "competition": "2026-27 Ligue 1",
-     "played": "home",
-     "opponent": "Strasbourg",
-     "score": "3-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-11-21",
-     "competition": "2026-27 Ligue 1",
-     "played": "away",
-     "opponent": "Lens",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-29",
-     "competition": "2026-27 Ligue 1",
-     "played": "home",
-     "opponent": "Stade Rennais",
-     "score": "3-2",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-04",
-     "competition": "2026-27 Ligue 1",
-     "played": "home",
-     "opponent": "Paris Saint-Germain",
-     "score": "0-2",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Casper Tengstedt",
-     "matches": 11,
-     "goals": 6
-    },
-    {
-     "name": "Thomas Jørgensen",
-     "matches": 13,
-     "goals": 4
-    },
-    {
-     "name": "Jacen Russell-Rowe",
-     "matches": 13,
-     "goals": 3
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Cristian Cásseres Jr.",
-     "matches": 13,
-     "assists": 6
-    },
-    {
-     "name": "Casper Tengstedt",
-     "matches": 11,
-     "assists": 2
-    },
-    {
-     "name": "Thomas Jørgensen",
-     "matches": 13,
-     "assists": 1
-    }
-   ]
-  },
-  "previous_meetings_latest_first": [
-   {
-    "date": "2026-02-01",
-    "home": "Toulouse",
-    "away": "AJ Auxerre",
-    "score": "0-0"
-   },
-   {
-    "date": "2025-09-21",
-    "home": "AJ Auxerre",
-    "away": "Toulouse",
-    "score": "1-0"
-   },
-   {
-    "date": "2025-02-09",
-    "home": "AJ Auxerre",
-    "away": "Toulouse",
-    "score": "2-2"
-   }
-  ]
- },
- "e401882773": {
-  "competition": "La Liga",
-  "kick_off_bangkok_time": "Saturday, 12 December 2026 at 03:00",
-  "venue": "Estadio Martínez Valero",
-  "home": {
-   "name": "Elche",
-   "thai_name": "เอลเช",
-   "table": {
-    "position": 19,
-    "of": 20,
-    "played": 15,
-    "won": 2,
-    "drawn": 5,
-    "lost": 8,
-    "goals_for": 17,
-    "goals_against": 26,
-    "goal_difference": -9,
-    "points": 11,
-    "place_means": "Relegation"
-   },
-   "home_record": {
-    "played": 7,
-    "won": 0,
-    "drawn": 1,
-    "lost": 6,
-    "goals_for": 6,
-    "goals_against": 17
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-08",
-     "competition": "2026-27 LALIGA",
-     "played": "home",
-     "opponent": "Real Betis",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-11-23",
-     "competition": "2026-27 LALIGA",
-     "played": "away",
-     "opponent": "Levante",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-28",
-     "competition": "2026-27 LALIGA",
-     "played": "home",
-     "opponent": "Atlético Madrid",
-     "score": "2-3",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-01",
-     "competition": "2026-27 Spanish Copa del Rey",
-     "played": "away",
-     "opponent": "FC Cartagena",
-     "score": "3-4",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-06",
-     "competition": "2026-27 LALIGA",
-     "played": "away",
-     "opponent": "Osasuna",
-     "score": "0-2",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Fer Niño",
-     "matches": 15,
-     "goals": 6
-    },
-    {
-     "name": "Germán Valera",
-     "matches": 15,
-     "goals": 2
-    },
-    {
-     "name": "Buba Sangaré",
-     "matches": 13,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "José Antonio Morente",
-     "matches": 13,
-     "assists": 3
-    },
-    {
-     "name": "Lucas Cepeda",
-     "matches": 15,
-     "assists": 2
-    },
-    {
-     "name": "Roy Revivo",
-     "matches": 12,
-     "assists": 2
-    }
-   ]
-  },
-  "away": {
-   "name": "Sevilla",
-   "thai_name": "เซบีญา",
-   "table": {
-    "position": 5,
-    "of": 20,
-    "played": 15,
-    "won": 7,
-    "drawn": 4,
-    "lost": 4,
-    "goals_for": 28,
-    "goals_against": 23,
-    "goal_difference": 5,
-    "points": 25,
-    "place_means": "Champions League"
-   },
-   "away_record": {
-    "played": 7,
-    "won": 3,
-    "drawn": 2,
-    "lost": 2,
-    "goals_for": 14,
-    "goals_against": 14
-   },
-   "last_matches": [
-    {
-     "date": "2026-11-06",
-     "competition": "2026-27 LALIGA",
-     "played": "home",
-     "opponent": "Alavés",
-     "score": "0-0",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-21",
-     "competition": "2026-27 LALIGA",
-     "played": "home",
-     "opponent": "Real Betis",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-11-29",
-     "competition": "2026-27 LALIGA",
-     "played": "away",
-     "opponent": "Real Sociedad",
-     "score": "4-2",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-03",
-     "competition": "2026-27 Spanish Copa del Rey",
-     "played": "away",
-     "opponent": "Atlético Paso",
-     "score": "8-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-07",
-     "competition": "2026-27 LALIGA",
-     "played": "home",
-     "opponent": "Málaga",
-     "score": "6-1",
-     "result": "won"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Isaac Romero",
-     "matches": 13,
-     "goals": 5
-    },
-    {
-     "name": "Youssouf Fofana",
-     "matches": 12,
-     "goals": 3
-    },
-    {
-     "name": "Felix Correia",
-     "matches": 11,
-     "goals": 3
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Youssouf Fofana",
-     "matches": 12,
-     "assists": 3
-    },
-    {
-     "name": "Felix Correia",
-     "matches": 11,
-     "assists": 3
-    },
-    {
-     "name": "Juan Iglesias",
-     "matches": 15,
-     "assists": 2
-    }
-   ]
-  },
-  "previous_meetings_latest_first": [
-   {
-    "date": "2026-01-19",
-    "home": "Elche",
-    "away": "Sevilla",
-    "score": "2-2"
-   },
-   {
-    "date": "2025-09-12",
-    "home": "Sevilla",
-    "away": "Elche",
-    "score": "2-2"
-   }
-  ],
-  "headlines": [
-   {
-    "title": "Sevilla vs. Málaga - Game Highlights",
-    "source": "ESPN",
-    "date": "2026-12-07"
-   }
-  ]
- },
  "s2544282": {
   "competition": "Thai League",
   "round": "Matchday 12",
@@ -980,14 +114,14 @@
   },
   "headlines": [
    {
-    "title": "Iraola: Difficult to accept Liverpool's loss to Porto",
-    "source": "ESPN",
-    "date": "2026-12-10"
+    "title": "Fox loses World Cup rights amid Netflix deal reports",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
    },
    {
-    "title": "Kostas Tsimikas: Liverpool kept making 'same mistake' in defeat to Porto",
-    "source": "ESPN",
-    "date": "2026-12-10"
+    "title": "Coventry to file report over Man Utd delay",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
    }
   ]
  },
@@ -1030,13 +164,13 @@
   },
   "headlines": [
    {
-    "title": "บางกอก เอฟซี แถลงขอโทษ บุรีรัมย์ สั่งแบนประธานสโมสรห้ามเข้าสนาม6สัปดาห์",
+    "title": "บุรีรัมย์ จี้เพจดังรับผิดชอบ หลังใช้ AI ตัดต่อภาพ เนวิน ลูบหัวผู้ตัดสิน",
     "source": "ข่าวสด",
-    "date": "2026-12-10"
+    "date": "2026-12-11"
    },
    {
-    "title": "ประธานบางกอกสุดเดือด! ด่ากราดเชิ้ตดำหลังพ่ายบุรีรัมย์ 1-4 สโมสรสั่งแบน 6 สัปดาห์แล้ว",
-    "source": "มติชน",
+    "title": "บางกอก เอฟซี แถลงขอโทษ บุรีรัมย์ สั่งแบนประธานสโมสรห้ามเข้าสนาม6สัปดาห์",
+    "source": "ข่าวสด",
     "date": "2026-12-10"
    }
   ]
@@ -2581,13 +1715,6 @@
     "away": "Fulham",
     "score": "2-3"
    }
-  ],
-  "headlines": [
-   {
-    "title": "Fulham lose King and Sessegnon for several weeks",
-    "source": "BBC Sport",
-    "date": "2026-12-11"
-   }
   ]
  },
  "e401878744": {
@@ -2807,11 +1934,6 @@
     "title": "Have Newcastle made a mistake letting Woltemade go?",
     "source": "BBC Sport",
     "date": "2026-12-11"
-   },
-   {
-    "title": "Newcastle boss Matthias Jaissle admits side will find it hard to shrug off Sunderland defeat",
-    "source": "ESPN",
-    "date": "2026-12-10"
    }
   ]
  },
@@ -3037,24 +2159,24 @@
   ],
   "headlines": [
    {
-    "title": "สแตน คอลลีมอร์ ตำนานลิเวอร์พูล พบแฟนบอลแบบใกล้ชิดในงาน TSCC New Year 2027",
-    "source": "มติชน",
+    "title": "กุนซือ ลีดส์ พูดตรงๆก่อนดวล ลิเวอร์พูล พรีเมียร์ลีกคืนนี้",
+    "source": "ไทยรัฐ",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "อาร์เน่อ สล็อต บอก ลิเวอร์พูล พลาดแล้วปล่อย 1 แข้งพ้นทีม",
+    "source": "ไทยรัฐ",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "Man City & Liverpool eye Kayode - Saturday's gossip",
+    "source": "BBC Sport",
     "date": "2026-12-11"
    },
    {
-    "title": "มาดริดลิ่ว 16 ทีม แชมเปียนส์ ลีก หลังบุกทุบอาร์เซนอล – ลิเวอร์พูลแพ้ปอร์โตคารัง",
-    "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
-    "title": "Ranking first-season Premier League managers: Chelsea's Alonso, Liverpool's Iraola",
+    "title": "Ranked: New Premier League managers, from Chelsea to Liverpool and more",
     "source": "ESPN",
     "date": "2026-12-11"
-   },
-   {
-    "title": "Virgil van Dijk injury update: Andoni Iraola didn't 'risk' Liverpool defender",
-    "source": "ESPN",
-    "date": "2026-12-10"
    }
   ]
  },
@@ -3511,8 +2633,8 @@
     "date": "2026-12-11"
    },
    {
-    "title": "เวียดนามฉลองเปิดสนามความจุมากที่สุดในโลก จัดแมตช์อุ่นเครื่องแมนยู-เปแอสเช ปีหน้า",
-    "source": "มติชน",
+    "title": "เปิดเหตุผล \"แมนยูฯ\" จ่อดวล \"เปแอสเช\" ที่เวียดนาม",
+    "source": "ไทยรัฐ",
     "date": "2026-12-11"
    },
    {
@@ -3975,22 +3097,22 @@
   ],
   "headlines": [
    {
-    "title": "มาเรสกา ยันไม่เสียใจอำลากุนซือ เชลซี – ชี้ฉลองแน่หากคว้า 3 แต้มเหนือทีมเก่า",
+    "title": "พรีเมียร์ลีก ถูกขวางการเข้าถึงเอกสารสำคัญในการสู้คดีกับ แมนฯ ซิตี้",
     "source": "ข่าวสด",
-    "date": "2026-12-11"
+    "date": "2026-12-12"
    },
    {
-    "title": "ฝ่ายค้านอังกฤษจี้นายกฯ เปิดเอกสารพบเจ้าของแมนซิตี้ เผยอาจมีประชุมลับถึง 14 ครั้ง",
-    "source": "มติชน",
-    "date": "2026-12-11"
+    "title": "มาเรสก้า ตอบแล้ว ฉลองมั้ยถ้า แมนซิตี้ ชนะ เชลซี พรีเมียร์ลีกคืนนี้",
+    "source": "ไทยรัฐ",
+    "date": "2026-12-12"
    },
    {
-    "title": "Enzo Maresca has 'no regrets' over Chelsea exit, still can't speak about how it ended",
-    "source": "ESPN",
-    "date": "2026-12-11"
+    "title": "Burnham releases list of 54 events showing dealings with Manchester City",
+    "source": "BBC Sport",
+    "date": "2026-12-12"
    },
    {
-    "title": "Maresca 'cannot speak' about Chelsea past ahead of Man City tie",
+    "title": "Enzo Fernández: 'Didn't hesitate for a second' to leave Chelsea for Man City",
     "source": "ESPN",
     "date": "2026-12-11"
    }
@@ -4204,14 +3326,9 @@
   },
   "headlines": [
    {
-    "title": "ศาลฎีกาสเปน ยกฟ้อง ดานี อัลเวส อดีตกองหลังบาร์เซโลน่า คดีล่วงละเมิดทางเพศ",
-    "source": "ข่าวสด",
-    "date": "2026-12-09"
-   },
-   {
-    "title": "Sevilla vs. Málaga - Game Highlights",
+    "title": "Hansi Flick suggests Barcelona leaning towards no January signings",
     "source": "ESPN",
-    "date": "2026-12-07"
+    "date": "2026-12-11"
    }
   ]
  },
@@ -4902,9 +4019,14 @@
   ],
   "headlines": [
    {
-    "title": "Watch: Rangers go top by beating Hibs amid controversy",
+    "title": "Hibs & Rangers investigated over pyro incidents",
     "source": "BBC Sport",
-    "date": "2026-12-08"
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Hibs can 'write history' in final against Rangers, says Reedijk",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
    }
   ]
  },
@@ -5429,7 +4551,7 @@
    "name": "Lens",
    "thai_name": "ล็องส์",
    "table": {
-    "position": 11,
+    "position": 12,
     "of": 18,
     "played": 13,
     "won": 5,
@@ -5751,7 +4873,14 @@
      "assists": 1
     }
    ]
-  }
+  },
+  "headlines": [
+   {
+    "title": "Transfer rumors, news: Arsenal eye Real Betis winger Abde Ezzalzouli",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   }
+  ]
  },
  "s2544286": {
   "competition": "Thai League",
@@ -6147,5 +5276,2290 @@
     "points": 14
    }
   }
+ },
+ "e401882776": {
+  "competition": "La Liga",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 20:00",
+  "venue": "Riyadh Air Metropolitano",
+  "home": {
+   "name": "Atlético Madrid",
+   "thai_name": "แอตเลติโก มาดริด",
+   "table": {
+    "position": 3,
+    "of": 20,
+    "played": 16,
+    "won": 11,
+    "drawn": 1,
+    "lost": 4,
+    "goals_for": 35,
+    "goals_against": 20,
+    "goal_difference": 15,
+    "points": 34,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "goals_for": 17,
+    "goals_against": 11
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-25",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Viking FK",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Elche",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Barcelona",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Real Betis",
+     "score": "5-6",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "PSV Eindhoven",
+     "score": "1-1",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Álex Baena",
+     "matches": 16,
+     "goals": 7
+    },
+    {
+     "name": "Alejandro Grimaldo",
+     "matches": 15,
+     "goals": 7
+    },
+    {
+     "name": "Giuliano Simeone",
+     "matches": 16,
+     "goals": 5
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Julián Álvarez",
+     "matches": 12,
+     "assists": 6
+    },
+    {
+     "name": "Álex Baena",
+     "matches": 16,
+     "assists": 4
+    },
+    {
+     "name": "Giuliano Simeone",
+     "matches": 16,
+     "assists": 3
+    }
+   ]
+  },
+  "away": {
+   "name": "Valencia",
+   "thai_name": "บาเลนเซีย",
+   "table": {
+    "position": 15,
+    "of": 20,
+    "played": 15,
+    "won": 4,
+    "drawn": 4,
+    "lost": 7,
+    "goals_for": 13,
+    "goals_against": 21,
+    "goal_difference": -8,
+    "points": 16
+   },
+   "away_record": {
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "goals_for": 9,
+    "goals_against": 6
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-10",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Tavernes de la Valldigna",
+     "score": "6-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Rayo Vallecano",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Osasuna",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-03",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Real Jaen CF",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Getafe",
+     "score": "3-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Pepelu",
+     "matches": 15,
+     "goals": 2
+    },
+    {
+     "name": "Arnaut Danjuma",
+     "matches": 14,
+     "goals": 2
+    },
+    {
+     "name": "Umar Sadiq",
+     "matches": 8,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Javier Guerra",
+     "matches": 15,
+     "assists": 5
+    },
+    {
+     "name": "Arnaut Danjuma",
+     "matches": 14,
+     "assists": 1
+    },
+    {
+     "name": "Hugo Duro",
+     "matches": 13,
+     "assists": 1
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-05-02",
+    "home": "Valencia",
+    "away": "Atlético Madrid",
+    "score": "0-2"
+   },
+   {
+    "date": "2025-12-13",
+    "home": "Atlético Madrid",
+    "away": "Valencia",
+    "score": "2-1"
+   },
+   {
+    "date": "2025-02-22",
+    "home": "Valencia",
+    "away": "Atlético Madrid",
+    "score": "0-3"
+   }
+  ]
+ },
+ "e401878746": {
+  "competition": "Premier League",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:00",
+  "venue": "Emirates Stadium",
+  "home": {
+   "name": "Arsenal",
+   "thai_name": "อาร์เซนอล",
+   "table": {
+    "position": 1,
+    "of": 20,
+    "played": 14,
+    "won": 9,
+    "drawn": 4,
+    "lost": 1,
+    "goals_for": 21,
+    "goals_against": 11,
+    "goal_difference": 10,
+    "points": 31,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 6,
+    "won": 5,
+    "drawn": 1,
+    "lost": 0,
+    "goals_for": 12,
+    "goals_against": 4
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-24",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Borussia Dortmund",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Manchester City",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Brentford",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Tottenham Hotspur",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Real Madrid",
+     "score": "2-4",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Kai Havertz",
+     "matches": 14,
+     "goals": 4
+    },
+    {
+     "name": "Martin Ødegaard",
+     "matches": 14,
+     "goals": 3
+    },
+    {
+     "name": "Bukayo Saka",
+     "matches": 7,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Declan Rice",
+     "matches": 13,
+     "assists": 6
+    },
+    {
+     "name": "Ben White",
+     "matches": 8,
+     "assists": 3
+    },
+    {
+     "name": "Riccardo Calafiori",
+     "matches": 13,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "AFC Bournemouth",
+   "thai_name": "บอร์นมัธ",
+   "table": {
+    "position": 8,
+    "of": 20,
+    "played": 14,
+    "won": 6,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 20,
+    "goals_against": 17,
+    "goal_difference": 3,
+    "points": 22
+   },
+   "away_record": {
+    "played": 6,
+    "won": 3,
+    "drawn": 1,
+    "lost": 2,
+    "goals_for": 11,
+    "goals_against": 11
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "away",
+     "opponent": "Celta Vigo",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Fulham",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Brighton & Hove Albion",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Hull City",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "home",
+     "opponent": "Viktoria Plzen",
+     "score": "2-3",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Evanilson",
+     "matches": 14,
+     "goals": 6
+    },
+    {
+     "name": "Marcus Tavernier",
+     "matches": 14,
+     "goals": 6
+    },
+    {
+     "name": "Justin Kluivert",
+     "matches": 11,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Evanilson",
+     "matches": 14,
+     "assists": 5
+    },
+    {
+     "name": "Justin Kluivert",
+     "matches": 11,
+     "assists": 2
+    },
+    {
+     "name": "James Hill",
+     "matches": 14,
+     "assists": 1
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-04-11",
+    "home": "Arsenal",
+    "away": "AFC Bournemouth",
+    "score": "1-2"
+   },
+   {
+    "date": "2026-01-03",
+    "home": "AFC Bournemouth",
+    "away": "Arsenal",
+    "score": "2-3"
+   },
+   {
+    "date": "2025-05-03",
+    "home": "Arsenal",
+    "away": "AFC Bournemouth",
+    "score": "1-2"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "มาดริดลิ่ว 16 ทีม แชมเปียนส์ ลีก หลังบุกทุบอาร์เซนอล – ลิเวอร์พูลแพ้ปอร์โตคารัง",
+    "source": "ข่าวสด",
+    "date": "2026-12-09"
+   },
+   {
+    "title": "Transfer rumors, news: Arsenal eye Real Betis winger Abde Ezzalzouli",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Mikel Arteta confident Arsenal will retain Premier League title despite winless run",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   }
+  ]
+ },
+ "e401878745": {
+  "competition": "Premier League",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:00",
+  "venue": "American Express Stadium",
+  "home": {
+   "name": "Brighton & Hove Albion",
+   "thai_name": "ไบรท์ตัน",
+   "table": {
+    "position": 4,
+    "of": 20,
+    "played": 14,
+    "won": 7,
+    "drawn": 3,
+    "lost": 4,
+    "goals_for": 26,
+    "goals_against": 10,
+    "goal_difference": 16,
+    "points": 24,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 6,
+    "won": 4,
+    "drawn": 1,
+    "lost": 1,
+    "goals_for": 15,
+    "goals_against": 2
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "home",
+     "opponent": "Universitatea Craiova",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Newcastle United",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "AFC Bournemouth",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Nottingham Forest",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "home",
+     "opponent": "AS Monaco",
+     "score": "2-2",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Pascal Gross",
+     "matches": 14,
+     "goals": 4
+    },
+    {
+     "name": "Charalambos Kostoulas",
+     "matches": 14,
+     "goals": 3
+    },
+    {
+     "name": "Yasin Ayari",
+     "matches": 13,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Pascal Gross",
+     "matches": 14,
+     "assists": 4
+    },
+    {
+     "name": "Maxim De Cuyper",
+     "matches": 14,
+     "assists": 3
+    },
+    {
+     "name": "Diego Gómez",
+     "matches": 14,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Everton",
+   "thai_name": "เอฟเวอร์ตัน",
+   "table": {
+    "position": 13,
+    "of": 20,
+    "played": 14,
+    "won": 4,
+    "drawn": 6,
+    "lost": 4,
+    "goals_for": 16,
+    "goals_against": 19,
+    "goal_difference": -3,
+    "points": 18
+   },
+   "away_record": {
+    "played": 7,
+    "won": 1,
+    "drawn": 3,
+    "lost": 3,
+    "goals_for": 5,
+    "goals_against": 11
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-06",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Coventry City",
+     "score": "3-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-23",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Brentford",
+     "score": "0-4",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Liverpool",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Aston Villa",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Fulham",
+     "score": "2-2",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Thierno Barry",
+     "matches": 14,
+     "goals": 7
+    },
+    {
+     "name": "Kiernan Dewsbury-Hall",
+     "matches": 14,
+     "goals": 4
+    },
+    {
+     "name": "Tyrique George",
+     "matches": 14,
+     "goals": 1
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Thierno Barry",
+     "matches": 14,
+     "assists": 2
+    },
+    {
+     "name": "Kiernan Dewsbury-Hall",
+     "matches": 14,
+     "assists": 1
+    },
+    {
+     "name": "Harrison Armstrong",
+     "matches": 14,
+     "assists": 1
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-01-31",
+    "home": "Brighton & Hove Albion",
+    "away": "Everton",
+    "score": "1-1"
+   },
+   {
+    "date": "2025-08-24",
+    "home": "Everton",
+    "away": "Brighton & Hove Albion",
+    "score": "2-0"
+   },
+   {
+    "date": "2025-01-25",
+    "home": "Brighton & Hove Albion",
+    "away": "Everton",
+    "score": "0-1"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "มิลาน ฟอร์มโหด ทุบ ซันเดอร์แลนด์ 3-0 ยูโรป้า ลีก – คอนเฟอเรนซ์ ไบรท์ตัน เจ๊า โมนาโก 2-2",
+    "source": "มติชน",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "e401878741": {
+  "competition": "Premier League",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:00",
+  "venue": "Stadium of Light",
+  "home": {
+   "name": "Sunderland",
+   "thai_name": "ซันเดอร์แลนด์",
+   "table": {
+    "position": 18,
+    "of": 20,
+    "played": 14,
+    "won": 3,
+    "drawn": 3,
+    "lost": 8,
+    "goals_for": 10,
+    "goals_against": 21,
+    "goal_difference": -11,
+    "points": 12,
+    "place_means": "Relegation"
+   },
+   "home_record": {
+    "played": 6,
+    "won": 2,
+    "drawn": 1,
+    "lost": 3,
+    "goals_for": 2,
+    "goals_against": 6
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "home",
+     "opponent": "Jagiellonia Bialystok",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Tottenham Hotspur",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Liverpool",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Newcastle United",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "away",
+     "opponent": "AC Milan",
+     "score": "0-3",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Enzo Le Fée",
+     "matches": 12,
+     "goals": 3
+    },
+    {
+     "name": "Brian Brobbey",
+     "matches": 8,
+     "goals": 3
+    },
+    {
+     "name": "Wilson Isidor",
+     "matches": 12,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Trai Hume",
+     "matches": 13,
+     "assists": 1
+    },
+    {
+     "name": "Nilson Angulo",
+     "matches": 13,
+     "assists": 1
+    },
+    {
+     "name": "Enzo Le Fée",
+     "matches": 12,
+     "assists": 1
+    }
+   ]
+  },
+  "away": {
+   "name": "Nottingham Forest",
+   "thai_name": "น็อตติงแฮม ฟอเรสต์",
+   "table": {
+    "position": 15,
+    "of": 20,
+    "played": 14,
+    "won": 3,
+    "drawn": 5,
+    "lost": 6,
+    "goals_for": 13,
+    "goals_against": 18,
+    "goal_difference": -5,
+    "points": 14
+   },
+   "away_record": {
+    "played": 7,
+    "won": 1,
+    "drawn": 3,
+    "lost": 3,
+    "goals_for": 7,
+    "goals_against": 12
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Manchester City",
+     "score": "3-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "AFC Bournemouth",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-27",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Chelsea",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Hull City",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Brighton & Hove Albion",
+     "score": "0-0",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Morgan Gibbs-White",
+     "matches": 13,
+     "goals": 3
+    },
+    {
+     "name": "Liam Delap",
+     "matches": 12,
+     "goals": 3
+    },
+    {
+     "name": "Dan Ndoye",
+     "matches": 13,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Morgan Gibbs-White",
+     "matches": 13,
+     "assists": 4
+    },
+    {
+     "name": "Xaver Schlager",
+     "matches": 14,
+     "assists": 2
+    },
+    {
+     "name": "Daniel Muñoz",
+     "matches": 12,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-04-24",
+    "home": "Sunderland",
+    "away": "Nottingham Forest",
+    "score": "0-5"
+   },
+   {
+    "date": "2025-09-27",
+    "home": "Nottingham Forest",
+    "away": "Sunderland",
+    "score": "0-1"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "มิลาน ฟอร์มโหด ทุบ ซันเดอร์แลนด์ 3-0 ยูโรป้า ลีก – คอนเฟอเรนซ์ ไบรท์ตัน เจ๊า โมนาโก 2-2",
+    "source": "มติชน",
+    "date": "2026-12-10"
+   },
+   {
+    "title": "Brian Brobbey set to return for Sunderland against Nottingham Forest",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Sunderland suffer 'painful' thrashing at AC Milan to dent Europa League hopes",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   }
+  ]
+ },
+ "e401874766": {
+  "competition": "Serie A",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:00",
+  "venue": "San Siro",
+  "home": {
+   "name": "Internazionale",
+   "thai_name": "อินเตอร์ มิลาน",
+   "table": {
+    "position": 3,
+    "of": 20,
+    "played": 14,
+    "won": 10,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 40,
+    "goals_against": 21,
+    "goal_difference": 19,
+    "points": 33,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 7,
+    "won": 7,
+    "drawn": 0,
+    "lost": 0,
+    "goals_for": 23,
+    "goals_against": 7
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-25",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "VfB Stuttgart",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Genoa",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 Coppa Italia",
+     "played": "home",
+     "opponent": "Genoa",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Frosinone",
+     "score": "4-4",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "Borussia Dortmund",
+     "score": "1-2",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Marcus Thuram",
+     "matches": 13,
+     "goals": 9
+    },
+    {
+     "name": "Pio Esposito",
+     "matches": 14,
+     "goals": 8
+    },
+    {
+     "name": "Lautaro Martínez",
+     "matches": 8,
+     "goals": 5
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Andy Diouf",
+     "matches": 12,
+     "assists": 5
+    },
+    {
+     "name": "Federico Dimarco",
+     "matches": 14,
+     "assists": 3
+    },
+    {
+     "name": "Marcus Thuram",
+     "matches": 13,
+     "assists": 3
+    }
+   ]
+  },
+  "away": {
+   "name": "Torino",
+   "thai_name": "โตริโน",
+   "table": {
+    "position": 13,
+    "of": 20,
+    "played": 14,
+    "won": 4,
+    "drawn": 3,
+    "lost": 7,
+    "goals_for": 18,
+    "goals_against": 22,
+    "goal_difference": -4,
+    "points": 15
+   },
+   "away_record": {
+    "played": 7,
+    "won": 2,
+    "drawn": 2,
+    "lost": 3,
+    "goals_for": 9,
+    "goals_against": 9
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-01",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Frosinone",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Lecce",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Napoli",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Lazio",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Genoa",
+     "score": "2-2",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Ché Adams",
+     "matches": 12,
+     "goals": 5
+    },
+    {
+     "name": "Giovanni Simeone",
+     "matches": 14,
+     "goals": 2
+    },
+    {
+     "name": "Sandro Kulenovic",
+     "matches": 9,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Gvidas Gineitis",
+     "matches": 13,
+     "assists": 3
+    },
+    {
+     "name": "Rafik Belghali",
+     "matches": 11,
+     "assists": 3
+    },
+    {
+     "name": "Giovanni Simeone",
+     "matches": 14,
+     "assists": 1
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-04-26",
+    "home": "Torino",
+    "away": "Internazionale",
+    "score": "2-2"
+   },
+   {
+    "date": "2025-08-25",
+    "home": "Internazionale",
+    "away": "Torino",
+    "score": "5-0"
+   },
+   {
+    "date": "2025-05-11",
+    "home": "Torino",
+    "away": "Internazionale",
+    "score": "0-2"
+   }
+  ]
+ },
+ "e401876372": {
+  "competition": "Ligue 1",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:00",
+  "venue": "Stade du Moustoir - Yves Allainmat",
+  "home": {
+   "name": "Lorient",
+   "thai_name": "ลอริยองต์",
+   "table": {
+    "position": 10,
+    "of": 18,
+    "played": 13,
+    "won": 5,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 12,
+    "goals_against": 11,
+    "goal_difference": 1,
+    "points": 19
+   },
+   "home_record": {
+    "played": 6,
+    "won": 2,
+    "drawn": 2,
+    "lost": 2,
+    "goals_for": 6,
+    "goals_against": 7
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-02",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "Brest",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-08",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Le Havre AC",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "Stade Rennais",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Paris Saint-Germain",
+     "score": "0-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Strasbourg",
+     "score": "2-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Mamadou Koné",
+     "matches": 12,
+     "goals": 3
+    },
+    {
+     "name": "Jean-Victor Makengo",
+     "matches": 13,
+     "goals": 2
+    },
+    {
+     "name": "Montassar Talbi",
+     "matches": 13,
+     "goals": 1
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Panos Katseris",
+     "matches": 5,
+     "assists": 3
+    },
+    {
+     "name": "Arsène Kouassi",
+     "matches": 12,
+     "assists": 2
+    },
+    {
+     "name": "Dembo Sylla",
+     "matches": 13,
+     "assists": 1
+    }
+   ]
+  },
+  "away": {
+   "name": "Lille",
+   "thai_name": "ลีลล์",
+   "table": {
+    "position": 6,
+    "of": 18,
+    "played": 13,
+    "won": 6,
+    "drawn": 4,
+    "lost": 3,
+    "goals_for": 16,
+    "goals_against": 11,
+    "goal_difference": 5,
+    "points": 22,
+    "place_means": "Europa League"
+   },
+   "away_record": {
+    "played": 6,
+    "won": 3,
+    "drawn": 1,
+    "lost": 2,
+    "goals_for": 8,
+    "goals_against": 6
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "Lyon",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-25",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Bayern Munich",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Le Mans",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "AJ Auxerre",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "VfB Stuttgart",
+     "score": "1-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Ayase Ueda",
+     "matches": 7,
+     "goals": 4
+    },
+    {
+     "name": "Olivier Giroud",
+     "matches": 12,
+     "goals": 3
+    },
+    {
+     "name": "Ethan Mbappé",
+     "matches": 12,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Olivier Giroud",
+     "matches": 12,
+     "assists": 2
+    },
+    {
+     "name": "Maurits Kjaergaard",
+     "matches": 8,
+     "assists": 2
+    },
+    {
+     "name": "Soriba Diaoune",
+     "matches": 7,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-03-08",
+    "home": "Lille",
+    "away": "Lorient",
+    "score": "1-1"
+   },
+   {
+    "date": "2025-08-30",
+    "home": "Lorient",
+    "away": "Lille",
+    "score": "1-7"
+   }
+  ]
+ },
+ "e401884706": {
+  "competition": "Bundesliga",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 21:30",
+  "venue": "MEWA ARENA",
+  "home": {
+   "name": "Mainz",
+   "thai_name": "ไมนซ์",
+   "table": {
+    "position": 9,
+    "of": 18,
+    "played": 12,
+    "won": 5,
+    "drawn": 1,
+    "lost": 6,
+    "goals_for": 24,
+    "goals_against": 24,
+    "goal_difference": 0,
+    "points": 16
+   },
+   "home_record": {
+    "played": 6,
+    "won": 1,
+    "drawn": 1,
+    "lost": 4,
+    "goals_for": 9,
+    "goals_against": 13
+   },
+   "last_matches": [
+    {
+     "date": "2026-10-30",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "SV Elversberg",
+     "score": "1-4",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "Bayern Munich",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "FC Augsburg",
+     "score": "1-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "1. FC Union Berlin",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "RB Leipzig",
+     "score": "3-1",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Phillip Tietz",
+     "matches": 12,
+     "goals": 8
+    },
+    {
+     "name": "Anthony Caci",
+     "matches": 12,
+     "goals": 4
+    },
+    {
+     "name": "Sheraldo Becker",
+     "matches": 12,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Sheraldo Becker",
+     "matches": 12,
+     "assists": 4
+    },
+    {
+     "name": "Nadiem Amiri",
+     "matches": 12,
+     "assists": 3
+    },
+    {
+     "name": "Anthony Caci",
+     "matches": 12,
+     "assists": 3
+    }
+   ]
+  },
+  "away": {
+   "name": "SC Freiburg",
+   "thai_name": "ไฟรบวร์ก",
+   "table": {
+    "position": 4,
+    "of": 18,
+    "played": 12,
+    "won": 7,
+    "drawn": 3,
+    "lost": 2,
+    "goals_for": 24,
+    "goals_against": 13,
+    "goal_difference": 11,
+    "points": 24,
+    "place_means": "Champions League"
+   },
+   "away_record": {
+    "played": 5,
+    "won": 3,
+    "drawn": 1,
+    "lost": 1,
+    "goals_for": 7,
+    "goals_against": 5
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "home",
+     "opponent": "FC Twente",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "RB Leipzig",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 German Cup",
+     "played": "away",
+     "opponent": "Kaiserslautern",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "TSG Hoffenheim",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "home",
+     "opponent": "Panathinaikos",
+     "score": "2-1",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Igor Matanovic",
+     "matches": 12,
+     "goals": 6
+    },
+    {
+     "name": "Yuito Suzuki",
+     "matches": 11,
+     "goals": 5
+    },
+    {
+     "name": "Maximilian Eggestein",
+     "matches": 12,
+     "goals": 4
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Derry Scherhant",
+     "matches": 11,
+     "assists": 4
+    },
+    {
+     "name": "Matthias Ginter",
+     "matches": 12,
+     "assists": 3
+    },
+    {
+     "name": "Jordy Makengo",
+     "matches": 11,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-04-12",
+    "home": "Mainz",
+    "away": "SC Freiburg",
+    "score": "0-1"
+   },
+   {
+    "date": "2025-11-30",
+    "home": "SC Freiburg",
+    "away": "Mainz",
+    "score": "4-0"
+   },
+   {
+    "date": "2025-03-15",
+    "home": "Mainz",
+    "away": "SC Freiburg",
+    "score": "2-2"
+   }
+  ]
+ },
+ "e401882774": {
+  "competition": "La Liga",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 22:15",
+  "venue": "Riazor",
+  "home": {
+   "name": "Deportivo",
+   "thai_name": "เดปอร์ติโบ ลา คอรุนญา",
+   "table": {
+    "position": 12,
+    "of": 20,
+    "played": 15,
+    "won": 4,
+    "drawn": 6,
+    "lost": 5,
+    "goals_for": 19,
+    "goals_against": 23,
+    "goal_difference": -4,
+    "points": 18
+   },
+   "home_record": {
+    "played": 7,
+    "won": 2,
+    "drawn": 3,
+    "lost": 2,
+    "goals_for": 9,
+    "goals_against": 11
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Espanyol",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Alavés",
+     "score": "1-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Barcelona",
+     "score": "1-5",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Portugalete",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Racing Santander",
+     "score": "2-1",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Pierre-Emerick Aubameyang",
+     "matches": 12,
+     "goals": 7
+    },
+    {
+     "name": "Mario Soriano Carreno",
+     "matches": 15,
+     "goals": 2
+    },
+    {
+     "name": "Bil Nsongo",
+     "matches": 15,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Mario Soriano Carreno",
+     "matches": 15,
+     "assists": 2
+    },
+    {
+     "name": "Luismi Cruz",
+     "matches": 15,
+     "assists": 2
+    },
+    {
+     "name": "Pierre-Emerick Aubameyang",
+     "matches": 12,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Athletic Club",
+   "thai_name": "แอธเลติก บิลเบา",
+   "table": {
+    "position": 6,
+    "of": 20,
+    "played": 15,
+    "won": 6,
+    "drawn": 5,
+    "lost": 4,
+    "goals_for": 25,
+    "goals_against": 16,
+    "goal_difference": 9,
+    "points": 23,
+    "place_means": "Europa League"
+   },
+   "away_record": {
+    "played": 7,
+    "won": 3,
+    "drawn": 2,
+    "lost": 2,
+    "goals_for": 13,
+    "goals_against": 9
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-20",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Espanyol",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Málaga",
+     "score": "4-3",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Numancia",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Real Madrid",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Rayo Vallecano",
+     "score": "5-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Álex Berenguer",
+     "matches": 15,
+     "goals": 6
+    },
+    {
+     "name": "Iñaki Williams",
+     "matches": 15,
+     "goals": 3
+    },
+    {
+     "name": "Nico Williams",
+     "matches": 14,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Álex Berenguer",
+     "matches": 15,
+     "assists": 6
+    },
+    {
+     "name": "Iñaki Williams",
+     "matches": 15,
+     "assists": 4
+    },
+    {
+     "name": "Nico Williams",
+     "matches": 14,
+     "assists": 2
+    }
+   ]
+  }
+ },
+ "e401876369": {
+  "competition": "Ligue 1",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 23:15",
+  "venue": "Roazhon Park",
+  "home": {
+   "name": "Stade Rennais",
+   "thai_name": "แรนส์",
+   "table": {
+    "position": 9,
+    "of": 18,
+    "played": 13,
+    "won": 6,
+    "drawn": 2,
+    "lost": 5,
+    "goals_for": 28,
+    "goals_against": 28,
+    "goal_difference": 0,
+    "points": 20
+   },
+   "home_record": {
+    "played": 7,
+    "won": 5,
+    "drawn": 1,
+    "lost": 1,
+    "goals_for": 18,
+    "goals_against": 10
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Lorient",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "away",
+     "opponent": "NEC Nijmegen",
+     "score": "1-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Toulouse",
+     "score": "2-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "Brest",
+     "score": "4-3",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Europa League",
+     "played": "home",
+     "opponent": "Dinamo Zagreb",
+     "score": "2-1",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Esteban Lepaul",
+     "matches": 10,
+     "goals": 11
+    },
+    {
+     "name": "Boulaye Dia",
+     "matches": 11,
+     "goals": 6
+    },
+    {
+     "name": "Sebastian Szymanski",
+     "matches": 11,
+     "goals": 4
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Adrien Thomasson",
+     "matches": 12,
+     "assists": 3
+    },
+    {
+     "name": "Mahamadou Nagida",
+     "matches": 13,
+     "assists": 2
+    },
+    {
+     "name": "Mousa Al-Tamari",
+     "matches": 12,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "AS Monaco",
+   "thai_name": "โมนาโก",
+   "table": {
+    "position": 5,
+    "of": 18,
+    "played": 13,
+    "won": 6,
+    "drawn": 5,
+    "lost": 2,
+    "goals_for": 19,
+    "goals_against": 14,
+    "goal_difference": 5,
+    "points": 23,
+    "place_means": "Europa League"
+   },
+   "away_record": {
+    "played": 7,
+    "won": 3,
+    "drawn": 2,
+    "lost": 2,
+    "goals_for": 9,
+    "goals_against": 8
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "AJ Auxerre",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-26",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "away",
+     "opponent": "Heart of Midlothian",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 Ligue 1",
+     "played": "away",
+     "opponent": "Lyon",
+     "score": "3-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Ligue 1",
+     "played": "home",
+     "opponent": "Angers",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-10",
+     "competition": "2026-27 UEFA Conference League",
+     "played": "away",
+     "opponent": "Brighton & Hove Albion",
+     "score": "2-2",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Matthis Abline",
+     "matches": 12,
+     "goals": 4
+    },
+    {
+     "name": "Paris Brunner",
+     "matches": 9,
+     "goals": 4
+    },
+    {
+     "name": "Edan Diop",
+     "matches": 8,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Vanderson",
+     "matches": 13,
+     "assists": 3
+    },
+    {
+     "name": "Aleksandr Golovin",
+     "matches": 10,
+     "assists": 3
+    },
+    {
+     "name": "Názinho",
+     "matches": 13,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-01-31",
+    "home": "AS Monaco",
+    "away": "Stade Rennais",
+    "score": "4-0"
+   },
+   {
+    "date": "2025-11-22",
+    "home": "Stade Rennais",
+    "away": "AS Monaco",
+    "score": "4-1"
+   },
+   {
+    "date": "2025-01-25",
+    "home": "AS Monaco",
+    "away": "Stade Rennais",
+    "score": "3-2"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "มิลาน ฟอร์มโหด ทุบ ซันเดอร์แลนด์ 3-0 ยูโรป้า ลีก – คอนเฟอเรนซ์ ไบรท์ตัน เจ๊า โมนาโก 2-2",
+    "source": "มติชน",
+    "date": "2026-12-10"
+   }
+  ]
+ },
+ "e401879208": {
+  "competition": "Premier League",
+  "kick_off_bangkok_time": "Sunday, 13 December 2026 at 23:30",
+  "venue": "Coventry Building Society Arena",
+  "home": {
+   "name": "Coventry City",
+   "thai_name": "โคเวนทรี",
+   "table": {
+    "position": 14,
+    "of": 20,
+    "played": 14,
+    "won": 5,
+    "drawn": 0,
+    "lost": 9,
+    "goals_for": 16,
+    "goals_against": 27,
+    "goal_difference": -11,
+    "points": 15
+   },
+   "home_record": {
+    "played": 7,
+    "won": 4,
+    "drawn": 0,
+    "lost": 3,
+    "goals_for": 12,
+    "goals_against": 11
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-06",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Everton",
+     "score": "1-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Crystal Palace",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Leeds United",
+     "score": "0-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Ipswich Town",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Manchester United",
+     "score": "1-3",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Jack Rudoni",
+     "matches": 14,
+     "goals": 4
+    },
+    {
+     "name": "Brandon Thomas-Asante",
+     "matches": 14,
+     "goals": 2
+    },
+    {
+     "name": "Tatsuhiro Sakamoto",
+     "matches": 10,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Jack Rudoni",
+     "matches": 14,
+     "assists": 3
+    },
+    {
+     "name": "Brandon Thomas-Asante",
+     "matches": 14,
+     "assists": 2
+    },
+    {
+     "name": "Carl Rushworth",
+     "matches": 14,
+     "assists": 1
+    }
+   ]
+  },
+  "away": {
+   "name": "Aston Villa",
+   "thai_name": "แอสตัน วิลลา",
+   "table": {
+    "position": 11,
+    "of": 20,
+    "played": 14,
+    "won": 4,
+    "drawn": 7,
+    "lost": 3,
+    "goals_for": 21,
+    "goals_against": 23,
+    "goal_difference": -2,
+    "points": 19
+   },
+   "away_record": {
+    "played": 6,
+    "won": 2,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 10,
+    "goals_against": 12
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-24",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "Galatasaray",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Ipswich Town",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Everton",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Crystal Palace",
+     "score": "3-3",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-08",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Paris Saint-Germain",
+     "score": "1-1",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Nicolas Jackson",
+     "matches": 13,
+     "goals": 6
+    },
+    {
+     "name": "Alysson",
+     "matches": 13,
+     "goals": 4
+    },
+    {
+     "name": "John McGinn",
+     "matches": 14,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "John McGinn",
+     "matches": 14,
+     "assists": 4
+    },
+    {
+     "name": "Johan Manzambi",
+     "matches": 11,
+     "assists": 4
+    },
+    {
+     "name": "Ibrahim Mbaye",
+     "matches": 11,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-09-16",
+    "home": "Coventry City",
+    "away": "Aston Villa",
+    "score": "1-3"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "แมนยู ฟังไว้ แลมพาร์ด เผย โคเวนทรี ตัดสินใจแล้ว ปมแข่งล้าช้า 95 นาที",
+    "source": "ไทยรัฐ",
+    "date": "2026-12-12"
+   },
+   {
+    "title": "แลมพาร์ดเผยโคเวนทรีเตรียมส่งหนังสือหาพรีเมียร์ลีก เรื่องแฟนผีประท้วงจนเลื่อนเวลาเตะวีคก่อน",
+    "source": "มติชน",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Coventry to submit dossier to Premier League over Man United kickoff delay",
+    "source": "ESPN",
+    "date": "2026-12-11"
+   },
+   {
+    "title": "Coventry to file report over Man Utd delay",
+    "source": "BBC Sport",
+    "date": "2026-12-11"
+   }
+  ]
  }
 }
