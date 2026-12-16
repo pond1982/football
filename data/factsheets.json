@@ -1,1 +1,221 @@
-{}
+{
+ "e401875016": {
+  "competition": "Serie A",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 00:30",
+  "venue": "Stadio Benito Stirpe",
+  "home": {
+   "name": "Frosinone",
+   "thai_name": "โฟรซิโนเน",
+   "table": {
+    "position": 6,
+    "of": 20,
+    "played": 15,
+    "won": 8,
+    "drawn": 3,
+    "lost": 4,
+    "goals_for": 35,
+    "goals_against": 26,
+    "goal_difference": 9,
+    "points": 27,
+    "place_means": "Europa League"
+   },
+   "home_record": {
+    "played": 8,
+    "won": 6,
+    "drawn": 1,
+    "lost": 1,
+    "goals_for": 23,
+    "goals_against": 10
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Cagliari",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "AC Milan",
+     "score": "1-5",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Parma",
+     "score": "3-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Internazionale",
+     "score": "4-4",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-11",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Udinese",
+     "score": "3-2",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Antonio Raimondo",
+     "matches": 12,
+     "goals": 8
+    },
+    {
+     "name": "Giacomo Calo",
+     "matches": 15,
+     "goals": 5
+    },
+    {
+     "name": "Tomas Bobcek",
+     "matches": 6,
+     "goals": 4
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Farès Ghedjemis",
+     "matches": 13,
+     "assists": 5
+    },
+    {
+     "name": "Romano Schmid",
+     "matches": 15,
+     "assists": 4
+    },
+    {
+     "name": "Giorgi Kvernadze",
+     "matches": 13,
+     "assists": 4
+    }
+   ]
+  },
+  "away": {
+   "name": "Lazio",
+   "thai_name": "ลาซิโอ",
+   "table": {
+    "position": 1,
+    "of": 20,
+    "played": 15,
+    "won": 12,
+    "drawn": 3,
+    "lost": 0,
+    "goals_for": 34,
+    "goals_against": 13,
+    "goal_difference": 21,
+    "points": 39,
+    "place_means": "Champions League"
+   },
+   "away_record": {
+    "played": 7,
+    "won": 6,
+    "drawn": 1,
+    "lost": 0,
+    "goals_for": 17,
+    "goals_against": 5
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-08",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Napoli",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Lecce",
+     "score": "3-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Torino",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Atalanta",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-13",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "AS Roma",
+     "score": "2-1",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Tijjani Noslin",
+     "matches": 14,
+     "goals": 7
+    },
+    {
+     "name": "Davide Frattesi",
+     "matches": 15,
+     "goals": 5
+    },
+    {
+     "name": "Gustav Isaksen",
+     "matches": 15,
+     "goals": 5
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Mattia Zaccagni",
+     "matches": 13,
+     "assists": 7
+    },
+    {
+     "name": "Tijjani Noslin",
+     "matches": 14,
+     "assists": 5
+    },
+    {
+     "name": "Gustav Isaksen",
+     "matches": 15,
+     "assists": 3
+    }
+   ]
+  },
+  "headlines": [
+   {
+    "title": "Roma coach Gasperini gets 2-match ban after red card in Lazio loss",
+    "source": "ESPN",
+    "date": "2026-12-15"
+   },
+   {
+    "title": "Francesco Totti: 'Rather have a prostate exam every day' than Lazio win Serie A",
+    "source": "ESPN",
+    "date": "2026-12-14"
+   }
+  ]
+ }
+}
