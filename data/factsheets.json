@@ -451,14 +451,14 @@
     "date": "2026-12-16"
    },
    {
+    "title": "ESPN ScoutCenter: Who could Bayern Munich sign to replace the injured Harry Kane?",
+    "source": "ESPN",
+    "date": "2026-12-17"
+   },
+   {
     "title": "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
     "source": "ESPN",
     "date": "2026-12-14"
-   },
-   {
-    "title": "Bayern finally beaten in Bundesliga after shock loss at Hoffenheim",
-    "source": "BBC Sport",
-    "date": "2026-12-13"
    }
   ]
  },
@@ -694,5 +694,621 @@
     "date": "2026-12-16"
    }
   ]
+ },
+ "s2544290": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 18:00",
+  "venue": "Rayong Province Stadium",
+  "home": {
+   "name": "Rayong",
+   "thai_name": "ระยอง เอฟซี",
+   "table": {
+    "position": 9,
+    "of": 16,
+    "played": 12,
+    "won": 4,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 19,
+    "goals_against": 23,
+    "goal_difference": -4,
+    "points": 16
+   }
+  },
+  "away": {
+   "name": "Bangkok United",
+   "thai_name": "ทรู แบงค็อก ยูไนเต็ด",
+   "table": {
+    "position": 2,
+    "of": 16,
+    "played": 12,
+    "won": 7,
+    "drawn": 2,
+    "lost": 3,
+    "goals_for": 19,
+    "goals_against": 9,
+    "goal_difference": 10,
+    "points": 23
+   }
+  }
+ },
+ "s2544291": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 18:30",
+  "venue": "Singha Chiangrai Stadium",
+  "home": {
+   "name": "Chiangrai United",
+   "thai_name": "เชียงราย ยูไนเต็ด",
+   "table": {
+    "position": 13,
+    "of": 16,
+    "played": 11,
+    "won": 3,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 19,
+    "goals_against": 14,
+    "goal_difference": 5,
+    "points": 13
+   }
+  },
+  "away": {
+   "name": "Rasisalai United",
+   "thai_name": "ราษีไศล ยูไนเต็ด",
+   "table": {
+    "position": 16,
+    "of": 16,
+    "played": 12,
+    "won": 0,
+    "drawn": 1,
+    "lost": 11,
+    "goals_for": 12,
+    "goals_against": 35,
+    "goal_difference": -23,
+    "points": 1,
+    "place_means": "Relegation"
+   }
+  }
+ },
+ "s2544292": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 19:00",
+  "venue": "Sri Nakhon Lamduan Stadium",
+  "home": {
+   "name": "Sisaket United",
+   "thai_name": "ศรีสะเกษ ยูไนเต็ด",
+   "table": {
+    "position": 6,
+    "of": 16,
+    "played": 11,
+    "won": 5,
+    "drawn": 2,
+    "lost": 4,
+    "goals_for": 17,
+    "goals_against": 18,
+    "goal_difference": -1,
+    "points": 17
+   }
+  },
+  "away": {
+   "name": "Sukhothai",
+   "thai_name": "สุโขทัย เอฟซี",
+   "table": {
+    "position": 10,
+    "of": 16,
+    "played": 12,
+    "won": 4,
+    "drawn": 3,
+    "lost": 5,
+    "goals_for": 18,
+    "goals_against": 24,
+    "goal_difference": -6,
+    "points": 15
+   }
+  }
+ },
+ "e401879203": {
+  "competition": "Premier League",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 19:30",
+  "venue": "Gtech Community Stadium",
+  "home": {
+   "name": "Brentford",
+   "thai_name": "เบรนท์ฟอร์ด",
+   "table": {
+    "position": 5,
+    "of": 20,
+    "played": 15,
+    "won": 6,
+    "drawn": 7,
+    "lost": 2,
+    "goals_for": 28,
+    "goals_against": 13,
+    "goal_difference": 15,
+    "points": 25,
+    "place_means": "Europa League"
+   },
+   "home_record": {
+    "played": 8,
+    "won": 4,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 16,
+    "goals_against": 5
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-23",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Everton",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Manchester United",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Arsenal",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Manchester City",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Fulham",
+     "score": "2-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Keane Lewis-Potter",
+     "matches": 15,
+     "goals": 5
+    },
+    {
+     "name": "Kevin Schade",
+     "matches": 15,
+     "goals": 4
+    },
+    {
+     "name": "Vitaly Janelt",
+     "matches": 14,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Jaidon Anthony",
+     "matches": 14,
+     "assists": 4
+    },
+    {
+     "name": "Dango Ouattara",
+     "matches": 15,
+     "assists": 3
+    },
+    {
+     "name": "Igor Thiago",
+     "matches": 12,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Newcastle United",
+   "thai_name": "นิวคาสเซิล ยูไนเต็ด",
+   "table": {
+    "position": 10,
+    "of": 20,
+    "played": 15,
+    "won": 6,
+    "drawn": 4,
+    "lost": 5,
+    "goals_for": 21,
+    "goals_against": 20,
+    "goal_difference": 1,
+    "points": 22
+   },
+   "away_record": {
+    "played": 7,
+    "won": 4,
+    "drawn": 1,
+    "lost": 2,
+    "goals_for": 11,
+    "goals_against": 9
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Arsenal",
+     "score": "2-2",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Brighton & Hove Albion",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-02",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Manchester United",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-06",
+     "competition": "2026-27 English Premier League",
+     "played": "home",
+     "opponent": "Sunderland",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 English Premier League",
+     "played": "away",
+     "opponent": "Ipswich Town",
+     "score": "3-0",
+     "result": "won"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Harvey Barnes",
+     "matches": 15,
+     "goals": 6
+    },
+    {
+     "name": "Joe Willock",
+     "matches": 14,
+     "goals": 2
+    },
+    {
+     "name": "Anthony Elanga",
+     "matches": 10,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Jacob Murphy",
+     "matches": 14,
+     "assists": 3
+    },
+    {
+     "name": "Harvey Barnes",
+     "matches": 15,
+     "assists": 2
+    },
+    {
+     "name": "Amar Dedic",
+     "matches": 12,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-02-07",
+    "home": "Newcastle United",
+    "away": "Brentford",
+    "score": "2-3"
+   },
+   {
+    "date": "2025-11-09",
+    "home": "Brentford",
+    "away": "Newcastle United",
+    "score": "3-1"
+   },
+   {
+    "date": "2025-04-02",
+    "home": "Newcastle United",
+    "away": "Brentford",
+    "score": "2-1"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "นิวคาสเซิลเผยแผนสร้างสนามใหม่แทนเซนต์เจมส์ปาร์ก คาดแล้วเสร็จปี 2033",
+    "source": "มติชน",
+    "date": "2026-12-17"
+   },
+   {
+    "title": "นิวคาสเซิล เตรียมแผนสร้างสนามใหม่ – ย้ำนี่คือความสำคัญที่สุดสำหรับอนาคต",
+    "source": "ข่าวสด",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Newcastle plan to build new stadium and knock down St James' Park",
+    "source": "ESPN",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Newcastle United announce plan to build new stadium",
+    "source": "BBC Sport",
+    "date": "2026-12-16"
+   }
+  ]
+ },
+ "s2544293": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 19:30",
+  "venue": "Sam Ao Stadium",
+  "home": {
+   "name": "Prachuap",
+   "thai_name": "พีที ประจวบ",
+   "table": {
+    "position": 1,
+    "of": 16,
+    "played": 11,
+    "won": 7,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 16,
+    "goals_against": 8,
+    "goal_difference": 8,
+    "points": 24
+   }
+  },
+  "away": {
+   "name": "Uthai Thani",
+   "thai_name": "อุทัยธานี เอฟซี",
+   "table": {
+    "position": 8,
+    "of": 16,
+    "played": 12,
+    "won": 4,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 21,
+    "goals_against": 19,
+    "goal_difference": 2,
+    "points": 16
+   }
+  },
+  "headlines": [
+   {
+    "title": "ประจวบ อย่างโหดไล่ถล่มนครพนม – ศรีสะเกษทุบสมุยผ่านเข้ารอบ 16 ทีมเอฟเอคัพ",
+    "source": "ข่าวสด",
+    "date": "2026-12-15"
+   }
+  ]
+ },
+ "e401882758": {
+  "competition": "La Liga",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 20:00",
+  "venue": "Ramón Sánchez Pizjuán Stadium",
+  "home": {
+   "name": "Sevilla",
+   "thai_name": "เซบีญา",
+   "table": {
+    "position": 5,
+    "of": 20,
+    "played": 16,
+    "won": 7,
+    "drawn": 5,
+    "lost": 4,
+    "goals_for": 28,
+    "goals_against": 23,
+    "goal_difference": 5,
+    "points": 26,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 8,
+    "won": 4,
+    "drawn": 2,
+    "lost": 2,
+    "goals_for": 14,
+    "goals_against": 9
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Real Sociedad",
+     "score": "4-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-03",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Atlético Paso",
+     "score": "8-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-07",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Málaga",
+     "score": "6-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-11",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Elche",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-15",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "FC Cartagena",
+     "score": "1-1",
+     "result": "won",
+     "note": "decided on penalties"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Isaac Romero",
+     "matches": 14,
+     "goals": 5
+    },
+    {
+     "name": "Youssouf Fofana",
+     "matches": 13,
+     "goals": 3
+    },
+    {
+     "name": "Felix Correia",
+     "matches": 12,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Youssouf Fofana",
+     "matches": 13,
+     "assists": 3
+    },
+    {
+     "name": "Felix Correia",
+     "matches": 12,
+     "assists": 3
+    },
+    {
+     "name": "Juan Iglesias",
+     "matches": 16,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Racing Santander",
+   "thai_name": "ราซิ่ง ซานตานเดร์",
+   "table": {
+    "position": 10,
+    "of": 20,
+    "played": 16,
+    "won": 6,
+    "drawn": 3,
+    "lost": 7,
+    "goals_for": 25,
+    "goals_against": 36,
+    "goal_difference": -11,
+    "points": 21,
+    "place_means": "Europa League"
+   },
+   "away_record": {
+    "played": 8,
+    "won": 2,
+    "drawn": 1,
+    "lost": 5,
+    "goals_for": 10,
+    "goals_against": 21
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Real Sociedad",
+     "score": "3-2",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-27",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Levante",
+     "score": "3-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Reus FC Reddis",
+     "score": "1-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Deportivo",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Real Betis",
+     "score": "1-1",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Yassir Zabiri",
+     "matches": 16,
+     "goals": 13
+    },
+    {
+     "name": "Sergio Canales",
+     "matches": 16,
+     "goals": 3
+    },
+    {
+     "name": "Pablo García",
+     "matches": 10,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Iñigo Vicente",
+     "matches": 16,
+     "assists": 5
+    },
+    {
+     "name": "Iker Luque",
+     "matches": 10,
+     "assists": 2
+    },
+    {
+     "name": "Sergio Canales",
+     "matches": 16,
+     "assists": 1
+    }
+   ]
+  }
  }
 }
