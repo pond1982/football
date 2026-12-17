@@ -217,5 +217,482 @@
     "date": "2026-12-14"
    }
   ]
+ },
+ "e401884700": {
+  "competition": "Bundesliga",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 02:30",
+  "venue": "Allianz Arena",
+  "home": {
+   "name": "Bayern Munich",
+   "thai_name": "บาเยิร์น มิวนิค",
+   "table": {
+    "position": 4,
+    "of": 18,
+    "played": 13,
+    "won": 7,
+    "drawn": 5,
+    "lost": 1,
+    "goals_for": 32,
+    "goals_against": 13,
+    "goal_difference": 19,
+    "points": 26,
+    "place_means": "Champions League"
+   },
+   "home_record": {
+    "played": 6,
+    "won": 4,
+    "drawn": 2,
+    "lost": 0,
+    "goals_for": 22,
+    "goals_against": 5
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "Hamburg SV",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 German Cup",
+     "played": "home",
+     "opponent": "Hertha Berlin",
+     "score": "6-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-04",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "SC Paderborn 07",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-08",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "home",
+     "opponent": "Slavia Prague",
+     "score": "3-5",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-13",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "TSG Hoffenheim",
+     "score": "1-3",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Michael Olise",
+     "matches": 11,
+     "goals": 7
+    },
+    {
+     "name": "Harry Kane",
+     "matches": 10,
+     "goals": 4
+    },
+    {
+     "name": "Luis Díaz",
+     "matches": 9,
+     "goals": 4
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Harry Kane",
+     "matches": 10,
+     "assists": 8
+    },
+    {
+     "name": "Tom Bischof",
+     "matches": 12,
+     "assists": 3
+    },
+    {
+     "name": "Michael Olise",
+     "matches": 11,
+     "assists": 3
+    }
+   ]
+  },
+  "away": {
+   "name": "Werder Bremen",
+   "thai_name": "แวร์เดอร์ เบรเมน",
+   "table": {
+    "position": 7,
+    "of": 18,
+    "played": 13,
+    "won": 5,
+    "drawn": 4,
+    "lost": 4,
+    "goals_for": 25,
+    "goals_against": 23,
+    "goal_difference": 2,
+    "points": 19,
+    "place_means": "Conference League qualifying"
+   },
+   "away_record": {
+    "played": 6,
+    "won": 1,
+    "drawn": 2,
+    "lost": 3,
+    "goals_for": 8,
+    "goals_against": 12
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "VfB Stuttgart",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "Hamburg SV",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-11-27",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "Borussia Mönchengladbach",
+     "score": "3-3",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 German Bundesliga",
+     "played": "away",
+     "opponent": "Eintracht Frankfurt",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-13",
+     "competition": "2026-27 German Bundesliga",
+     "played": "home",
+     "opponent": "Bayer Leverkusen",
+     "score": "0-3",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Niclas Füllkrug",
+     "matches": 13,
+     "goals": 11
+    },
+    {
+     "name": "Eren Dinkci",
+     "matches": 13,
+     "goals": 4
+    },
+    {
+     "name": "Ludovit Reis",
+     "matches": 13,
+     "goals": 2
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Marco Grüll",
+     "matches": 11,
+     "assists": 6
+    },
+    {
+     "name": "Chuki",
+     "matches": 13,
+     "assists": 3
+    },
+    {
+     "name": "Karl Hein",
+     "matches": 13,
+     "assists": 1
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-02-14",
+    "home": "Werder Bremen",
+    "away": "Bayern Munich",
+    "score": "0-3"
+   },
+   {
+    "date": "2025-09-26",
+    "home": "Bayern Munich",
+    "away": "Werder Bremen",
+    "score": "4-0"
+   },
+   {
+    "date": "2025-02-07",
+    "home": "Bayern Munich",
+    "away": "Werder Bremen",
+    "score": "3-0"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "เสือใต้จับตาฮาเวิร์ตซ์ สัญญากับปืนใหญ่เหลือ 18 เดือน สนดึงตัวล่าตาข่าย",
+    "source": "มติชน",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Vincent Kompany on Bayern Munich's shocking slump: 'No excuse'",
+    "source": "ESPN",
+    "date": "2026-12-14"
+   },
+   {
+    "title": "Bayern finally beaten in Bundesliga after shock loss at Hoffenheim",
+    "source": "BBC Sport",
+    "date": "2026-12-13"
+   }
+  ]
+ },
+ "e401874996": {
+  "competition": "Serie A",
+  "kick_off_bangkok_time": "Saturday, 19 December 2026 at 02:45",
+  "venue": "Via Del Mare",
+  "home": {
+   "name": "Lecce",
+   "thai_name": "เลชเช",
+   "table": {
+    "position": 15,
+    "of": 20,
+    "played": 15,
+    "won": 4,
+    "drawn": 1,
+    "lost": 10,
+    "goals_for": 14,
+    "goals_against": 28,
+    "goal_difference": -14,
+    "points": 13
+   },
+   "home_record": {
+    "played": 7,
+    "won": 1,
+    "drawn": 0,
+    "lost": 6,
+    "goals_for": 6,
+    "goals_against": 15
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-07",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Torino",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-21",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Lazio",
+     "score": "0-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-30",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Atalanta",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Napoli",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Sassuolo",
+     "score": "0-1",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Lassana Coulibaly",
+     "matches": 12,
+     "goals": 2
+    },
+    {
+     "name": "Tiago Gabriel",
+     "matches": 12,
+     "goals": 2
+    },
+    {
+     "name": "Jamil Siebert",
+     "matches": 15,
+     "goals": 1
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Danilo Veiga",
+     "matches": 14,
+     "assists": 2
+    },
+    {
+     "name": "Ivan Ilic",
+     "matches": 5,
+     "assists": 2
+    },
+    {
+     "name": "Jamil Siebert",
+     "matches": 15,
+     "assists": 1
+    }
+   ]
+  },
+  "away": {
+   "name": "Internazionale",
+   "thai_name": "อินเตอร์ มิลาน",
+   "table": {
+    "position": 2,
+    "of": 20,
+    "played": 15,
+    "won": 10,
+    "drawn": 4,
+    "lost": 1,
+    "goals_for": 43,
+    "goals_against": 24,
+    "goal_difference": 19,
+    "points": 34,
+    "place_means": "Champions League"
+   },
+   "away_record": {
+    "played": 7,
+    "won": 3,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 17,
+    "goals_against": 14
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Genoa",
+     "score": "4-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 Coppa Italia",
+     "played": "home",
+     "opponent": "Genoa",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Frosinone",
+     "score": "4-4",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 UEFA Champions League",
+     "played": "away",
+     "opponent": "Borussia Dortmund",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-13",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Torino",
+     "score": "3-3",
+     "result": "drew"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Marcus Thuram",
+     "matches": 13,
+     "goals": 9
+    },
+    {
+     "name": "Pio Esposito",
+     "matches": 15,
+     "goals": 8
+    },
+    {
+     "name": "Lautaro Martínez",
+     "matches": 9,
+     "goals": 7
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Andy Diouf",
+     "matches": 13,
+     "assists": 5
+    },
+    {
+     "name": "Federico Dimarco",
+     "matches": 15,
+     "assists": 3
+    },
+    {
+     "name": "Nicolò Barella",
+     "matches": 14,
+     "assists": 3
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-02-21",
+    "home": "Lecce",
+    "away": "Internazionale",
+    "score": "0-2"
+   },
+   {
+    "date": "2026-01-14",
+    "home": "Internazionale",
+    "away": "Lecce",
+    "score": "1-0"
+   },
+   {
+    "date": "2025-01-26",
+    "home": "Lecce",
+    "away": "Internazionale",
+    "score": "0-4"
+   }
+  ],
+  "headlines": [
+   {
+    "title": "เปแอสเชทุบซันดาวน์สป้องกันแชมป์ฟีฟ่า อินเตอร์คอนติเนนตัล คัพ ได้อีกสมัย",
+    "source": "ข่าวสด",
+    "date": "2026-12-16"
+   }
+  ]
  }
 }
