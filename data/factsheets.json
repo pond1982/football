@@ -1050,11 +1050,6 @@
     "title": "นิวคาสเซิล เตรียมแผนสร้างสนามใหม่ – ย้ำนี่คือความสำคัญที่สุดสำหรับอนาคต",
     "source": "ข่าวสด",
     "date": "2026-12-16"
-   },
-   {
-    "title": "Newcastle plan to build new stadium and knock down St James' Park",
-    "source": "ESPN",
-    "date": "2026-12-16"
    }
   ]
  },
@@ -1097,9 +1092,9 @@
   },
   "headlines": [
    {
-    "title": "ประจวบ อย่างโหดไล่ถล่มนครพนม – ศรีสะเกษทุบสมุยผ่านเข้ารอบ 16 ทีมเอฟเอคัพ",
+    "title": "โค้ชเตี้ย จ่อพาต่อพิฆาตสร้างประวัติศาสตร์สโมสรคว้าแชมป์เลกแรกไทยลีกฤดูกาลนี้",
     "source": "ข่าวสด",
-    "date": "2026-12-15"
+    "date": "2026-12-18"
    }
   ]
  },
@@ -3040,14 +3035,14 @@
     "date": "2026-12-17"
    },
    {
-    "title": "Carabao Cup semifinal draw: Liverpool to face Palace, holders Man City get Everton",
-    "source": "ESPN",
-    "date": "2026-12-17"
+    "title": "Players will be happy to join Man City - Maresca",
+    "source": "BBC Sport",
+    "date": "2026-12-18"
    },
    {
-    "title": "Man City to face Everton, Liverpool land Palace in EFL Cup semis",
-    "source": "BBC Sport",
-    "date": "2026-12-17"
+    "title": "Enzo Maresca: Man City uncertainty won't impact January transfers",
+    "source": "ESPN",
+    "date": "2026-12-18"
    }
   ]
  },
@@ -3514,13 +3509,6 @@
     "away": "AC Milan",
     "score": "1-2"
    }
-  ],
-  "headlines": [
-   {
-    "title": "Ruben Amorim: AC Milan must win games like Napoli to be 'real' Serie A contender",
-    "source": "ESPN",
-    "date": "2026-12-14"
-   }
   ]
  },
  "e401879200": {
@@ -3762,14 +3750,14 @@
   ],
   "headlines": [
    {
-    "title": "แมนซิตี้ชนเอฟเวอร์ตัน ลิเวอร์พูลปะทะพาเลซ รอบตัดเชือก คาราบาวคัพ",
-    "source": "มติชน",
-    "date": "2026-12-17"
+    "title": "ฟริมปง เปิดใจถึงความรู้สึกในการอยู่กับ ลิเวอร์พูล และการร่วมงานกับ อิราโอลา",
+    "source": "ข่าวสด",
+    "date": "2026-12-18"
    },
    {
-    "title": "ลิเวอร์พูลฉะคริสตัล พาเลซ – เอฟเวอร์ตันเจอแมนฯ ซิตี้รอบตัดเชือก คาราบาว คัพ",
+    "title": "พอล อินซ์ อดีตนักเตะ แมนยู-ลิเวอร์พูล โดน 5 คดี เมาขับ-ทำร้าย ตำรวจ-ไม่ให้ตรวจแอลกอฮอล์",
     "source": "ข่าวสด",
-    "date": "2026-12-17"
+    "date": "2026-12-18"
    },
    {
     "title": "Carabao Cup semifinal draw: Liverpool to face Palace, holders Man City get Everton",
@@ -4705,9 +4693,9 @@
   ],
   "headlines": [
    {
-    "title": "รีล ซาราโกซ่า ประณามแฟนบอลหลังก่อเหตุโจมตีรถบัสบาร์ซ่าก่อนเกม",
-    "source": "มติชน",
-    "date": "2026-12-16"
+    "title": "Beer at Real Madrid and Barcelona? LaLiga chief wants ban ended",
+    "source": "ESPN",
+    "date": "2026-12-18"
    },
    {
     "title": "Gabriel Jesus' biggest problem is Raphinha - Barcelona boss Flick",
@@ -4715,5 +4703,584 @@
     "date": "2026-12-16"
    }
   ]
+ },
+ "s2544295": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Sunday, 20 December 2026 at 18:00",
+  "venue": "Chang Arena",
+  "home": {
+   "name": "Buriram United",
+   "thai_name": "บุรีรัมย์ ยูไนเต็ด",
+   "table": {
+    "position": 3,
+    "of": 16,
+    "played": 10,
+    "won": 6,
+    "drawn": 3,
+    "lost": 1,
+    "goals_for": 20,
+    "goals_against": 11,
+    "goal_difference": 9,
+    "points": 21
+   }
+  },
+  "away": {
+   "name": "Lamphun Warrior",
+   "thai_name": "ลำพูน วอริเออร์",
+   "table": {
+    "position": 12,
+    "of": 16,
+    "played": 12,
+    "won": 4,
+    "drawn": 2,
+    "lost": 6,
+    "goals_for": 18,
+    "goals_against": 21,
+    "goal_difference": -3,
+    "points": 14
+   }
+  },
+  "headlines": [
+   {
+    "title": "ศรีสะเกษ เปิดบ้านรับมือแบงค็อก – บุรีรัมย์เยือนหนองบัวรอบ 16 ทีมถ้วยเมืองไทยคัพ",
+    "source": "ข่าวสด",
+    "date": "2026-12-17"
+   },
+   {
+    "title": "บุรีรัมย์ บุกเฉือน มะนิลา ดิกเกอร์ เก็บชัยนัดแรกศึกอาเซียน ชอปปี้ คัพ",
+    "source": "ข่าวสด",
+    "date": "2026-12-16"
+   },
+   {
+    "title": "Buriram United unconvincing but finally off the mark in ASEAN Club Championship",
+    "source": "ESPN",
+    "date": "2026-12-16"
+   }
+  ]
+ },
+ "s2544294": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Sunday, 20 December 2026 at 18:00",
+  "venue": "Chonburi Daikin Stadium",
+  "home": {
+   "name": "Chonburi",
+   "thai_name": "ชลบุรี เอฟซี",
+   "table": {
+    "position": 14,
+    "of": 16,
+    "played": 12,
+    "won": 4,
+    "drawn": 1,
+    "lost": 7,
+    "goals_for": 15,
+    "goals_against": 18,
+    "goal_difference": -3,
+    "points": 13,
+    "place_means": "Relegation"
+   }
+  },
+  "away": {
+   "name": "Ayutthaya United",
+   "thai_name": "อยุธยา ยูไนเต็ด",
+   "table": {
+    "position": 5,
+    "of": 16,
+    "played": 12,
+    "won": 5,
+    "drawn": 4,
+    "lost": 3,
+    "goals_for": 19,
+    "goals_against": 14,
+    "goal_difference": 5,
+    "points": 19
+   }
+  }
+ },
+ "e401874836": {
+  "competition": "Serie A",
+  "kick_off_bangkok_time": "Sunday, 20 December 2026 at 18:30",
+  "venue": "Stadio Artemio Franchi",
+  "home": {
+   "name": "Fiorentina",
+   "thai_name": "ฟิออเรนตินา",
+   "table": {
+    "position": 16,
+    "of": 20,
+    "played": 15,
+    "won": 3,
+    "drawn": 3,
+    "lost": 9,
+    "goals_for": 20,
+    "goals_against": 31,
+    "goal_difference": -11,
+    "points": 12
+   },
+   "home_record": {
+    "played": 7,
+    "won": 1,
+    "drawn": 3,
+    "lost": 3,
+    "goals_for": 10,
+    "goals_against": 14
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-23",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Monza",
+     "score": "0-3",
+     "result": "lost"
+    },
+    {
+     "date": "2026-11-29",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Udinese",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-07",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Cagliari",
+     "score": "3-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-13",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Parma",
+     "score": "0-1",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-16",
+     "competition": "2026-27 Coppa Italia",
+     "played": "away",
+     "opponent": "Napoli",
+     "score": "1-1",
+     "result": "won",
+     "note": "decided on penalties"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Mateo Pellegrino",
+     "matches": 15,
+     "goals": 6
+    },
+    {
+     "name": "Franco Mastantuono",
+     "matches": 15,
+     "goals": 4
+    },
+    {
+     "name": "Alieu Njie",
+     "matches": 13,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Álex Jiménez",
+     "matches": 14,
+     "assists": 3
+    },
+    {
+     "name": "Cher Ndour",
+     "matches": 15,
+     "assists": 2
+    },
+    {
+     "name": "Alieu Njie",
+     "matches": 13,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Bologna",
+   "thai_name": "โบโลญญา",
+   "table": {
+    "position": 8,
+    "of": 20,
+    "played": 15,
+    "won": 6,
+    "drawn": 4,
+    "lost": 5,
+    "goals_for": 19,
+    "goals_against": 17,
+    "goal_difference": 2,
+    "points": 22
+   },
+   "away_record": {
+    "played": 8,
+    "won": 4,
+    "drawn": 1,
+    "lost": 3,
+    "goals_for": 11,
+    "goals_against": 8
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-22",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "Udinese",
+     "score": "1-1",
+     "result": "drew"
+    },
+    {
+     "date": "2026-11-27",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Venezia",
+     "score": "0-0",
+     "result": "drew"
+    },
+    {
+     "date": "2026-12-04",
+     "competition": "2026-27 Italian Serie A",
+     "played": "home",
+     "opponent": "AS Roma",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 Italian Serie A",
+     "played": "away",
+     "opponent": "Como",
+     "score": "1-2",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-15",
+     "competition": "2026-27 Coppa Italia",
+     "played": "home",
+     "opponent": "Palermo",
+     "score": "1-1",
+     "result": "won",
+     "note": "decided on penalties"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Federico Bernardeschi",
+     "matches": 15,
+     "goals": 3
+    },
+    {
+     "name": "Tommaso Pobega",
+     "matches": 14,
+     "goals": 3
+    },
+    {
+     "name": "Samuel Mbangula",
+     "matches": 8,
+     "goals": 3
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Juan Miranda",
+     "matches": 12,
+     "assists": 6
+    },
+    {
+     "name": "Nicolò Cambiaghi",
+     "matches": 15,
+     "assists": 3
+    },
+    {
+     "name": "Jens Odgaard",
+     "matches": 13,
+     "assists": 2
+    }
+   ]
+  },
+  "previous_meetings_latest_first": [
+   {
+    "date": "2026-01-18",
+    "home": "Bologna",
+    "away": "Fiorentina",
+    "score": "1-2"
+   },
+   {
+    "date": "2025-10-26",
+    "home": "Fiorentina",
+    "away": "Bologna",
+    "score": "2-2"
+   },
+   {
+    "date": "2025-05-18",
+    "home": "Fiorentina",
+    "away": "Bologna",
+    "score": "3-2"
+   }
+  ]
+ },
+ "s2544296": {
+  "competition": "Thai League",
+  "round": "Matchday 13",
+  "kick_off_bangkok_time": "Sunday, 20 December 2026 at 18:30",
+  "venue": "Ratchaburi Stadium",
+  "home": {
+   "name": "Ratchaburi",
+   "thai_name": "ราชบุรี เอฟซี",
+   "table": {
+    "position": 11,
+    "of": 16,
+    "played": 11,
+    "won": 4,
+    "drawn": 2,
+    "lost": 5,
+    "goals_for": 20,
+    "goals_against": 15,
+    "goal_difference": 5,
+    "points": 14
+   }
+  },
+  "away": {
+   "name": "Pattani",
+   "thai_name": "ปัตตานี เอฟซี",
+   "table": {
+    "position": 15,
+    "of": 16,
+    "played": 12,
+    "won": 2,
+    "drawn": 2,
+    "lost": 8,
+    "goals_for": 12,
+    "goals_against": 30,
+    "goal_difference": -18,
+    "points": 8,
+    "place_means": "Relegation"
+   }
+  },
+  "headlines": [
+   {
+    "title": "เอเอฟซี ลงโทษปรับเงินราชบุรี กว่า 1 แสนบาท ใส่เสื้อวัดระสิทธิภาพการเล่นผิดระเบียบ",
+    "source": "มติชน",
+    "date": "2026-12-18"
+   },
+   {
+    "title": "เอเอฟซี สั่งปรับราชบุรีเป็นแสนใส่ชุดวัดประสิทธิภาพการเล่นผิดระเบียบถ้วยใหญ่เอเชีย",
+    "source": "ข่าวสด",
+    "date": "2026-12-18"
+   }
+  ]
+ },
+ "e401882759": {
+  "competition": "La Liga",
+  "kick_off_bangkok_time": "Sunday, 20 December 2026 at 20:00",
+  "venue": "Estadio de Vallecas",
+  "home": {
+   "name": "Rayo Vallecano",
+   "thai_name": "ราโย บาเยกาโน",
+   "table": {
+    "position": 14,
+    "of": 20,
+    "played": 16,
+    "won": 5,
+    "drawn": 3,
+    "lost": 8,
+    "goals_for": 18,
+    "goals_against": 30,
+    "goal_difference": -12,
+    "points": 18
+   },
+   "home_record": {
+    "played": 8,
+    "won": 4,
+    "drawn": 1,
+    "lost": 3,
+    "goals_for": 11,
+    "goals_against": 14
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Real Betis",
+     "score": "1-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-01",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "CE Europa",
+     "score": "4-4",
+     "result": "lost",
+     "note": "decided on penalties"
+    },
+    {
+     "date": "2026-12-05",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Levante",
+     "score": "2-1",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-09",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Athletic Club",
+     "score": "0-5",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Villarreal",
+     "score": "0-2",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Sergio Camello",
+     "matches": 15,
+     "goals": 7
+    },
+    {
+     "name": "Álvaro García",
+     "matches": 15,
+     "goals": 4
+    },
+    {
+     "name": "Jorge de Frutos",
+     "matches": 14,
+     "goals": 4
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Unai López",
+     "matches": 15,
+     "assists": 3
+    },
+    {
+     "name": "Sergio Camello",
+     "matches": 15,
+     "assists": 2
+    },
+    {
+     "name": "Álvaro García",
+     "matches": 15,
+     "assists": 2
+    }
+   ]
+  },
+  "away": {
+   "name": "Málaga",
+   "thai_name": "มาลากา",
+   "table": {
+    "position": 20,
+    "of": 20,
+    "played": 16,
+    "won": 0,
+    "drawn": 5,
+    "lost": 11,
+    "goals_for": 13,
+    "goals_against": 40,
+    "goal_difference": -27,
+    "points": 5,
+    "place_means": "Relegation"
+   },
+   "away_record": {
+    "played": 8,
+    "won": 0,
+    "drawn": 2,
+    "lost": 6,
+    "goals_for": 4,
+    "goals_against": 18
+   },
+   "last_matches": [
+    {
+     "date": "2026-11-28",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Athletic Club",
+     "score": "3-4",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-03",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "Coria",
+     "score": "2-0",
+     "result": "won"
+    },
+    {
+     "date": "2026-12-07",
+     "competition": "2026-27 LALIGA",
+     "played": "away",
+     "opponent": "Sevilla",
+     "score": "1-6",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-12",
+     "competition": "2026-27 LALIGA",
+     "played": "home",
+     "opponent": "Barcelona",
+     "score": "0-6",
+     "result": "lost"
+    },
+    {
+     "date": "2026-12-15",
+     "competition": "2026-27 Spanish Copa del Rey",
+     "played": "away",
+     "opponent": "CE Europa",
+     "score": "0-1",
+     "result": "lost"
+    }
+   ],
+   "top_scorers_in_this_competition": [
+    {
+     "name": "Adrián Niño",
+     "matches": 12,
+     "goals": 7
+    },
+    {
+     "name": "Carlos Dotor",
+     "matches": 12,
+     "goals": 2
+    },
+    {
+     "name": "Chupete",
+     "matches": 16,
+     "goals": 1
+    }
+   ],
+   "most_assists_in_this_competition": [
+    {
+     "name": "Pablo Martínez",
+     "matches": 12,
+     "assists": 2
+    },
+    {
+     "name": "David Larrubia",
+     "matches": 16,
+     "assists": 1
+    },
+    {
+     "name": "Ramón Enríquez",
+     "matches": 14,
+     "assists": 1
+    }
+   ]
+  }
  }
 }
