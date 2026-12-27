@@ -1,187 +1,4 @@
 {
- "s2544310": {
-  "competition": "Thai League",
-  "round": "Matchday 15",
-  "kick_off_bangkok_time": "Sunday, 27 December 2026 at 18:00",
-  "venue": "Chonburi Daikin Stadium",
-  "home": {
-   "name": "Chonburi",
-   "thai_name": "ชลบุรี เอฟซี",
-   "table": {
-    "position": 13,
-    "of": 16,
-    "played": 14,
-    "won": 4,
-    "drawn": 3,
-    "lost": 7,
-    "goals_for": 17,
-    "goals_against": 20,
-    "goal_difference": -3,
-    "points": 15
-   }
-  },
-  "away": {
-   "name": "Sukhothai",
-   "thai_name": "สุโขทัย เอฟซี",
-   "table": {
-    "position": 12,
-    "of": 16,
-    "played": 14,
-    "won": 4,
-    "drawn": 4,
-    "lost": 6,
-    "goals_for": 18,
-    "goals_against": 25,
-    "goal_difference": -7,
-    "points": 16
-   }
-  },
-  "headlines": [
-   {
-    "title": "ปัตตานี เอฟซี 10 คนไล่เจ๊า ชลบุรี เอฟซี แบ่งแต้มสำเร็จ ศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-24"
-   }
-  ]
- },
- "s2544311": {
-  "competition": "Thai League",
-  "round": "Matchday 15",
-  "kick_off_bangkok_time": "Sunday, 27 December 2026 at 18:00",
-  "venue": "Ratchaburi Stadium",
-  "home": {
-   "name": "Ratchaburi",
-   "thai_name": "ราชบุรี เอฟซี",
-   "table": {
-    "position": 6,
-    "of": 16,
-    "played": 13,
-    "won": 6,
-    "drawn": 2,
-    "lost": 5,
-    "goals_for": 25,
-    "goals_against": 17,
-    "goal_difference": 8,
-    "points": 20
-   }
-  },
-  "away": {
-   "name": "Rasisalai United",
-   "thai_name": "ราษีไศล ยูไนเต็ด",
-   "table": {
-    "position": 16,
-    "of": 16,
-    "played": 14,
-    "won": 2,
-    "drawn": 1,
-    "lost": 11,
-    "goals_for": 15,
-    "goals_against": 35,
-    "goal_difference": -20,
-    "points": 7,
-    "place_means": "Relegation"
-   }
-  },
-  "headlines": [
-   {
-    "title": "ราชบุรี เอฟซี รัวแซงดับ ลำพูน วอริเออร์ คว้าสามแต้ม ศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-24"
-   }
-  ]
- },
- "s2544312": {
-  "competition": "Thai League",
-  "round": "Matchday 15",
-  "kick_off_bangkok_time": "Sunday, 27 December 2026 at 18:30",
-  "venue": "Sri Nakhon Lamduan Stadium",
-  "home": {
-   "name": "Sisaket United",
-   "thai_name": "ศรีสะเกษ ยูไนเต็ด",
-   "table": {
-    "position": 11,
-    "of": 16,
-    "played": 13,
-    "won": 5,
-    "drawn": 3,
-    "lost": 5,
-    "goals_for": 18,
-    "goals_against": 22,
-    "goal_difference": -4,
-    "points": 18
-   }
-  },
-  "away": {
-   "name": "Pattani",
-   "thai_name": "ปัตตานี เอฟซี",
-   "table": {
-    "position": 15,
-    "of": 16,
-    "played": 14,
-    "won": 2,
-    "drawn": 3,
-    "lost": 9,
-    "goals_for": 13,
-    "goals_against": 33,
-    "goal_difference": -20,
-    "points": 9,
-    "place_means": "Relegation"
-   }
-  },
-  "headlines": [
-   {
-    "title": "ปัตตานี เอฟซี 10 คนไล่เจ๊า ชลบุรี เอฟซี แบ่งแต้มสำเร็จ ศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-24"
-   }
-  ]
- },
- "s2544313": {
-  "competition": "Thai League",
-  "round": "Matchday 15",
-  "kick_off_bangkok_time": "Sunday, 27 December 2026 at 19:00",
-  "venue": "True BG Stadium",
-  "home": {
-   "name": "BG Pathum United",
-   "thai_name": "บีจี ปทุม ยูไนเต็ด",
-   "table": {
-    "position": 10,
-    "of": 16,
-    "played": 11,
-    "won": 5,
-    "drawn": 4,
-    "lost": 2,
-    "goals_for": 15,
-    "goals_against": 9,
-    "goal_difference": 6,
-    "points": 19
-   }
-  },
-  "away": {
-   "name": "Lamphun Warrior",
-   "thai_name": "ลำพูน วอริเออร์",
-   "table": {
-    "position": 14,
-    "of": 16,
-    "played": 14,
-    "won": 4,
-    "drawn": 2,
-    "lost": 8,
-    "goals_for": 21,
-    "goals_against": 29,
-    "goal_difference": -8,
-    "points": 14,
-    "place_means": "Relegation"
-   }
-  },
-  "headlines": [
-   {
-    "title": "ราชบุรี เอฟซี รัวแซงดับ ลำพูน วอริเออร์ คว้าสามแต้ม ศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-24"
-   }
-  ]
- },
  "e401878736": {
   "competition": "Premier League",
   "kick_off_bangkok_time": "Sunday, 27 December 2026 at 21:00",
@@ -387,6 +204,11 @@
    ]
   },
   "headlines": [
+   {
+    "title": "Premier League live updates: Chelsea visit Lampard's Coventry",
+    "source": "ESPN",
+    "date": "2026-12-27"
+   },
    {
     "title": "No beef with Frank Lampard over '05 ankle break in Chelsea - Liverpool clash - Xabi Alonso",
     "source": "ESPN",
@@ -621,14 +443,14 @@
   ],
   "headlines": [
    {
-    "title": "บาเยิร์นเล็งคว้าแรชฟอร์ดเสริมแนวรุกตลาดหน้าหนาว หลังเคนเจ็บยาว แมนยูไม่อยากปล่อยตัว",
+    "title": "พอชหวังใช้ประสบการณ์พาเอสปันญ่อลหนีตาย พาแมนยูกลับมาโชว์ฟอร์มโหดอีกครั้ง",
     "source": "มติชน",
     "date": "2026-12-27"
    },
    {
-    "title": "ดาร์วิน นูนเญซ อดีตกองหน้า ลิเวอร์พูล ตัดสินใจแล้วย้ายร่วมทัพ แมนยู หรือไม่",
+    "title": "เปิดช่องทางถ่ายทอดสด แมนยู ลุ้นหนีบ๊วยเปิดบ้านรับมือ ฟอเรสต์ – อาร์เซนอล เยือน พาเลซ",
     "source": "ข่าวสด",
-    "date": "2026-12-26"
+    "date": "2026-12-27"
    },
    {
     "title": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
@@ -876,13 +698,13 @@
   ],
   "headlines": [
    {
-    "title": "อาร์เซน่อลยังอยากได้วินิซิอุสร่วมทัพ รีล มาดริดก็อยากปล่อย เอเย่นต์นักเตะแนะให้ย้าย",
-    "source": "มติชน",
-    "date": "2026-12-25"
+    "title": "เปิดช่องทางถ่ายทอดสด แมนยู ลุ้นหนีบ๊วยเปิดบ้านรับมือ ฟอเรสต์ – อาร์เซนอล เยือน พาเลซ",
+    "source": "ข่าวสด",
+    "date": "2026-12-27"
    },
    {
-    "title": "อาร์เซนอล ส่อหวนปิดดีล วินิซิอุส จูเนียร์ เสริมแกร่งเกมรุก – คนใกล้ชิดหนุนย้ายทีม",
-    "source": "ข่าวสด",
+    "title": "อาร์เซน่อลยังอยากได้วินิซิอุสร่วมทัพ รีล มาดริดก็อยากปล่อย เอเย่นต์นักเตะแนะให้ย้าย",
+    "source": "มติชน",
     "date": "2026-12-25"
    },
    {
