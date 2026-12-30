@@ -1,712 +1,4 @@
 {
- "e401879190": {
-  "competition": "Premier League",
-  "kick_off_bangkok_time": "Wednesday, 30 December 2026 at 02:30",
-  "venue": "The MKM Stadium",
-  "home": {
-   "name": "Hull City",
-   "thai_name": "ฮัลล์ ซิตี้",
-   "table": {
-    "position": 9,
-    "of": 20,
-    "played": 17,
-    "won": 6,
-    "drawn": 7,
-    "lost": 4,
-    "goals_for": 23,
-    "goals_against": 17,
-    "goal_difference": 6,
-    "points": 25
-   },
-   "home_record": {
-    "played": 9,
-    "won": 3,
-    "drawn": 6,
-    "lost": 0,
-    "goals_for": 13,
-    "goals_against": 7
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-02",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Nottingham Forest",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-05",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "AFC Bournemouth",
-     "score": "2-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-14",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Tottenham Hotspur",
-     "score": "2-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-19",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Manchester City",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Liverpool",
-     "score": "1-1",
-     "result": "drew"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Oliver McBurnie",
-     "matches": 14,
-     "goals": 7
-    },
-    {
-     "name": "Mohamed Belloumi",
-     "matches": 16,
-     "goals": 4
-    },
-    {
-     "name": "Semi Ajayi",
-     "matches": 17,
-     "goals": 1
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Mohamed Belloumi",
-     "matches": 16,
-     "assists": 3
-    },
-    {
-     "name": "Oliver McBurnie",
-     "matches": 14,
-     "assists": 3
-    },
-    {
-     "name": "Regan Slater",
-     "matches": 17,
-     "assists": 2
-    }
-   ]
-  },
-  "away": {
-   "name": "Leeds United",
-   "thai_name": "ลีดส์ ยูไนเต็ด",
-   "table": {
-    "position": 6,
-    "of": 20,
-    "played": 17,
-    "won": 7,
-    "drawn": 6,
-    "lost": 4,
-    "goals_for": 22,
-    "goals_against": 14,
-    "goal_difference": 8,
-    "points": 27
-   },
-   "away_record": {
-    "played": 9,
-    "won": 2,
-    "drawn": 3,
-    "lost": 4,
-    "goals_for": 7,
-    "goals_against": 10
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-02",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Manchester City",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-05",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Ipswich Town",
-     "score": "2-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-12",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Liverpool",
-     "score": "0-0",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-19",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Fulham",
-     "score": "3-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Aston Villa",
-     "score": "0-2",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Dominic Calvert-Lewin",
-     "matches": 17,
-     "goals": 9
-    },
-    {
-     "name": "Noah Okafor",
-     "matches": 14,
-     "goals": 4
-    },
-    {
-     "name": "Jayden Bogle",
-     "matches": 16,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Tarik Muharemovic",
-     "matches": 17,
-     "assists": 2
-    },
-    {
-     "name": "Dominic Calvert-Lewin",
-     "matches": 17,
-     "assists": 2
-    },
-    {
-     "name": "Harry Wilson",
-     "matches": 15,
-     "assists": 2
-    }
-   ]
-  },
-  "headlines": [
-   {
-    "title": "อิราโอลา โวยผู้ตัดสินเป่าพลาดหลายครั้งเกม ลิเวอร์พูล บุกเจ๊า ฮัลล์ ซิตี้",
-    "source": "ข่าวสด",
-    "date": "2026-12-26"
-   },
-   {
-    "title": "ลิเวอร์พูล นำก่อนสุดท้ายแค่เจ๊า ฮัลล์ ซิตี้ – ชวดขึ้นอันดับ 3 พรีเมียร์ลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-26"
-   },
-   {
-    "title": "The referee 'panicked' - Iraola critical over Hull equaliser",
-    "source": "BBC Sport",
-    "date": "2026-12-26"
-   }
-  ]
- },
- "e401879186": {
-  "competition": "Premier League",
-  "kick_off_bangkok_time": "Wednesday, 30 December 2026 at 02:30",
-  "venue": "Tottenham Hotspur Stadium",
-  "home": {
-   "name": "Tottenham Hotspur",
-   "thai_name": "ท็อตแน่ม ฮ็อทสเปอร์",
-   "table": {
-    "position": 11,
-    "of": 20,
-    "played": 17,
-    "won": 6,
-    "drawn": 5,
-    "lost": 6,
-    "goals_for": 18,
-    "goals_against": 17,
-    "goal_difference": 1,
-    "points": 23
-   },
-   "home_record": {
-    "played": 9,
-    "won": 4,
-    "drawn": 3,
-    "lost": 2,
-    "goals_for": 12,
-    "goals_against": 8
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-03",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Fulham",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-06",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Arsenal",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-14",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Hull City",
-     "score": "0-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-19",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Liverpool",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "AFC Bournemouth",
-     "score": "1-0",
-     "result": "won"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "James Maddison",
-     "matches": 12,
-     "goals": 5
-    },
-    {
-     "name": "Jan Paul van Hecke",
-     "matches": 16,
-     "goals": 2
-    },
-    {
-     "name": "Dominic Solanke",
-     "matches": 16,
-     "goals": 2
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Mohammed Kudus",
-     "matches": 16,
-     "assists": 4
-    },
-    {
-     "name": "Andy Robertson",
-     "matches": 15,
-     "assists": 4
-    },
-    {
-     "name": "Dominic Solanke",
-     "matches": 16,
-     "assists": 1
-    }
-   ]
-  },
-  "away": {
-   "name": "Brighton & Hove Albion",
-   "thai_name": "ไบรท์ตัน",
-   "table": {
-    "position": 3,
-    "of": 20,
-    "played": 17,
-    "won": 10,
-    "drawn": 3,
-    "lost": 4,
-    "goals_for": 36,
-    "goals_against": 11,
-    "goal_difference": 25,
-    "points": 33,
-    "place_means": "Champions League"
-   },
-   "away_record": {
-    "played": 9,
-    "won": 4,
-    "drawn": 2,
-    "lost": 3,
-    "goals_for": 15,
-    "goals_against": 8
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-10",
-     "competition": "2026-27 UEFA Conference League",
-     "played": "home",
-     "opponent": "AS Monaco",
-     "score": "2-2",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-13",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Everton",
-     "score": "2-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-17",
-     "competition": "2026-27 UEFA Conference League",
-     "played": "away",
-     "opponent": "Panathinaikos",
-     "score": "1-1",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-20",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Ipswich Town",
-     "score": "4-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Fulham",
-     "score": "4-0",
-     "result": "won"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Pascal Gross",
-     "matches": 17,
-     "goals": 6
-    },
-    {
-     "name": "Charalambos Kostoulas",
-     "matches": 17,
-     "goals": 5
-    },
-    {
-     "name": "Jack Hinshelwood",
-     "matches": 11,
-     "goals": 5
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Maxim De Cuyper",
-     "matches": 17,
-     "assists": 6
-    },
-    {
-     "name": "Pascal Gross",
-     "matches": 17,
-     "assists": 4
-    },
-    {
-     "name": "Diego Gómez",
-     "matches": 17,
-     "assists": 4
-    }
-   ]
-  },
-  "previous_meetings_latest_first": [
-   {
-    "date": "2026-04-18",
-    "home": "Tottenham Hotspur",
-    "away": "Brighton & Hove Albion",
-    "score": "2-2"
-   },
-   {
-    "date": "2025-09-20",
-    "home": "Brighton & Hove Albion",
-    "away": "Tottenham Hotspur",
-    "score": "2-2"
-   },
-   {
-    "date": "2025-05-25",
-    "home": "Tottenham Hotspur",
-    "away": "Brighton & Hove Albion",
-    "score": "1-4"
-   }
-  ],
-  "headlines": [
-   {
-    "title": "สเปอร์ส เฉือน บอร์นมัธ – ไบรตัน บุกถล่ม ฟูแลม แซงขึ้นรองจ่าฝูง พรีเมียร์ลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-26"
-   },
-   {
-    "title": "Tottenham's Roberto De Zerbi backs former club Brighton as genuine title contenders",
-    "source": "ESPN",
-    "date": "2026-12-28"
-   }
-  ]
- },
- "e401879192": {
-  "competition": "Premier League",
-  "kick_off_bangkok_time": "Wednesday, 30 December 2026 at 03:15",
-  "venue": "Hill Dickinson Stadium",
-  "home": {
-   "name": "Everton",
-   "thai_name": "เอฟเวอร์ตัน",
-   "table": {
-    "position": 14,
-    "of": 20,
-    "played": 17,
-    "won": 4,
-    "drawn": 6,
-    "lost": 7,
-    "goals_for": 18,
-    "goals_against": 25,
-    "goal_difference": -7,
-    "points": 18
-   },
-   "home_record": {
-    "played": 8,
-    "won": 3,
-    "drawn": 3,
-    "lost": 2,
-    "goals_for": 11,
-    "goals_against": 10
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-06",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Fulham",
-     "score": "2-2",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-13",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Brighton & Hove Albion",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-17",
-     "competition": "2026-27 English Carabao Cup",
-     "played": "away",
-     "opponent": "Fleetwood Town",
-     "score": "4-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-20",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Nottingham Forest",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Sunderland",
-     "score": "0-2",
-     "result": "lost"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Thierno Barry",
-     "matches": 17,
-     "goals": 7
-    },
-    {
-     "name": "Kiernan Dewsbury-Hall",
-     "matches": 17,
-     "goals": 4
-    },
-    {
-     "name": "Harrison Armstrong",
-     "matches": 17,
-     "goals": 1
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Thierno Barry",
-     "matches": 17,
-     "assists": 2
-    },
-    {
-     "name": "Kiernan Dewsbury-Hall",
-     "matches": 17,
-     "assists": 1
-    },
-    {
-     "name": "Harrison Armstrong",
-     "matches": 17,
-     "assists": 1
-    }
-   ]
-  },
-  "away": {
-   "name": "Manchester City",
-   "thai_name": "แมนเชสเตอร์ ซิตี้",
-   "table": {
-    "position": 2,
-    "of": 20,
-    "played": 17,
-    "won": 10,
-    "drawn": 4,
-    "lost": 3,
-    "goals_for": 34,
-    "goals_against": 22,
-    "goal_difference": 12,
-    "points": 34,
-    "place_means": "Champions League"
-   },
-   "away_record": {
-    "played": 8,
-    "won": 4,
-    "drawn": 2,
-    "lost": 2,
-    "goals_for": 15,
-    "goals_against": 10
-   },
-   "last_matches": [
-    {
-     "date": "2026-12-08",
-     "competition": "2026-27 UEFA Champions League",
-     "played": "away",
-     "opponent": "Barcelona",
-     "score": "1-2",
-     "result": "lost"
-    },
-    {
-     "date": "2026-12-12",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Chelsea",
-     "score": "3-3",
-     "result": "drew"
-    },
-    {
-     "date": "2026-12-15",
-     "competition": "2026-27 English Carabao Cup",
-     "played": "home",
-     "opponent": "Bradford City",
-     "score": "5-0",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-19",
-     "competition": "2026-27 English Premier League",
-     "played": "home",
-     "opponent": "Hull City",
-     "score": "2-1",
-     "result": "won"
-    },
-    {
-     "date": "2026-12-26",
-     "competition": "2026-27 English Premier League",
-     "played": "away",
-     "opponent": "Newcastle United",
-     "score": "2-1",
-     "result": "won"
-    }
-   ],
-   "top_scorers_in_this_competition": [
-    {
-     "name": "Erling Haaland",
-     "matches": 17,
-     "goals": 16
-    },
-    {
-     "name": "Rayan Cherki",
-     "matches": 14,
-     "goals": 5
-    },
-    {
-     "name": "Enzo Fernández",
-     "matches": 15,
-     "goals": 3
-    }
-   ],
-   "most_assists_in_this_competition": [
-    {
-     "name": "Josko Gvardiol",
-     "matches": 17,
-     "assists": 6
-    },
-    {
-     "name": "Iliman Ndiaye",
-     "matches": 15,
-     "assists": 3
-    },
-    {
-     "name": "Jérémy Doku",
-     "matches": 13,
-     "assists": 3
-    }
-   ]
-  },
-  "previous_meetings_latest_first": [
-   {
-    "date": "2026-05-04",
-    "home": "Everton",
-    "away": "Manchester City",
-    "score": "3-3"
-   },
-   {
-    "date": "2025-10-18",
-    "home": "Manchester City",
-    "away": "Everton",
-    "score": "2-0"
-   },
-   {
-    "date": "2025-04-19",
-    "home": "Everton",
-    "away": "Manchester City",
-    "score": "0-2"
-   }
-  ],
-  "headlines": [
-   {
-    "title": "เอฟเวอร์ตันอาจปลดมอยส์ถ้าพ้นไม่ดีขึ้น เล็งฮาวคุมแทน",
-    "source": "มติชน",
-    "date": "2026-12-29"
-   },
-   {
-    "title": "อยู่ไม่ไหว รายอัน แชร์กคี เปิดทางอำลา แมนฯ ซิตี้ ในตลาดแข้งหน้าหนาวนี้",
-    "source": "ข่าวสด",
-    "date": "2026-12-29"
-   },
-   {
-    "title": "Everton owners at heart of crisis - but Moyes must also take blame",
-    "source": "BBC Sport",
-    "date": "2026-12-28"
-   },
-   {
-    "title": "Donnarumma needs to be taken out of Man City team - Rooney",
-    "source": "BBC Sport",
-    "date": "2026-12-27"
-   }
-  ]
- },
  "s2544260": {
   "competition": "Thai League",
   "round": "Matchday 9",
@@ -796,19 +88,14 @@
   },
   "headlines": [
    {
-    "title": "การท่าเรือ ได้เปรียบูผู้เล่นตั้งแต่ครึ่งแรกโดนอุทัยธานีเชือด ประจวบยังยึดจ่าฝูงแน่น",
-    "source": "ข่าวสด",
-    "date": "2026-12-26"
-   },
-   {
-    "title": "Ipswich in advance talks with Carlos Corberan over head coach role - reports",
+    "title": "Onuoha: Man City 'missed an opportunity' against Everton",
     "source": "ESPN",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
    },
    {
-    "title": "McNulty's Premier League half-term report: How have teams fared so far?",
+    "title": "'Passports out for Farke' - why Leeds fans are dreaming of Europe",
     "source": "BBC Sport",
-    "date": "2026-12-28"
+    "date": "2026-12-29"
    }
   ]
  },
@@ -1264,11 +551,6 @@
     "title": "เจา เปรโดร แฮตทริก! เชลซี บุกขย่ม ‘โคเวนทรี’ 3-1 พุ่งมายึดอันดับ 8",
     "source": "มติชน",
     "date": "2026-12-27"
-   },
-   {
-    "title": "Joao Pedro scores hat-trick as Chelsea win at Coventry",
-    "source": "BBC Sport",
-    "date": "2026-12-27"
    }
   ]
  },
@@ -1500,22 +782,22 @@
   ],
   "headlines": [
    {
+    "title": "‘แมน ซิตี้’ บุกเจ๊า ‘เอฟเวอร์ตัน’ สุดจืด 0-0 ขยับไล่ตามจ่าฝูงอาร์เซน่อล 3 แต้ม",
+    "source": "มติชน",
+    "date": "2026-12-29"
+   },
+   {
     "title": "อาร์เตตา รับผิดหวัง อาร์เซนอล แค่เจ๊า พาเลซ – ติงลูกทีมใช้โอกาสเปลือง",
     "source": "ข่าวสด",
     "date": "2026-12-28"
    },
    {
-    "title": "อาร์เตต้าเดือดเกมรับปืนใหญ่รั่ว เสียประตู 9 เกมติด ผิดหวังได้แค่แต้มเดียวจากทีมรองบ๊วย",
-    "source": "มติชน",
-    "date": "2026-12-28"
-   },
-   {
-    "title": "Arsenal's Mikel Arteta: Premier League 'more difficult now for creative players'",
+    "title": "Mikel Arteta hints at increased Arsenal role for Max Dowman",
     "source": "ESPN",
     "date": "2026-12-29"
    },
    {
-    "title": "Youth, exits and a left-side issue - Arsenal's transfer dilemmas",
+    "title": "Arsenal must use 'special talent' Dowman - Arteta",
     "source": "BBC Sport",
     "date": "2026-12-29"
    }
@@ -1741,13 +1023,13 @@
   ],
   "headlines": [
    {
-    "title": "ลือ! อีลอน มัสก์ สนใจร่วมทุนซื้อหุ้นแมนยู ช่วยเสริมสภาพคล่องทางการเงิน-งบสร้างสนามใหม่",
-    "source": "มติชน",
+    "title": "โปเช็ตติโน รับเลี่ยงดููตารางคะแนน พรีเมียร์ลีก ช่วง แมนยู ฟอร์มบู่ถึงขั้นจมบ๊วย",
+    "source": "ข่าวสด",
     "date": "2026-12-29"
    },
    {
-    "title": "แฟนผีแดงรอลุ้น เผย อีลอน มัสก์ อาจร่วมลงทุนกับ แมนยู ในอนาคต",
-    "source": "ข่าวสด",
+    "title": "ลือ! อีลอน มัสก์ สนใจร่วมทุนซื้อหุ้นแมนยู ช่วยเสริมสภาพคล่องทางการเงิน-งบสร้างสนามใหม่",
+    "source": "มติชน",
     "date": "2026-12-29"
    },
    {
@@ -1756,7 +1038,7 @@
     "date": "2026-12-29"
    },
    {
-    "title": "Man Utd transfer stance could open door to Amad exit",
+    "title": "Sunderland great Kerr dies aged 79",
     "source": "BBC Sport",
     "date": "2026-12-28"
    }
@@ -1770,7 +1052,7 @@
    "name": "Newcastle United",
    "thai_name": "นิวคาสเซิล ยูไนเต็ด",
    "table": {
-    "position": 10,
+    "position": 9,
     "of": 20,
     "played": 17,
     "won": 7,
@@ -1870,7 +1152,7 @@
    "name": "Nottingham Forest",
    "thai_name": "น็อตติงแฮม ฟอเรสต์",
    "table": {
-    "position": 13,
+    "position": 14,
     "of": 20,
     "played": 17,
     "won": 4,
@@ -2007,7 +1289,7 @@
    "name": "Aston Villa",
    "thai_name": "แอสตัน วิลลา",
    "table": {
-    "position": 5,
+    "position": 6,
     "of": 20,
     "played": 17,
     "won": 7,
@@ -2016,8 +1298,7 @@
     "goals_for": 31,
     "goals_against": 23,
     "goal_difference": 8,
-    "points": 28,
-    "place_means": "Europa League"
+    "points": 28
    },
    "home_record": {
     "played": 9,
@@ -2108,7 +1389,7 @@
    "name": "Liverpool",
    "thai_name": "ลิเวอร์พูล",
    "table": {
-    "position": 4,
+    "position": 5,
     "of": 20,
     "played": 17,
     "won": 8,
@@ -2118,7 +1399,7 @@
     "goals_against": 17,
     "goal_difference": 7,
     "points": 30,
-    "place_means": "Champions League"
+    "place_means": "Europa League"
    },
    "away_record": {
     "played": 8,
@@ -2242,9 +1523,9 @@
     "date": "2026-12-29"
    },
    {
-    "title": "Transfer rumors, news: Tottenham to sign Liverpool's Cody Gakpo?",
+    "title": "Transfer rumors, news: Liverpool, Man Utd, Barça monitoring Arsenal's Ben White",
     "source": "ESPN",
-    "date": "2026-12-28"
+    "date": "2026-12-26"
    }
   ]
  },
@@ -2463,23 +1744,23 @@
   ],
   "headlines": [
    {
+    "title": "ผิดไปแล้ว โฟฟานา ออกแถลงขอโทษแฟน เชลซี ปมดราม่าให้สัมภาษณ์",
+    "source": "ข่าวสด",
+    "date": "2026-12-29"
+   },
+   {
     "title": "อลอนโซ่ชมแข้งเชลซีเล่นดี เป็นมืออาชีพ กังวลเปโดรเจ็บ แต่ต้องตรวจละเอียดก่อน",
     "source": "มติชน",
     "date": "2026-12-28"
    },
    {
-    "title": "เปโดรแฮตทริก เชลซี คืนฟอร์มเก่งบุกชนะ โคเวนทรี – แซงขึ้นอันดับ 8 พรีเมียร์ลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-27"
-   },
-   {
-    "title": "'Mistake to stay quiet' - Fofana apologises to Chelsea fans",
+    "title": "Chelsea open to selling Fofana - Wednesday's gossip",
     "source": "BBC Sport",
     "date": "2026-12-29"
    },
    {
-    "title": "Wesley Fofana apologies to Chelsea fans: 'I never tried to disrespect the club'",
-    "source": "ESPN",
+    "title": "Aluko likely to lead Ipswich in next two games",
+    "source": "BBC Sport",
     "date": "2026-12-29"
    }
   ]
