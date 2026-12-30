@@ -1,104 +1,4 @@
 {
- "s2544260": {
-  "competition": "Thai League",
-  "round": "Matchday 9",
-  "kick_off_bangkok_time": "Wednesday, 30 December 2026 at 18:00",
-  "venue": "Chang Arena",
-  "home": {
-   "name": "Buriram United",
-   "thai_name": "บุรีรัมย์ ยูไนเต็ด",
-   "table": {
-    "position": 2,
-    "of": 16,
-    "played": 13,
-    "won": 8,
-    "drawn": 4,
-    "lost": 1,
-    "goals_for": 29,
-    "goals_against": 13,
-    "goal_difference": 16,
-    "points": 28
-   }
-  },
-  "away": {
-   "name": "BG Pathum United",
-   "thai_name": "บีจี ปทุม ยูไนเต็ด",
-   "table": {
-    "position": 10,
-    "of": 16,
-    "played": 12,
-    "won": 5,
-    "drawn": 4,
-    "lost": 3,
-    "goals_for": 15,
-    "goals_against": 11,
-    "goal_difference": 4,
-    "points": 19
-   }
-  },
-  "headlines": [
-   {
-    "title": "สิงห์เจ้าท่า เสริมแกร่งเลกสอง ปิดดีลคว้าตัว ปีเตอร์ ซูลจ์ จากบุรีรัมย์ร่วมทัพสู้ศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-28"
-   },
-   {
-    "title": "บิโดกลิโอ ชื่นชมแข้งบุรีรัมย์ใจสู้แม้โปรแกรมถี่ หลังเปิดบ้านไล่ถล่มแบงค็อกศึกไทยลีก",
-    "source": "ข่าวสด",
-    "date": "2026-12-27"
-   }
-  ]
- },
- "s2544243": {
-  "competition": "Thai League",
-  "round": "Matchday 7",
-  "kick_off_bangkok_time": "Wednesday, 30 December 2026 at 18:00",
-  "venue": "Singha Chiangrai Stadium",
-  "home": {
-   "name": "Chiangrai United",
-   "thai_name": "เชียงราย ยูไนเต็ด",
-   "table": {
-    "position": 9,
-    "of": 16,
-    "played": 14,
-    "won": 5,
-    "drawn": 4,
-    "lost": 5,
-    "goals_for": 21,
-    "goals_against": 15,
-    "goal_difference": 6,
-    "points": 19
-   }
-  },
-  "away": {
-   "name": "Port",
-   "thai_name": "การท่าเรือ เอฟซี",
-   "table": {
-    "position": 6,
-    "of": 16,
-    "played": 11,
-    "won": 6,
-    "drawn": 3,
-    "lost": 2,
-    "goals_for": 19,
-    "goals_against": 11,
-    "goal_difference": 8,
-    "points": 21
-   }
-  },
-  "headlines": [
-   {
-    "title": "Onuoha: Man City 'missed an opportunity' against Everton",
-    "source": "ESPN",
-    "date": "2026-12-29"
-   },
-   {
-    "title": "'Passports out for Farke' - why Leeds fans are dreaming of Europe",
-    "source": "BBC Sport",
-    "date": "2026-12-29"
-   }
-  ]
- },
  "e401879193": {
   "competition": "Premier League",
   "kick_off_bangkok_time": "Thursday, 31 December 2026 at 02:30",
@@ -546,11 +446,6 @@
     "title": "เปโดรแฮตทริก เชลซี คืนฟอร์มเก่งบุกชนะ โคเวนทรี – แซงขึ้นอันดับ 8 พรีเมียร์ลีก",
     "source": "ข่าวสด",
     "date": "2026-12-27"
-   },
-   {
-    "title": "เจา เปรโดร แฮตทริก! เชลซี บุกขย่ม ‘โคเวนทรี’ 3-1 พุ่งมายึดอันดับ 8",
-    "source": "มติชน",
-    "date": "2026-12-27"
    }
   ]
  },
@@ -792,12 +687,12 @@
     "date": "2026-12-28"
    },
    {
-    "title": "Mikel Arteta hints at increased Arsenal role for Max Dowman",
-    "source": "ESPN",
+    "title": "Arsenal must use 'special talent' Dowman - Arteta",
+    "source": "BBC Sport",
     "date": "2026-12-29"
    },
    {
-    "title": "Arsenal must use 'special talent' Dowman - Arteta",
+    "title": "Rulli justifies Donnarumma call but Man City fail to put pressure on Arsenal",
     "source": "BBC Sport",
     "date": "2026-12-29"
    }
@@ -1038,9 +933,9 @@
     "date": "2026-12-29"
    },
    {
-    "title": "Sunderland great Kerr dies aged 79",
+    "title": "Set up 'not good enough' - Glasner takes blame for Man Utd defeat",
     "source": "BBC Sport",
-    "date": "2026-12-28"
+    "date": "2026-12-27"
    }
   ]
  },
@@ -1508,14 +1403,14 @@
   ],
   "headlines": [
    {
+    "title": "อิราโอล่าปวดหัว แข้งลิเวอร์พูลป่วยระนาว ก่อนบุกเยือนวิลล่า",
+    "source": "มติชน",
+    "date": "2026-12-30"
+   },
+   {
     "title": "ลิเวอร์พูล เตรียมยื่นข้อเสนอแรกคว้าตัว ลามีน กามารา เสริมแดนกลาง",
     "source": "ข่าวสด",
     "date": "2026-12-27"
-   },
-   {
-    "title": "อิราโอลา โวยผู้ตัดสินเป่าพลาดหลายครั้งเกม ลิเวอร์พูล บุกเจ๊า ฮัลล์ ซิตี้",
-    "source": "ข่าวสด",
-    "date": "2026-12-26"
    },
    {
     "title": "Konate on Liverpool exit and wanting to become best in the world",
@@ -1754,14 +1649,14 @@
     "date": "2026-12-28"
    },
    {
-    "title": "Chelsea open to selling Fofana - Wednesday's gossip",
-    "source": "BBC Sport",
-    "date": "2026-12-29"
+    "title": "Chelsea ban players and staff from Fantasy Premier League - sources",
+    "source": "ESPN",
+    "date": "2026-12-30"
    },
    {
-    "title": "Aluko likely to lead Ipswich in next two games",
-    "source": "BBC Sport",
-    "date": "2026-12-29"
+    "title": "ESPN ScoutCenter: Chelsea midfield targets for January transfer window",
+    "source": "ESPN",
+    "date": "2026-12-30"
    }
   ]
  }
